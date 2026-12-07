@@ -1,0 +1,42 @@
+# Open Questions & Items Marked `TODO-VERIFY`
+
+Per Operating Rule #1 (**Never Fabricate**), any empirical claim, bibliographic detail, or clinical threshold that cannot be directly verified from executed workspace code artifacts or verified references is listed here as `TODO-VERIFY`.
+
+---
+
+## 1. Chapter 2 Literature Review Bibliographic Metadata (`docs/source/02_literature_basis.md`)
+
+While the exact author-year keys and findings (`L1`–`L11`) were provided in the project specification (§1 Project Context), full bibliographic strings (full author lists, journal titles, volume/page numbers, DOIs) from Chapter 2 of the project report have not yet been supplied in the workspace repository:
+- `Chadaga 2024`: TODO-VERIFY (full title, journal, DOI)
+- `Aiosa 2023`: TODO-VERIFY (full title, journal, DOI)
+- `Gencer 2026`: TODO-VERIFY (full title, journal, DOI)
+- `Schwarz 2025`: TODO-VERIFY (full title, journal, DOI)
+- `Ortigossa 2024`: TODO-VERIFY (full title, journal, DOI)
+- `Li 2025`: TODO-VERIFY (full title, journal, DOI)
+- `Nazar 2026`: TODO-VERIFY (full title, journal, DOI)
+- `Khan 2024`: TODO-VERIFY (full title, journal, DOI)
+- `Alghamdi 2025`: TODO-VERIFY (full title, journal, DOI)
+- `Qazi 2026`: TODO-VERIFY (full title, journal, DOI)
+
+---
+
+## 2. Regional Pakistani Clinical Guidelines & Localization
+
+- **Pakistan Cardiac Society (PCS) local HFrEF protocol DOI/edition:** Marked `TODO-VERIFY` in `configs/evidence_cards.json` (`EV-HF-02`); international fallback uses verified ESC 2021 Heart Failure Guidelines (`DOI: 10.1093/eurheartj/ehab368`).
+- **Pakistan Endocrine Society (PES) local T2D consensus edition:** Marked `TODO-VERIFY`; international evidence cards currently cite verified ADA 2024 Standards of Care (`DOI: 10.2337/dc24-S002`) and WHO PEN 2020 (`ISBN: 978-92-4-000922-6`).
+
+---
+
+## 3. Clinical Validation & Generalization Gaps
+
+- **Prospective Pakistani Primary Care / BHU External Validation:** Models are evaluated via 15-fold Repeated Stratified Cross-Validation on four retrospective datasets (`chronic_kidney_disease.csv` UCI/India cohort, `early_stage_diabetes.csv` Sylhet/Bangladesh cohort, `pakistan_heart_failure.csv` Faisalabad/Ahmad et al. tertiary cohort, `triage.csv` MIMIC-IV US ED cohort). External prospective calibration in rural Pakistani Basic Health Units remains **TODO-VERIFY**.
+- **Triage Acuity Demographic Fairness (`L8`):** Because `triage.csv` is a de-identified vitals-only export lacking biological sex and age columns, demographic subgroup bias metrics for `triage_acuity` are explicitly marked **NOT AVAILABLE / TODO-VERIFY** until linked with demographic intake logs.
+- **Laboratory Biomarker Mapping in Primary Intake UI:** The primary intake UI captures 16 core outpatient parameters; specialized urinalysis fields (urine specific gravity `sg`, microscopic `rbc`, pus cells `pc`, creatinine phosphokinase `cpk`) use missingness imputation/default baselines when unmeasured at point of care. Point-of-care dipstick/lab integration is queued for Phase 2.
+
+---
+
+## 4. Missing Source Files & Pending Verifications (§3.4, §3.5, §3.6)
+
+- **`edstays.csv` & Exact Synthetic ED Expansion Script (§3.4):** `datasets/triage.csv` (`data/raw/triage_acuity/triage.csv`) contains the `triage` table only (`4,000 × 11`); `edstays.csv` (providing `disposition`, `arrival_transport`, `intime`, `outtime`, `gender`, `race`) is missing, blocking **ED-A (`disposition == ADMITTED`)**. Additionally, the exact user script/notes explaining how rows `222..3999` were generated from the ~222 original MIMIC-IV-ED demo rows are requested from the user (`data_cards/ed_triage.md` under *Synthetic provenance*).
+- **`mimic_demo` Relational CSVs (§3.5):** The 100-patient ODbL 1.0 relational tables (`patients.csv`, `admissions.csv`, `diagnoses_icd.csv`, `labevents.csv`, `d_labitems.csv`, `icustays.csv`) are not yet present in `data/raw/mimic_demo/`. Adapter logic (`src/adapters/mimic_demo_adapter.py`) is verified against schema-faithful fixtures pending real file placement.
+- **Canonical Schema LOINC / SNOMED CT Codes (§3.6):** All terminology identifiers in `configs/canonical_schema.yaml` are currently set to `null` (`TODO-VERIFY`) rather than guessed, awaiting lookup against verified NLM LOINC / SNOMED CT distributions or MIMIC-IV `d_labitems`.

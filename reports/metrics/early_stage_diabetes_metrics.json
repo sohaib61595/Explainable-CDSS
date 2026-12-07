@@ -1,0 +1,271 @@
+{
+  "model_id": "early_stage_diabetes",
+  "model_name": "Type 2 Diabetes Early-Stage Progression",
+  "icd10_reference": "E11.9",
+  "selected_model_family": "XGBoost",
+  "low_missingness_filter_applied": false,
+  "missingness_indicators_included": false,
+  "base_input_features": [
+    "age",
+    "gender",
+    "polyuria",
+    "polydipsia",
+    "sudden_weight_loss",
+    "weakness",
+    "polyphagia",
+    "genital_thrush",
+    "visual_blurring",
+    "itching",
+    "irritability",
+    "delayed_healing",
+    "partial_paresis",
+    "muscle_stiffness",
+    "alopecia",
+    "obesity"
+  ],
+  "transformed_features": [
+    "age",
+    "gender",
+    "polyuria",
+    "polydipsia",
+    "sudden_weight_loss",
+    "weakness",
+    "polyphagia",
+    "genital_thrush",
+    "visual_blurring",
+    "itching",
+    "irritability",
+    "delayed_healing",
+    "partial_paresis",
+    "muscle_stiffness",
+    "alopecia",
+    "obesity"
+  ],
+  "validation_protocol": "Repeated Stratified K-Fold CV (5x3 = 15 Folds)",
+  "metrics": {
+    "n_samples": 520,
+    "n_splits": 5,
+    "n_repeats": 3,
+    "total_folds_evaluated": 15,
+    "roc_auc": 0.9925,
+    "roc_auc_95ci": [
+      0.9866,
+      0.9969
+    ],
+    "roc_auc_fold_std": 0.0082,
+    "brier_score": 0.0297,
+    "brier_score_95ci": [
+      0.0205,
+      0.0398
+    ],
+    "ece": 0.045,
+    "ece_95ci": [
+      0.0384,
+      0.0625
+    ],
+    "calibration_slope": 1.5721,
+    "calibration_intercept": 0.5059,
+    "accuracy": 0.9692,
+    "accuracy_95ci": [
+      0.9538,
+      0.9827
+    ],
+    "sensitivity_recall": 0.9656,
+    "sensitivity_95ci": [
+      0.9428,
+      0.9845
+    ],
+    "specificity": 0.975,
+    "f1_score": 0.9748,
+    "f1_score_95ci": [
+      0.9622,
+      0.986
+    ],
+    "fit_time_sec_mean": 0.0348,
+    "inference_latency_ms_per_patient": 0.0974,
+    "confusion_matrix": {
+      "true_negative": 195,
+      "false_positive": 5,
+      "false_negative": 11,
+      "true_positive": 309
+    },
+    "calibration_curve_bins": [
+      {
+        "bin_mid": 0.05,
+        "mean_predicted_prob": 0.0475,
+        "fraction_positives": 0.0191,
+        "count": 157
+      },
+      {
+        "bin_mid": 0.15,
+        "mean_predicted_prob": 0.1445,
+        "fraction_positives": 0.0345,
+        "count": 29
+      },
+      {
+        "bin_mid": 0.25,
+        "mean_predicted_prob": 0.2496,
+        "fraction_positives": 0.3333,
+        "count": 9
+      },
+      {
+        "bin_mid": 0.35,
+        "mean_predicted_prob": 0.3343,
+        "fraction_positives": 0.375,
+        "count": 8
+      },
+      {
+        "bin_mid": 0.45,
+        "mean_predicted_prob": 0.4105,
+        "fraction_positives": 0.3333,
+        "count": 3
+      },
+      {
+        "bin_mid": 0.55,
+        "mean_predicted_prob": 0.5603,
+        "fraction_positives": 0.6667,
+        "count": 3
+      },
+      {
+        "bin_mid": 0.65,
+        "mean_predicted_prob": 0.6712,
+        "fraction_positives": 1.0,
+        "count": 8
+      },
+      {
+        "bin_mid": 0.75,
+        "mean_predicted_prob": 0.7582,
+        "fraction_positives": 1.0,
+        "count": 23
+      },
+      {
+        "bin_mid": 0.85,
+        "mean_predicted_prob": 0.8543,
+        "fraction_positives": 0.8095,
+        "count": 21
+      },
+      {
+        "bin_mid": 0.95,
+        "mean_predicted_prob": 0.9807,
+        "fraction_positives": 1.0,
+        "count": 259
+      }
+    ],
+    "decision_curve_analysis": {
+      "prevalence": 0.6154,
+      "n_samples": 520,
+      "curve": [
+        {
+          "threshold": 0.05,
+          "net_benefit_model": 0.6059,
+          "net_benefit_treat_all": 0.5951,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.1,
+          "net_benefit_model": 0.5998,
+          "net_benefit_treat_all": 0.5726,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.15,
+          "net_benefit_model": 0.5994,
+          "net_benefit_treat_all": 0.5475,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.2,
+          "net_benefit_model": 0.599,
+          "net_benefit_treat_all": 0.5192,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.25,
+          "net_benefit_model": 0.5942,
+          "net_benefit_treat_all": 0.4872,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.3,
+          "net_benefit_model": 0.592,
+          "net_benefit_treat_all": 0.4505,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.4,
+          "net_benefit_model": 0.5872,
+          "net_benefit_treat_all": 0.359,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.5,
+          "net_benefit_model": 0.5846,
+          "net_benefit_treat_all": 0.2308,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.6,
+          "net_benefit_model": 0.5788,
+          "net_benefit_treat_all": 0.0385,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.7,
+          "net_benefit_model": 0.5571,
+          "net_benefit_treat_all": -0.2821,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.8,
+          "net_benefit_model": 0.5,
+          "net_benefit_treat_all": -0.9231,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.9,
+          "net_benefit_model": 0.4981,
+          "net_benefit_treat_all": -2.8462,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        }
+      ],
+      "useful_threshold_range": [
+        0.05,
+        0.9
+      ],
+      "n_thresholds_beating_baselines": 12
+    }
+  },
+  "shap_global_importances": {
+    "polyuria": 1.5233,
+    "polydipsia": 1.4872,
+    "gender": 0.5849,
+    "irritability": 0.2757,
+    "itching": 0.2552,
+    "alopecia": 0.2239,
+    "age": 0.1855,
+    "obesity": 0.1581,
+    "delayed_healing": 0.1306,
+    "sudden_weight_loss": 0.1139,
+    "genital_thrush": 0.1127,
+    "muscle_stiffness": 0.0782,
+    "visual_blurring": 0.0779,
+    "polyphagia": 0.0643,
+    "weakness": 0.0619,
+    "partial_paresis": 0.054
+  },
+  "shap_base_expected_value": 0.4579,
+  "artifact_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\early_stage_diabetes_pipeline.joblib",
+  "surrogate_artifact_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\early_stage_diabetes_surrogate.joblib"
+}

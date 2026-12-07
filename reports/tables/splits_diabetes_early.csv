@@ -1,0 +1,6 @@
+dataset_key,fold_id,n_train,n_val,train_pos_rate,val_pos_rate,index_overlap,group_overlap
+diabetes_early,0,416,104,0.6154,0.6154,0,0
+diabetes_early,1,416,104,0.6154,0.6154,0,0
+diabetes_early,2,416,104,0.6154,0.6154,0,0
+diabetes_early,3,416,104,0.6154,0.6154,0,0
+diabetes_early,4,416,104,0.6154,0.6154,0,0

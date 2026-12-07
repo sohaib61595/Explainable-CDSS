@@ -1,0 +1,128 @@
+{
+  "chronic_kidney_disease": {
+    "n_expectations_checked": 4,
+    "n_passed": 4,
+    "pass_rate": 1.0,
+    "checks": [
+      {
+        "feature": "sc",
+        "expected": "higher_risk_when_higher",
+        "observed_spearman_x_vs_shap": 0.5932,
+        "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+        "rationale": "Elevated serum creatinine reflects impaired glomerular filtration (KDIGO 2024)."
+      },
+      {
+        "feature": "hemo",
+        "expected": "higher_risk_when_lower",
+        "observed_spearman_x_vs_shap": -0.5716,
+        "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+        "rationale": "Lower hemoglobin associates with erythropoietin decline / renal anemia in CKD."
+      },
+      {
+        "feature": "al",
+        "expected": "higher_risk_when_higher",
+        "observed_spearman_x_vs_shap": 0.6909,
+        "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+        "rationale": "Higher urine albumin levels reflect glomerular capillary damage."
+      },
+      {
+        "feature": "sg",
+        "expected": "higher_risk_when_lower",
+        "observed_spearman_x_vs_shap": -0.686,
+        "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+        "rationale": "Reduced urine specific gravity reflects impaired renal concentrating ability."
+      }
+    ]
+  },
+  "early_stage_diabetes": {
+    "n_expectations_checked": 3,
+    "n_passed": 2,
+    "pass_rate": 0.6667,
+    "checks": [
+      {
+        "feature": "polyuria",
+        "expected": "higher_risk_when_higher",
+        "observed_spearman_x_vs_shap": 0.8485,
+        "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+        "rationale": "Osmotic diuresis (polyuria) is a hallmark early indicator of hyperglycemia (ADA 2024)."
+      },
+      {
+        "feature": "polydipsia",
+        "expected": "higher_risk_when_higher",
+        "observed_spearman_x_vs_shap": 0.858,
+        "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+        "rationale": "Excessive thirst (polydipsia) compensates for fluid loss from glucosuria."
+      },
+      {
+        "feature": "age",
+        "expected": "higher_risk_when_higher",
+        "observed_spearman_x_vs_shap": -0.5061,
+        "status": "REVIEW_NEEDED",
+        "rationale": "Advancing adult age increases insulin resistance risk in South Asian screening."
+      }
+    ]
+  },
+  "pakistan_heart_failure": {
+    "n_expectations_checked": 4,
+    "n_passed": 4,
+    "pass_rate": 1.0,
+    "checks": [
+      {
+        "feature": "ejection_fraction",
+        "expected": "higher_risk_when_lower",
+        "observed_spearman_x_vs_shap": -0.7985,
+        "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+        "rationale": "Lower LVEF signifies impaired systolic pumping efficiency (ESC 2021)."
+      },
+      {
+        "feature": "serum_creatinine",
+        "expected": "higher_risk_when_higher",
+        "observed_spearman_x_vs_shap": 0.9782,
+        "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+        "rationale": "Elevated serum creatinine captures cardiorenal congestion & poor prognosis."
+      },
+      {
+        "feature": "age",
+        "expected": "higher_risk_when_higher",
+        "observed_spearman_x_vs_shap": 0.9313,
+        "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+        "rationale": "Older HF patients carry higher mortality risk."
+      },
+      {
+        "feature": "serum_sodium",
+        "expected": "higher_risk_when_lower",
+        "observed_spearman_x_vs_shap": -0.7898,
+        "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+        "rationale": "Hyponatremia correlates with neurohormonal activation in advanced HF."
+      }
+    ]
+  },
+  "triage_acuity": {
+    "n_expectations_checked": 3,
+    "n_passed": 2,
+    "pass_rate": 0.6667,
+    "checks": [
+      {
+        "feature": "o2sat",
+        "expected": "higher_risk_when_lower",
+        "observed_spearman_x_vs_shap": -0.8742,
+        "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+        "rationale": "Hypoxemia triggers emergent ESI acuity classification (ESI Handbook)."
+      },
+      {
+        "feature": "heartrate",
+        "expected": "higher_risk_when_higher",
+        "observed_spearman_x_vs_shap": 0.7102,
+        "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+        "rationale": "Marked tachycardia flags acute hemodynamic/systemic distress."
+      },
+      {
+        "feature": "pain_score",
+        "expected": "higher_risk_when_higher",
+        "observed_spearman_x_vs_shap": -0.8245,
+        "status": "REVIEW_NEEDED",
+        "rationale": "Severe pain scales (e.g. chest pain) elevate ESI level priority."
+      }
+    ]
+  }
+}

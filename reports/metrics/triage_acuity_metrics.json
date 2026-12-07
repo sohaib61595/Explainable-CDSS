@@ -1,0 +1,273 @@
+{
+  "model_id": "triage_acuity",
+  "model_name": "Emergency Department Triage Acuity Flag",
+  "icd10_reference": "R57.9",
+  "selected_model_family": "LightGBM",
+  "low_missingness_filter_applied": true,
+  "missingness_indicators_included": true,
+  "base_input_features": [
+    "temperature",
+    "heartrate",
+    "resprate",
+    "o2sat",
+    "sbp",
+    "dbp",
+    "pain_score",
+    "cc_chest_pain",
+    "cc_dyspnea",
+    "cc_abd_pain",
+    "cc_altered_mental",
+    "cc_trauma"
+  ],
+  "transformed_features": [
+    "temperature",
+    "heartrate",
+    "resprate",
+    "o2sat",
+    "sbp",
+    "dbp",
+    "pain_score",
+    "cc_chest_pain",
+    "cc_dyspnea",
+    "cc_abd_pain",
+    "cc_altered_mental",
+    "cc_trauma",
+    "temperature_missing_ind",
+    "heartrate_missing_ind",
+    "resprate_missing_ind",
+    "o2sat_missing_ind",
+    "sbp_missing_ind",
+    "dbp_missing_ind",
+    "pain_score_missing_ind"
+  ],
+  "validation_protocol": "Repeated Stratified K-Fold CV (5x3 = 15 Folds)",
+  "metrics": {
+    "n_samples": 3827,
+    "n_splits": 5,
+    "n_repeats": 3,
+    "total_folds_evaluated": 15,
+    "roc_auc": 0.9031,
+    "roc_auc_95ci": [
+      0.8939,
+      0.9119
+    ],
+    "roc_auc_fold_std": 0.0072,
+    "brier_score": 0.1344,
+    "brier_score_95ci": [
+      0.1299,
+      0.1391
+    ],
+    "ece": 0.0838,
+    "ece_95ci": [
+      0.0751,
+      0.0948
+    ],
+    "calibration_slope": 1.8442,
+    "calibration_intercept": -0.0362,
+    "accuracy": 0.8147,
+    "accuracy_95ci": [
+      0.8017,
+      0.826
+    ],
+    "sensitivity_recall": 0.8351,
+    "sensitivity_95ci": [
+      0.8195,
+      0.8501
+    ],
+    "specificity": 0.789,
+    "f1_score": 0.8342,
+    "f1_score_95ci": [
+      0.822,
+      0.8452
+    ],
+    "fit_time_sec_mean": 0.0469,
+    "inference_latency_ms_per_patient": 0.0135,
+    "confusion_matrix": {
+      "true_negative": 1335,
+      "false_positive": 357,
+      "false_negative": 352,
+      "true_positive": 1783
+    },
+    "calibration_curve_bins": [
+      {
+        "bin_mid": 0.05,
+        "mean_predicted_prob": 0.0924,
+        "fraction_positives": 0.0,
+        "count": 21
+      },
+      {
+        "bin_mid": 0.15,
+        "mean_predicted_prob": 0.1507,
+        "fraction_positives": 0.0323,
+        "count": 341
+      },
+      {
+        "bin_mid": 0.25,
+        "mean_predicted_prob": 0.2523,
+        "fraction_positives": 0.1515,
+        "count": 429
+      },
+      {
+        "bin_mid": 0.35,
+        "mean_predicted_prob": 0.3464,
+        "fraction_positives": 0.202,
+        "count": 490
+      },
+      {
+        "bin_mid": 0.45,
+        "mean_predicted_prob": 0.4492,
+        "fraction_positives": 0.436,
+        "count": 406
+      },
+      {
+        "bin_mid": 0.55,
+        "mean_predicted_prob": 0.5515,
+        "fraction_positives": 0.5731,
+        "count": 438
+      },
+      {
+        "bin_mid": 0.65,
+        "mean_predicted_prob": 0.6468,
+        "fraction_positives": 0.6954,
+        "count": 371
+      },
+      {
+        "bin_mid": 0.75,
+        "mean_predicted_prob": 0.7496,
+        "fraction_positives": 0.8949,
+        "count": 390
+      },
+      {
+        "bin_mid": 0.85,
+        "mean_predicted_prob": 0.8566,
+        "fraction_positives": 0.967,
+        "count": 424
+      },
+      {
+        "bin_mid": 0.95,
+        "mean_predicted_prob": 0.9418,
+        "fraction_positives": 0.9961,
+        "count": 517
+      }
+    ],
+    "decision_curve_analysis": {
+      "prevalence": 0.5579,
+      "n_samples": 3827,
+      "curve": [
+        {
+          "threshold": 0.05,
+          "net_benefit_model": 0.5346,
+          "net_benefit_treat_all": 0.5346,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": false
+        },
+        {
+          "threshold": 0.1,
+          "net_benefit_model": 0.5094,
+          "net_benefit_treat_all": 0.5088,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.15,
+          "net_benefit_model": 0.4866,
+          "net_benefit_treat_all": 0.4799,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.2,
+          "net_benefit_model": 0.4674,
+          "net_benefit_treat_all": 0.4473,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.25,
+          "net_benefit_model": 0.446,
+          "net_benefit_treat_all": 0.4105,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.3,
+          "net_benefit_model": 0.4286,
+          "net_benefit_treat_all": 0.3684,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.4,
+          "net_benefit_model": 0.4101,
+          "net_benefit_treat_all": 0.2631,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.5,
+          "net_benefit_model": 0.3726,
+          "net_benefit_treat_all": 0.1158,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.6,
+          "net_benefit_model": 0.3337,
+          "net_benefit_treat_all": -0.1053,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.7,
+          "net_benefit_model": 0.2981,
+          "net_benefit_treat_all": -0.4737,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.8,
+          "net_benefit_model": 0.225,
+          "net_benefit_treat_all": -1.2106,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.9,
+          "net_benefit_model": 0.1299,
+          "net_benefit_treat_all": -3.4212,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        }
+      ],
+      "useful_threshold_range": [
+        0.1,
+        0.9
+      ],
+      "n_thresholds_beating_baselines": 11
+    }
+  },
+  "shap_global_importances": {
+    "pain_score": 0.3646,
+    "heartrate": 0.331,
+    "o2sat": 0.2803,
+    "dbp": 0.2717,
+    "cc_chest_pain": 0.1916,
+    "sbp": 0.1889,
+    "resprate": 0.1812,
+    "cc_abd_pain": 0.1725,
+    "cc_altered_mental": 0.0732,
+    "temperature": 0.0679,
+    "resprate_missing_ind": 0.0493,
+    "cc_trauma": 0.049,
+    "sbp_missing_ind": 0.0489,
+    "o2sat_missing_ind": 0.0482,
+    "pain_score_missing_ind": 0.0437,
+    "heartrate_missing_ind": 0.0326,
+    "cc_dyspnea": 0.0188,
+    "temperature_missing_ind": 0.0,
+    "dbp_missing_ind": 0.0
+  },
+  "shap_base_expected_value": 0.4022,
+  "artifact_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\triage_acuity_pipeline.joblib",
+  "surrogate_artifact_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\triage_acuity_surrogate.joblib"
+}

@@ -1,0 +1,5 @@
+family: CART_Surrogate
+max_depth: 3
+min_samples_leaf: 10
+random_state: 42
+cpu_only: true

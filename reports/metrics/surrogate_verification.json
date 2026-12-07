@@ -1,0 +1,94 @@
+{
+  "chronic_kidney_disease": {
+    "n_rules": 6,
+    "max_depth": 3,
+    "completeness_coverage": 1.0,
+    "completeness_passed": true,
+    "unmatched_probe_points": 0,
+    "conflicting_rule_pairs": 0,
+    "multi_match_probe_points": 0,
+    "consistency_passed": true,
+    "teacher_fidelity_accuracy": 0.9625,
+    "teacher_fidelity_f1": 0.9697,
+    "teacher_cohen_kappa": 0.9205,
+    "formal_verification_status": "VERIFIED",
+    "rules_preview": [
+      "IF hemo <= 13.0500 AND pcv <= 40.5000 AND sc <= 1.1500 THEN RiskClass=1 (p=0.875)",
+      "IF hemo <= 13.0500 AND pcv <= 40.5000 AND sc > 1.1500 THEN RiskClass=1 (p=1.000)",
+      "IF hemo <= 13.0500 AND pcv > 40.5000 THEN RiskClass=0 (p=0.500)",
+      "IF hemo > 13.0500 AND sg <= 1.0175 THEN RiskClass=1 (p=1.000)",
+      "IF hemo > 13.0500 AND sg > 1.0175 AND sc <= 1.1500 THEN RiskClass=0 (p=0.000)",
+      "IF hemo > 13.0500 AND sg > 1.0175 AND sc > 1.1500 THEN RiskClass=0 (p=0.088)"
+    ]
+  },
+  "early_stage_diabetes": {
+    "n_rules": 8,
+    "max_depth": 3,
+    "completeness_coverage": 1.0,
+    "completeness_passed": true,
+    "unmatched_probe_points": 0,
+    "conflicting_rule_pairs": 0,
+    "multi_match_probe_points": 0,
+    "consistency_passed": true,
+    "teacher_fidelity_accuracy": 0.9615,
+    "teacher_fidelity_f1": 0.9677,
+    "teacher_cohen_kappa": 0.9201,
+    "formal_verification_status": "VERIFIED",
+    "rules_preview": [
+      "IF polyuria <= 0.5000 AND gender <= 0.5000 AND alopecia <= 0.5000 THEN RiskClass=1 (p=0.925)",
+      "IF polyuria <= 0.5000 AND gender <= 0.5000 AND alopecia > 0.5000 THEN RiskClass=0 (p=0.167)",
+      "IF polyuria <= 0.5000 AND gender > 0.5000 AND polydipsia <= 0.5000 THEN RiskClass=0 (p=0.059)",
+      "IF polyuria <= 0.5000 AND gender > 0.5000 AND polydipsia > 0.5000 THEN RiskClass=1 (p=0.696)",
+      "IF polyuria > 0.5000 AND age <= 66.5000 AND polydipsia <= 0.5000 THEN RiskClass=1 (p=0.872)",
+      "IF polyuria > 0.5000 AND age <= 66.5000 AND polydipsia > 0.5000 THEN RiskClass=1 (p=1.000)",
+      "IF polyuria > 0.5000 AND age > 66.5000 AND age <= 69.5000 THEN RiskClass=1 (p=0.727)",
+      "IF polyuria > 0.5000 AND age > 66.5000 AND age > 69.5000 THEN RiskClass=0 (p=0.455)"
+    ]
+  },
+  "pakistan_heart_failure": {
+    "n_rules": 6,
+    "max_depth": 3,
+    "completeness_coverage": 1.0,
+    "completeness_passed": true,
+    "unmatched_probe_points": 0,
+    "conflicting_rule_pairs": 0,
+    "multi_match_probe_points": 0,
+    "consistency_passed": true,
+    "teacher_fidelity_accuracy": 0.9833,
+    "teacher_fidelity_f1": 0.9565,
+    "teacher_cohen_kappa": 0.9462,
+    "formal_verification_status": "VERIFIED",
+    "rules_preview": [
+      "IF serum_creatinine <= 1.8150 AND ejection_fraction <= 22.5000 THEN RiskClass=1 (p=0.909)",
+      "IF serum_creatinine <= 1.8150 AND ejection_fraction > 22.5000 AND serum_creatinine <= 1.6500 THEN RiskClass=0 (p=0.017)",
+      "IF serum_creatinine <= 1.8150 AND ejection_fraction > 22.5000 AND serum_creatinine > 1.6500 THEN RiskClass=0 (p=0.400)",
+      "IF serum_creatinine > 1.8150 AND serum_sodium <= 135.5000 AND creatinine_phosphokinase <= 164.0000 THEN RiskClass=1 (p=0.900)",
+      "IF serum_creatinine > 1.8150 AND serum_sodium <= 135.5000 AND creatinine_phosphokinase > 164.0000 THEN RiskClass=1 (p=1.000)",
+      "IF serum_creatinine > 1.8150 AND serum_sodium > 135.5000 THEN RiskClass=1 (p=0.545)"
+    ]
+  },
+  "triage_acuity": {
+    "n_rules": 8,
+    "max_depth": 3,
+    "completeness_coverage": 1.0,
+    "completeness_passed": true,
+    "unmatched_probe_points": 0,
+    "conflicting_rule_pairs": 0,
+    "multi_match_probe_points": 0,
+    "consistency_passed": true,
+    "teacher_fidelity_accuracy": 0.8198,
+    "teacher_fidelity_f1": 0.8198,
+    "teacher_cohen_kappa": 0.6419,
+    "formal_verification_status": "VERIFIED",
+    "rules_preview": [
+      "IF heartrate <= 86.5000 AND dbp <= 56.5000 AND pain_score <= 2.5000 THEN RiskClass=1 (p=0.604)",
+      "IF heartrate <= 86.5000 AND dbp <= 56.5000 AND pain_score > 2.5000 THEN RiskClass=1 (p=0.954)",
+      "IF heartrate <= 86.5000 AND dbp > 56.5000 AND cc_chest_pain <= 0.5000 THEN RiskClass=0 (p=0.201)",
+      "IF heartrate <= 86.5000 AND dbp > 56.5000 AND cc_chest_pain > 0.5000 THEN RiskClass=1 (p=0.861)",
+      "IF heartrate > 86.5000 AND pain_score <= 4.5000 AND cc_abd_pain <= 0.5000 THEN RiskClass=1 (p=0.922)",
+      "IF heartrate > 86.5000 AND pain_score <= 4.5000 AND cc_abd_pain > 0.5000 THEN RiskClass=1 (p=0.509)",
+      "IF heartrate > 86.5000 AND pain_score > 4.5000 AND o2sat <= 94.5000 THEN RiskClass=1 (p=0.966)",
+      "IF heartrate > 86.5000 AND pain_score > 4.5000 AND o2sat > 94.5000 THEN RiskClass=0 (p=0.346)"
+    ]
+  }
+}

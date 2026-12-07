@@ -1,0 +1,80 @@
+# Global Configuration for Interpretable-CDSS
+# Research prototype configuration adhering to strict clinical ML reproducibility guidelines
+# Literature trace: L1-L11 (see docs/source/02_literature_basis.md)
+
+reproducibility:
+  seed: 42
+  deterministic: true
+
+cross_validation:
+  n_splits: 5
+  n_repeats: 3
+  test_size: 0.20
+  bootstrap_iterations: 1000
+  confidence_interval: 0.95
+
+hardware:
+  cpu_only: true
+  n_jobs: 1
+
+performance:
+  max_inference_latency_ms_per_patient: 50.0
+
+risk_bands:
+  low_max: 0.25
+  moderate_max: 0.50
+  high_max: 0.70
+
+paths:
+  raw_data_dir: "datasets"
+  processed_data_dir: "data/processed"
+  models_dir: "models"
+  metrics_dir: "reports/metrics"
+  figures_dir: "reports/figures"
+  audit_log_path: "reports/audit_chain.jsonl"
+  evidence_cards_path: "configs/evidence_cards.json"
+
+missingness_and_compliance:
+  high_missingness_threshold: 0.25
+  max_patient_missing_fraction: 0.50
+  add_missingness_indicators: true
+  stress_test_dropout_rates: [0.10, 0.25, 0.50, 0.75]
+
+calibration_and_dca:
+  use_smote_by_default: false
+  ece_num_bins: 10
+  dca_thresholds: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90]
+
+robustness_and_bias:
+  noise_sigmas: [0.05, 0.10, 0.20]
+  noise_mc_repeats: 15
+  kill_switch_enabled_by_default: false
+
+surrogate_verification:
+  max_depth: 3
+  min_samples_leaf: 10
+  min_acceptable_fidelity: 0.80
+
+models:
+  primary_families:
+    - "LightGBM"
+    - "XGBoost"
+    - "CatBoost"
+  baseline_families:
+    - "RandomForest"
+    - "MLPClassifier_CPU_Sanity"
+  datasets:
+    chronic_kidney_disease:
+      name: "Chronic Kidney Disease Progression"
+      icd10_reference: "N18.9"
+    early_stage_diabetes:
+      name: "Type 2 Diabetes Early-Stage Progression"
+      icd10_reference: "E11.9"
+    pakistan_heart_failure:
+      name: "Heart Failure Decompensation & Survival"
+      icd10_reference: "I50.9"
+    triage_acuity:
+      name: "Emergency Department Triage Acuity Flag"
+      icd10_reference: "R57.9"
+
+disclaimer: "NOT A MEDICAL DEVICE. Research and triage simulation prototype only. No treatment recommendations; only calibrated risk estimates, explainability factors, and evidence pointers for clinician evaluation (§9)."

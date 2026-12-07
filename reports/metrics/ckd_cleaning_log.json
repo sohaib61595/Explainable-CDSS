@@ -1,0 +1,36 @@
+{
+  "raw_file": "data/raw/ckd/chronic_kidney_disease.csv",
+  "shape": [
+    400,
+    25
+  ],
+  "schema_reconciliation_note": "Actual CSV columns use 'wbcc', 'rbcc', 'target' instead of UCI docs 'wc', 'rc', 'class'.",
+  "sex_column_present": false,
+  "ckd_epi_egfr_computable_on_csv": false,
+  "substitutions_logged": {
+    "whitespace_or_tab_trimmed": 3,
+    "question_mark_or_na_tokens": 0,
+    "empty_strings_coerced_to_nan": 1012,
+    "numeric_text_strings_cleaned": 0,
+    "exact_whitespace_examples": [
+      {
+        "row": 188,
+        "column": "dm",
+        "raw_repr": "'\\tno'",
+        "cleaned": "no"
+      },
+      {
+        "row": 37,
+        "column": "target",
+        "raw_repr": "'ckd\\t'",
+        "cleaned": "ckd"
+      },
+      {
+        "row": 230,
+        "column": "target",
+        "raw_repr": "'ckd\\t'",
+        "cleaned": "ckd"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "dataset_key": "diabetes_early",
+  "rows_in": 520,
+  "rows_out": 520,
+  "row_count_preserved": true,
+  "exact_duplicate_rows": 269,
+  "rules_applied": {
+    "headers_normalized": 0,
+    "whitespace_or_tab_trimmed": 0,
+    "missing_token_coerced_to_nan": 0,
+    "yes_no_tokens_detected": 7280
+  }
+}

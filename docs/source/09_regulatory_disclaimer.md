@@ -1,0 +1,53 @@
+# Regulatory & Clinical Safety Disclaimer (§9)
+
+**Standard:** Section §9 Regulatory Governance Protocol  
+**Document Version:** 2.4.0  
+**Effective Date:** 2026-11-22  
+
+---
+
+> [!CAUTION]
+> ### MANDATORY REGULATORY STATEMENT
+> **THIS SOFTWARE IS AN ACADEMIC AND CLINICAL INFORMATICS RESEARCH PROTOTYPE. IT IS NOT A CERTIFIED MEDICAL DEVICE.**
+>
+> It has **NOT** received clearance, approval, or CE-mark certification from:
+> - The United States Food and Drug Administration (US FDA) under 21 CFR Part 820 / 860 (SaMD).
+> - The European Medicines Agency (EMA) under EU Medical Device Regulation (EU MDR 2017/745).
+> - The Drug Regulatory Authority of Pakistan (DRAP) under the Medical Devices Rules 2017.
+
+---
+
+## 1. Intended Purpose & Boundary of Use
+
+1. **Informational & Educational Demonstration Only:**
+   This tool is engineered exclusively to demonstrate interpretable machine learning methodology (repeated cross-validation, Shapley additive explanations, isotonic calibration, and natural frequency communication) on small tabular clinical datasets.
+2. **No Autonomous Decision-Making:**
+   Under no circumstances should this software be utilized as the sole or primary basis for:
+   - Initiating, modifying, or terminating pharmacological therapy.
+   - Ordering invasive diagnostic procedures or surgeries.
+   - Determining hospital admission, discharge, or emergency triage routing.
+3. **Clinical Sovereignty:**
+   The treating clinician retains complete and exclusive legal, ethical, and clinical responsibility for patient evaluation, diagnosis, prescription, and longitudinal management.
+
+---
+
+## 2. Model Estimations vs Clinical Truth
+
+- **Risk Probabilities are Statistical Estimations:**
+  A calibrated risk estimate (e.g. "68% probability of disease progression") indicates the statistical frequency observed in retrospective cross-validation cohorts. It does not predict with certainty whether an individual patient will experience an endpoint.
+- **Biomarker Incompleteness:**
+  Real-world pathophysiology involves confounding variables not captured in the 11 to 24 tabular features included in these datasets (e.g., patient adherence, genomics, socioeconomic factors, unmeasured laboratory trends).
+- **False Positives and False Negatives:**
+  As documented in `02_model_card.md`, all models produce both false positive and false negative classifications (e.g., Heart Failure sensitivity is 56.25% [95% CI: 46.67% – 65.81%]). Clinical judgment must always take precedence over software predictions.
+
+---
+
+## 3. UI Display Requirements (§9 Compliance Checklist)
+
+To ensure clinical safety during demonstration and prototype testing, all graphical interfaces must adhere to the following rules:
+
+- [x] **Top Disclaimer Banner:** A high-visibility banner (`NOT A MEDICAL DEVICE — CLINICAL DECISION SUPPORT ASSISTANT`) is permanently anchored at the top of every screen.
+- [x] **Confidence Intervals:** Single-point probabilities must not be shown in isolation; 95% bootstrap confidence intervals must accompany all continuous risk estimates.
+- [x] **Natural Frequency Visualization:** A 10×10 waffle grid (100-glyph array) must be accessible to convey natural frequencies (e.g., "68 out of 100 individuals") to prevent patient misinterpretation of percentages.
+- [x] **SHAP Explainability:** All model scores must provide transparent feature attribution (top risk drivers and protective factors) to prevent "black box" reliance.
+- [x] **No Direct Prescriptions:** Therapy suggestions are strictly labeled as general guideline summaries (e.g. ADA 2024 / PCS 2024) and must explicitly prompt the doctor to verify contraindications.

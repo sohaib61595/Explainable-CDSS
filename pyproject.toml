@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interpretable-cdss"
+version = "2.5.1"
+description = "Leakage-free, calibrated, interpretable tree-ensemble CDSS for CPU-only primary care"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas==2.3.3",
+    "numpy==2.2.6",
+    "scipy==1.17.1",
+    "scikit-learn==1.8.0",
+    "lightgbm==4.6.0",
+    "xgboost==3.2.0",
+    "catboost==1.2.10",
+    "interpret-core==0.7.8",
+    "shap==0.51.0",
+    "lime==0.2.0.1",
+    "pandera==0.36.0",
+    "pyyaml==6.0.3",
+    "pydantic==2.13.4",
+    "optuna==4.9.0",
+    "matplotlib==3.10.9",
+    "plotly==5.24.1",
+    "rank-bm25==0.2.2",
+    "fastapi==0.136.1",
+    "uvicorn==0.48.0",
+]
+
+[project.optional-dependencies]
+desktop = [
+    "pywebview==6.2.1",
+    "pyinstaller==6.22.3",
+]
+streamlit_alt = [
+    "streamlit==1.58.0",
+]
+dev = [
+    "pytest==9.0.3",
+    "hypothesis==6.170.32",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+    "black==26.12.0",
+    "mypy==2.4.1",
+    "pre-commit==4.7.0",
+]
+
+[project.scripts]
+cdss = "cdss.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501", "E402"]
+
+[tool.black]
+line-length = 110
+target-version = ["py310"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

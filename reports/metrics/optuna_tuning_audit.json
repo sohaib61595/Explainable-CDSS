@@ -1,0 +1,50 @@
+{
+  "chronic_kidney_disease": {
+    "enabled": true,
+    "model_family": "LightGBM",
+    "n_trials": 4,
+    "best_params": {
+      "n_estimators": 117,
+      "max_depth": 3,
+      "learning_rate": 0.11729188669457949
+    },
+    "holdout_default_auc": 1.0,
+    "holdout_default_brier": 0.0025,
+    "holdout_optuna_auc": 1.0,
+    "holdout_optuna_brier": 0.0055
+  },
+  "early_stage_diabetes": {
+    "enabled": true,
+    "model_family": "XGBoost",
+    "n_trials": 4,
+    "best_params": {
+      "n_estimators": 90,
+      "max_depth": 5,
+      "learning_rate": 0.09587945476302645
+    },
+    "holdout_default_auc": 0.998,
+    "holdout_default_brier": 0.0222,
+    "holdout_optuna_auc": 0.9977,
+    "holdout_optuna_brier": 0.0142
+  },
+  "pakistan_heart_failure": {
+    "enabled": true,
+    "model_family": "CatBoost",
+    "n_trials": 4,
+    "best_params": {
+      "iterations": 84,
+      "depth": 5,
+      "learning_rate": 0.08410035105688879
+    },
+    "holdout_default_auc": 0.8023,
+    "holdout_default_brier": 0.1759,
+    "holdout_optuna_auc": 0.7972,
+    "holdout_optuna_brier": 0.1747
+  },
+  "triage_acuity": {
+    "enabled": false,
+    "model_family": "LightGBM",
+    "holdout_default_auc": 0.898,
+    "holdout_default_brier": 0.1368
+  }
+}

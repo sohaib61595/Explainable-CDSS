@@ -1,0 +1,416 @@
+{
+  "chronic_kidney_disease": {
+    "n_rows": 400,
+    "n_features": 24,
+    "threshold_fraction": 0.25,
+    "high_missingness_features": [
+      "rbc",
+      "wbcc",
+      "rbcc"
+    ],
+    "columns": {
+      "age": {
+        "null_count": 9,
+        "null_percent": 2.25,
+        "missing_target_corr": 0.0827,
+        "exceeds_25pct_threshold": false
+      },
+      "bp": {
+        "null_count": 12,
+        "null_percent": 3.0,
+        "missing_target_corr": 0.0757,
+        "exceeds_25pct_threshold": false
+      },
+      "sg": {
+        "null_count": 47,
+        "null_percent": 11.75,
+        "missing_target_corr": 0.2025,
+        "exceeds_25pct_threshold": false
+      },
+      "al": {
+        "null_count": 46,
+        "null_percent": 11.5,
+        "missing_target_corr": 0.1983,
+        "exceeds_25pct_threshold": false
+      },
+      "su": {
+        "null_count": 49,
+        "null_percent": 12.25,
+        "missing_target_corr": 0.2107,
+        "exceeds_25pct_threshold": false
+      },
+      "rbc": {
+        "null_count": 152,
+        "null_percent": 38.0,
+        "missing_target_corr": 0.5107,
+        "exceeds_25pct_threshold": true
+      },
+      "pc": {
+        "null_count": 65,
+        "null_percent": 16.25,
+        "missing_target_corr": 0.2152,
+        "exceeds_25pct_threshold": false
+      },
+      "pcc": {
+        "null_count": 4,
+        "null_percent": 1.0,
+        "missing_target_corr": -0.1297,
+        "exceeds_25pct_threshold": false
+      },
+      "ba": {
+        "null_count": 4,
+        "null_percent": 1.0,
+        "missing_target_corr": -0.1297,
+        "exceeds_25pct_threshold": false
+      },
+      "bgr": {
+        "null_count": 44,
+        "null_percent": 11.0,
+        "missing_target_corr": 0.1733,
+        "exceeds_25pct_threshold": false
+      },
+      "bu": {
+        "null_count": 19,
+        "null_percent": 4.75,
+        "missing_target_corr": 0.0273,
+        "exceeds_25pct_threshold": false
+      },
+      "sc": {
+        "null_count": 17,
+        "null_percent": 4.25,
+        "missing_target_corr": 0.0352,
+        "exceeds_25pct_threshold": false
+      },
+      "sod": {
+        "null_count": 87,
+        "null_percent": 21.75,
+        "missing_target_corr": 0.3458,
+        "exceeds_25pct_threshold": false
+      },
+      "pot": {
+        "null_count": 88,
+        "null_percent": 22.0,
+        "missing_target_corr": 0.349,
+        "exceeds_25pct_threshold": false
+      },
+      "hemo": {
+        "null_count": 52,
+        "null_percent": 13.0,
+        "missing_target_corr": 0.2073,
+        "exceeds_25pct_threshold": false
+      },
+      "pcv": {
+        "null_count": 71,
+        "null_percent": 17.75,
+        "missing_target_corr": 0.3058,
+        "exceeds_25pct_threshold": false
+      },
+      "wbcc": {
+        "null_count": 106,
+        "null_percent": 26.5,
+        "missing_target_corr": 0.3832,
+        "exceeds_25pct_threshold": true
+      },
+      "rbcc": {
+        "null_count": 131,
+        "null_percent": 32.75,
+        "missing_target_corr": 0.4635,
+        "exceeds_25pct_threshold": true
+      },
+      "htn": {
+        "null_count": 2,
+        "null_percent": 0.5,
+        "missing_target_corr": -0.0915,
+        "exceeds_25pct_threshold": false
+      },
+      "dm": {
+        "null_count": 2,
+        "null_percent": 0.5,
+        "missing_target_corr": -0.0915,
+        "exceeds_25pct_threshold": false
+      },
+      "cad": {
+        "null_count": 2,
+        "null_percent": 0.5,
+        "missing_target_corr": -0.0915,
+        "exceeds_25pct_threshold": false
+      },
+      "appet": {
+        "null_count": 1,
+        "null_percent": 0.25,
+        "missing_target_corr": -0.0646,
+        "exceeds_25pct_threshold": false
+      },
+      "pe": {
+        "null_count": 1,
+        "null_percent": 0.25,
+        "missing_target_corr": -0.0646,
+        "exceeds_25pct_threshold": false
+      },
+      "ane": {
+        "null_count": 1,
+        "null_percent": 0.25,
+        "missing_target_corr": -0.0646,
+        "exceeds_25pct_threshold": false
+      }
+    }
+  },
+  "early_stage_diabetes": {
+    "n_rows": 520,
+    "n_features": 16,
+    "threshold_fraction": 0.25,
+    "high_missingness_features": [],
+    "columns": {
+      "age": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "gender": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "polyuria": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "polydipsia": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "sudden_weight_loss": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "weakness": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "polyphagia": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "genital_thrush": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "visual_blurring": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "itching": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "irritability": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "delayed_healing": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "partial_paresis": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "muscle_stiffness": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "alopecia": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "obesity": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      }
+    }
+  },
+  "pakistan_heart_failure": {
+    "n_rows": 299,
+    "n_features": 11,
+    "threshold_fraction": 0.25,
+    "high_missingness_features": [],
+    "columns": {
+      "age": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "anaemia": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "creatinine_phosphokinase": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "diabetes": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "ejection_fraction": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "high_blood_pressure": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "platelets": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "serum_creatinine": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "serum_sodium": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "sex": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "smoking": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      }
+    }
+  },
+  "triage_acuity": {
+    "n_rows": 3827,
+    "n_features": 12,
+    "threshold_fraction": 0.25,
+    "high_missingness_features": [],
+    "columns": {
+      "temperature": {
+        "null_count": 307,
+        "null_percent": 8.02,
+        "missing_target_corr": 0.1118,
+        "exceeds_25pct_threshold": false
+      },
+      "heartrate": {
+        "null_count": 231,
+        "null_percent": 6.04,
+        "missing_target_corr": 0.1527,
+        "exceeds_25pct_threshold": false
+      },
+      "resprate": {
+        "null_count": 228,
+        "null_percent": 5.96,
+        "missing_target_corr": 0.1618,
+        "exceeds_25pct_threshold": false
+      },
+      "o2sat": {
+        "null_count": 215,
+        "null_percent": 5.62,
+        "missing_target_corr": 0.1624,
+        "exceeds_25pct_threshold": false
+      },
+      "sbp": {
+        "null_count": 231,
+        "null_percent": 6.04,
+        "missing_target_corr": 0.1549,
+        "exceeds_25pct_threshold": false
+      },
+      "dbp": {
+        "null_count": 231,
+        "null_percent": 6.04,
+        "missing_target_corr": 0.1549,
+        "exceeds_25pct_threshold": false
+      },
+      "pain_score": {
+        "null_count": 354,
+        "null_percent": 9.25,
+        "missing_target_corr": 0.1644,
+        "exceeds_25pct_threshold": false
+      },
+      "cc_chest_pain": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "cc_dyspnea": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "cc_abd_pain": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "cc_altered_mental": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      },
+      "cc_trauma": {
+        "null_count": 0,
+        "null_percent": 0.0,
+        "missing_target_corr": 0.0,
+        "exceeds_25pct_threshold": false
+      }
+    }
+  }
+}

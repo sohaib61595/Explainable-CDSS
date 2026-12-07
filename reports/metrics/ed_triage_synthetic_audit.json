@@ -1,0 +1,117 @@
+{
+  "synthetic_provenance": {
+    "total_rows": 4000,
+    "original_mimic_demo_rows_estimate": 222,
+    "augmented_rows_estimate": 3778,
+    "unique_subject_ids_total": 2069,
+    "unique_subject_ids_after_row_222_above_10040025": 3682,
+    "original_odd_resprate_fraction": 0.0754,
+    "augmented_odd_resprate_fraction": 0.4773,
+    "original_unique_chiefcomplaints": 182,
+    "augmented_unseen_chiefcomplaints_count": 0,
+    "unique_reconstructed_source_groups": 219,
+    "inferred_expansion_mechanism": "Bootstrap resampling of the ~222 original MIMIC-IV-ED demo triage stays (rows 0..221, subject_id <= 10040025) followed by Gaussian/integer vital-sign jitter and synthetic ID generation (rows 222..3999, zero unseen chief complaints, odd respiratory-rate frequency rising from 0.0754 -> 0.4773). Exact generation script awaiting user confirmation."
+  },
+  "vital_plausibility_rules": {
+    "temperature": {
+      "unit": "degF",
+      "celsius_auto_convert_below": 50.0,
+      "clip_min": 88.0,
+      "clip_max": 110.0
+    },
+    "o2sat": {
+      "unit": "%",
+      "clip_min": 40.0,
+      "clip_max": 100.0
+    },
+    "sbp": {
+      "unit": "mmHg",
+      "clip_min": 30.0,
+      "clip_max": 300.0
+    },
+    "dbp": {
+      "unit": "mmHg",
+      "clip_min": 15.0,
+      "clip_max": 200.0
+    },
+    "heartrate": {
+      "unit": "bpm",
+      "clip_min": 20.0,
+      "clip_max": 250.0
+    },
+    "resprate": {
+      "unit": "/min",
+      "clip_min": 4.0,
+      "clip_max": 65.0
+    },
+    "pain": {
+      "scale": [
+        0.0,
+        10.0
+      ],
+      "non_numeric_to_nan": [
+        "unable",
+        "ua",
+        "uta",
+        "ett",
+        "critical"
+      ]
+    }
+  },
+  "plausibility_adjustments_observed": {
+    "temp_celsius_converted": 0,
+    "temp_out_of_range_clipped": 0,
+    "o2sat_clipped": 0,
+    "sbp_clipped": 0
+  },
+  "tasks": {
+    "ED-A_admission": {
+      "status": "BLOCKED_MISSING_EDSTAYS_CSV",
+      "required_fields": [
+        "disposition",
+        "arrival_transport",
+        "gender",
+        "race",
+        "intime",
+        "outtime"
+      ],
+      "note": "edstays.csv is not present in datasets/ or data/raw/; admission prediction cannot execute without fabrication."
+    },
+    "ED-B_high_acuity_SYNTHETIC": {
+      "synthetic_warning": "SYNTHETIC / AUGMENTED COHORT \u2014 Used strictly for pipeline, latency, and group-leakage auditing, NEVER clinical efficacy claims (\u00a73.4).",
+      "naive_5x3_cv_SYNTHETIC": {
+        "label": "SYNTHETIC (Ungrouped \u2014 leaks clone siblings across folds)",
+        "roc_auc": 0.9254,
+        "roc_auc_95ci": [
+          0.9172,
+          0.9331
+        ],
+        "brier_score": 0.1232,
+        "ece": 0.1059,
+        "accuracy": 0.8435
+      },
+      "groupkfold_source_lineage_SYNTHETIC": {
+        "label": "SYNTHETIC (StratifiedGroupKFold on reconstructed source_row_id)",
+        "n_samples": 3827,
+        "roc_auc": 0.7607,
+        "brier_score": 0.1976,
+        "ece": 0.0423,
+        "calibration_slope": 0.7862,
+        "accuracy": 0.6922,
+        "sensitivity_recall": 0.7447
+      },
+      "real_data_sanity_check": {
+        "label": "real-data sanity check, n = 207",
+        "n_samples": 207,
+        "roc_auc": 0.6621,
+        "roc_auc_95ci": [
+          0.5888,
+          0.7392
+        ],
+        "brier_score": 0.2321,
+        "ece": 0.0988,
+        "accuracy": 0.5942
+      }
+    }
+  }
+}

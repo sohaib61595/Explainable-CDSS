@@ -1,0 +1,127 @@
+# Core §2.2 Dataset Adapter Plug-in Specification: Chronic Kidney Disease
+disease_id: "chronic_kidney_disease"
+display_name: "Chronic Kidney Disease Progression"
+display_name_ur: "گردوں کا دائمی مرض (CKD)"
+icd10_reference: "N18.9"
+organ_system: "Renal / Nephrology"
+category: "renal"
+acuity_tier: 4
+
+data_source:
+  filepath: "datasets/chronic_kidney_disease.csv"
+  has_header: true
+  target_column: "target"
+  target_mapping:
+    ckd: 1
+    notckd: 0
+  leakage_deny_list:
+    - "target"
+
+honest_expected_range:
+  roc_auc_min: 0.98
+  roc_auc_max: 1.00
+  trigger_too_good_audit: true
+  note: "Nearly linearly separable cohort (septic/biochemical lab markers sc, hemo, sg, al); treat near-1.0 AUC as warning trigger (§6 P4.5 & §2.1 #3)."
+
+preprocessing:
+  cleaner_type: "ckd_cleaner"
+  filter_high_missing: true
+  max_missing_fraction: 0.25
+  add_missing_indicator: true
+
+model_spec:
+  selected_family: "LightGBM"
+  candidates: ["LightGBM", "XGBoost", "CatBoost", "RandomForest", "MLPClassifier_CPU_Sanity"]
+  optuna_tuning:
+    enabled: true
+    n_trials: 4
+
+# §6 P7.6 & §2.1 #2: Clinical Expectation Sanity Table (replaces SOFA/APACHE)
+clinical_expectations:
+  - feature: "sc"
+    expected_direction: "higher_risk_when_higher"
+    clinical_rationale: "Elevated serum creatinine reflects impaired glomerular filtration (KDIGO 2024)."
+  - feature: "hemo"
+    expected_direction: "higher_risk_when_lower"
+    clinical_rationale: "Lower hemoglobin associates with erythropoietin decline / renal anemia in CKD."
+  - feature: "al"
+    expected_direction: "higher_risk_when_higher"
+    clinical_rationale: "Higher urine albumin levels reflect glomerular capillary damage."
+  - feature: "sg"
+    expected_direction: "higher_risk_when_lower"
+    clinical_rationale: "Reduced urine specific gravity reflects impaired renal concentrating ability."
+
+# §2.2.4: Dynamic UI Intake Form Metadata (types, units, valid ranges, EN/UR labels)
+input_form_metadata:
+  - key: "age"
+    canonical_field: "age"
+    field_type: "int"
+    unit: "years"
+    valid_range: [1, 115]
+    default_value: 55
+    label_en: "Patient Age"
+    label_ur: "مریض کی عمر"
+    group: "demographics"
+  - key: "dia"
+    canonical_field: "bp"
+    field_type: "float"
+    unit: "mmHg"
+    valid_range: [20, 160]
+    default_value: 80
+    label_en: "Diastolic Blood Pressure"
+    label_ur: "ڈائیسٹولک بلڈ پریشر"
+    group: "vitals"
+  - key: "creatinine"
+    canonical_field: "sc"
+    field_type: "float"
+    unit: "mg/dL"
+    valid_range: [0.1, 35.0]
+    default_value: 1.3
+    label_en: "Serum Creatinine (SC)"
+    label_ur: "سیرم کریٹینائن"
+    group: "labs"
+  - key: "fbg"
+    canonical_field: "bgr"
+    field_type: "float"
+    unit: "mg/dL"
+    valid_range: [20, 900]
+    default_value: 121
+    label_en: "Blood Glucose Random / Fasting"
+    label_ur: "بلڈ گلوکوز"
+    group: "labs"
+  - key: "na"
+    canonical_field: "sod"
+    field_type: "float"
+    unit: "mEq/L"
+    valid_range: [90, 180]
+    default_value: 138
+    label_en: "Serum Sodium"
+    label_ur: "سیرم سوڈیم"
+    group: "labs"
+  - key: "k"
+    canonical_field: "pot"
+    field_type: "float"
+    unit: "mEq/L"
+    valid_range: [1.5, 10.0]
+    default_value: 4.4
+    label_en: "Serum Potassium"
+    label_ur: "سیرم پوٹاشیم"
+    group: "labs"
+  - key: "uacr"
+    canonical_field: "al"
+    field_type: "float"
+    unit: "mg/g"
+    valid_range: [0, 5000]
+    default_value: 30
+    label_en: "Urine Albumin-to-Creatinine (uACR)"
+    label_ur: "پیشاب میں البیومن"
+    group: "labs"
+  - key: "edema"
+    canonical_field: "pe"
+    field_type: "binary"
+    unit: "bool"
+    valid_range: [0, 1]
+    default_value: 0
+    label_en: "Pedal / Ankle Edema"
+    label_ur: "پاؤں کی سوجن"
+    group: "symptoms"

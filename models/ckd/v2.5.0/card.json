@@ -1,0 +1,8 @@
+{
+  "disease_key": "ckd",
+  "internal_task_id": "chronic_kidney_disease",
+  "version": "v2.5.0",
+  "model_family": "LightGBM",
+  "synthetic": false,
+  "regulatory_disclaimer": "NOT A MEDICAL DEVICE \u2014 Research Prototype Only (\u00a79)"
+}

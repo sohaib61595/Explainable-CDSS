@@ -1,0 +1,16 @@
+dataset_key,fold_id,n_train,n_val,train_pos_rate,val_pos_rate,index_overlap,group_overlap
+heart_failure,0,239,60,0.318,0.3333,0,0
+heart_failure,1,239,60,0.3222,0.3167,0,0
+heart_failure,2,239,60,0.3222,0.3167,0,0
+heart_failure,3,239,60,0.3222,0.3167,0,0
+heart_failure,4,240,59,0.3208,0.322,0,0
+heart_failure,5,239,60,0.318,0.3333,0,0
+heart_failure,6,239,60,0.3222,0.3167,0,0
+heart_failure,7,239,60,0.3222,0.3167,0,0
+heart_failure,8,239,60,0.3222,0.3167,0,0
+heart_failure,9,240,59,0.3208,0.322,0,0
+heart_failure,10,239,60,0.318,0.3333,0,0
+heart_failure,11,239,60,0.3222,0.3167,0,0
+heart_failure,12,239,60,0.3222,0.3167,0,0
+heart_failure,13,239,60,0.3222,0.3167,0,0
+heart_failure,14,240,59,0.3208,0.322,0,0

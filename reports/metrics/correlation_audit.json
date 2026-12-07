@@ -1,0 +1,83 @@
+{
+  "chronic_kidney_disease": {
+    "threshold_abs_r": 0.65,
+    "correlated_pairs_count": 10,
+    "correlated_pairs": [
+      {
+        "feature_a": "hemo",
+        "feature_b": "pcv",
+        "spearman_r": 0.8678
+      },
+      {
+        "feature_a": "hemo",
+        "feature_b": "rbcc",
+        "spearman_r": 0.7769
+      },
+      {
+        "feature_a": "pcv",
+        "feature_b": "rbcc",
+        "spearman_r": 0.7642
+      },
+      {
+        "feature_a": "sc",
+        "feature_b": "hemo",
+        "spearman_r": -0.7265
+      },
+      {
+        "feature_a": "sc",
+        "feature_b": "pcv",
+        "spearman_r": -0.7191
+      },
+      {
+        "feature_a": "bu",
+        "feature_b": "sc",
+        "spearman_r": 0.703
+      },
+      {
+        "feature_a": "al",
+        "feature_b": "hemo",
+        "spearman_r": -0.6833
+      },
+      {
+        "feature_a": "rbcc",
+        "feature_b": "htn",
+        "spearman_r": -0.6696
+      },
+      {
+        "feature_a": "al",
+        "feature_b": "pcv",
+        "spearman_r": -0.6608
+      },
+      {
+        "feature_a": "sc",
+        "feature_b": "rbcc",
+        "spearman_r": -0.6536
+      }
+    ],
+    "implication_note": "Ortigossa 2024 & Chadaga 2024: TreeSHAP (tree_path_dependent) allocates credit along observed split paths, whereas permutation SHAP assumes feature independence and can synthesize clinically implausible combinations when features exhibit |r| >= 0.65."
+  },
+  "early_stage_diabetes": {
+    "threshold_abs_r": 0.65,
+    "correlated_pairs_count": 0,
+    "correlated_pairs": [],
+    "implication_note": "Ortigossa 2024 & Chadaga 2024: TreeSHAP (tree_path_dependent) allocates credit along observed split paths, whereas permutation SHAP assumes feature independence and can synthesize clinically implausible combinations when features exhibit |r| >= 0.65."
+  },
+  "pakistan_heart_failure": {
+    "threshold_abs_r": 0.65,
+    "correlated_pairs_count": 0,
+    "correlated_pairs": [],
+    "implication_note": "Ortigossa 2024 & Chadaga 2024: TreeSHAP (tree_path_dependent) allocates credit along observed split paths, whereas permutation SHAP assumes feature independence and can synthesize clinically implausible combinations when features exhibit |r| >= 0.65."
+  },
+  "triage_acuity": {
+    "threshold_abs_r": 0.65,
+    "correlated_pairs_count": 1,
+    "correlated_pairs": [
+      {
+        "feature_a": "sbp",
+        "feature_b": "dbp",
+        "spearman_r": 0.8663
+      }
+    ],
+    "implication_note": "Ortigossa 2024 & Chadaga 2024: TreeSHAP (tree_path_dependent) allocates credit along observed split paths, whereas permutation SHAP assumes feature independence and can synthesize clinically implausible combinations when features exhibit |r| >= 0.65."
+  }
+}

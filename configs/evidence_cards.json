@@ -1,0 +1,86 @@
+[
+  {
+    "card_id": "EV-CKD-01",
+    "condition": "Chronic Kidney Disease",
+    "icd10_reference": "N18.9 (Unspecified CKD; specify stage N18.1-N18.6 once confirmed)",
+    "feature_tags": ["sc", "creatinine", "serum_creatinine", "bu", "egfr", "sg", "al", "uacr"],
+    "driver_keywords": ["serum creatinine", "creatinine", "urea", "specific gravity", "albuminuria", "egfr", "renal"],
+    "title": "Renal Function Assessment, eGFR Confirmation & Albuminuria Staging",
+    "evidence_pointer": "KDIGO 2024 guidelines emphasize confirming chronicity (>3 months) using creatinine-based eGFR (CKD-EPI) alongside urine albumin-to-creatinine ratio (uACR) stratification before staging. For elevated creatinine drivers, clinicians may evaluate reversible pre-renal contributors, volume status, and exposure to nephrotoxic agents (e.g., NSAIDs).",
+    "citation_source": "Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. Kidney International. 2024;105(4S):S117-S314.",
+    "identifier": "DOI: 10.1016/j.kint.2023.10.018 | PMID: 38490803",
+    "verification_status": "VERIFIED_CITATION"
+  },
+  {
+    "card_id": "EV-CKD-02",
+    "condition": "Chronic Kidney Disease — Hematology & Metabolic Co-Drivers",
+    "icd10_reference": "N18.9 / D63.1 (Anemia in CKD — clinical verification required)",
+    "feature_tags": ["hemo", "pcv", "rbcc", "ane", "sod", "pot", "htn", "bp"],
+    "driver_keywords": ["hemoglobin", "packed cell volume", "red blood cell", "anemia", "sodium", "potassium", "hypertension", "blood pressure"],
+    "title": "Renal Anemia, Electrolyte Balance, and Blood Pressure Context",
+    "evidence_pointer": "Reduced hemoglobin and packed cell volume alongside impaired filtration may signal renal anemia requiring iron-status workup prior to intervention. Blood pressure and serum potassium values guide nephrology referral readiness and safe monitoring intervals (clinical judgment required).",
+    "citation_source": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease.",
+    "identifier": "DOI: 10.1016/j.kint.2023.10.018 | PMID: 38490803",
+    "verification_status": "VERIFIED_CITATION"
+  },
+  {
+    "card_id": "EV-DM-01",
+    "condition": "Type 2 Diabetes Progression",
+    "icd10_reference": "E11.9 (Type 2 DM without complications; E11.22 if diabetic CKD verified)",
+    "feature_tags": ["polyuria", "polydipsia", "sudden_weight_loss", "polyphagia", "bgr", "fbg", "hba1c", "dm", "visual_blurring"],
+    "driver_keywords": ["polyuria", "polydipsia", "thirst", "urination", "glucose", "hba1c", "weight loss", "visual", "diabetes"],
+    "title": "Symptomatic Hyperglycemia & Glycemic Diagnostic Confirmation",
+    "evidence_pointer": "Classic osmotic symptoms (polyuria, polydipsia, unexplained weight changes) combined with elevated fasting glucose or HbA1c warrant confirmatory laboratory testing per ADA Section 2 diagnostic criteria and structured screening for microvascular complications (retinopathy, nephropathy, neuropathy).",
+    "citation_source": "American Diabetes Association. Standards of Care in Diabetes—2024. Diabetes Care. 2024;47(Suppl. 1).",
+    "identifier": "DOI: 10.2337/dc24-S002 (Supplement Portal: diabetesjournals.org/care/issue/47/Supplement_1)",
+    "verification_status": "VERIFIED_CITATION"
+  },
+  {
+    "card_id": "EV-DM-02",
+    "condition": "Primary Care NCD Risk & Lifestyle / Screening Context",
+    "icd10_reference": "E11.9 / Z13.1 (Screening for diabetes mellitus)",
+    "feature_tags": ["age", "obesity", "weakness", "irritability", "delayed_healing", "partial_paresis"],
+    "driver_keywords": ["age", "obesity", "bmi", "weakness", "delayed healing", "paresis", "south asian"],
+    "title": "WHO PEN Primary Care Integrated NCD Evaluation",
+    "evidence_pointer": "In resource-constrained primary care facilities, WHO PEN recommends integrated cardiovascular and glycemic risk assessment, structured patient education on tobacco cessation, sodium reduction, physical activity, and timely physician review when red-flag symptoms (e.g., visual blurring, focal weakness, slow wound healing) appear.",
+    "citation_source": "World Health Organization. WHO package of essential noncommunicable (PEN) disease interventions for primary health care. Geneva: WHO; 2020.",
+    "identifier": "ISBN: 978-92-4-000922-6 (PDF) / 978-92-4-000923-3 (Print)",
+    "verification_status": "VERIFIED_CITATION"
+  },
+  {
+    "card_id": "EV-HF-01",
+    "condition": "Heart Failure Decompensation & Survival",
+    "icd10_reference": "I50.9 (Heart failure, unspecified; I50.2x if systolic HFrEF verified)",
+    "feature_tags": ["ejection_fraction", "lvef", "serum_creatinine", "serum_sodium", "creatinine_phosphokinase", "dyspnea", "edema"],
+    "driver_keywords": ["ejection fraction", "lvef", "creatinine", "sodium", "dyspnea", "edema", "cpk", "heart failure"],
+    "title": "Ventricular Systolic Dysfunction & Cardiorenal Monitoring",
+    "evidence_pointer": "Reduced Left Ventricular Ejection Fraction (LVEF) paired with elevated serum creatinine or hyponatremia represents a high-risk cardiorenal phenotype identified in ESC heart failure guidelines. Clinicians are advised to correlate with natriuretic peptides (BNP/NT-proBNP where available), fluid status exam, and specialist consultation.",
+    "citation_source": "McDonagh TA, et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. European Heart Journal. 2021;42(36):3599-3726.",
+    "identifier": "DOI: 10.1093/eurheartj/ehab368",
+    "verification_status": "VERIFIED_CITATION"
+  },
+  {
+    "card_id": "EV-HF-02",
+    "condition": "Pakistan / Local Primary-Tertiary Referral Context",
+    "icd10_reference": "I50.9 / I10 (Hypertension co-morbidity)",
+    "feature_tags": ["high_blood_pressure", "sys", "dia", "platelets", "anaemia", "smoking"],
+    "driver_keywords": ["high blood pressure", "systolic", "diastolic", "anaemia", "smoking", "platelets"],
+    "title": "Multimorbidity & Vascular Comorbidity Stratification",
+    "evidence_pointer": "Co-existing hypertension, anemia, and smoking accelerate myocardial workload in regional Pakistani clinical cohorts. Documenting smoking cessation readiness and blood pressure trends supports multidisciplinary specialist handoff. Local Pakistan Cardiac Society protocol section: TODO-VERIFY.",
+    "citation_source": "2021 ESC Heart Failure Guidelines + WHO PEN Primary Care Framework [Regional PCS protocol exact DOI: TODO-VERIFY].",
+    "identifier": "DOI: 10.1093/eurheartj/ehab368 | TODO-VERIFY (PCS local edition)",
+    "verification_status": "PARTIAL_TODO_VERIFY"
+  },
+  {
+    "card_id": "EV-TRI-01",
+    "condition": "Emergency Department Triage Acuity",
+    "icd10_reference": "R57.9 / R06.0 / R07.9 (Acute symptom triage — unspecified until exam)",
+    "feature_tags": ["o2sat", "spo2", "heartrate", "hr", "resprate", "rr", "sbp", "dbp", "pain_score", "cc_chest_pain", "cc_dyspnea", "cc_altered_mental", "cc_abd_pain"],
+    "driver_keywords": ["o2", "spo2", "oxygen", "heartrate", "heart rate", "resprate", "sbp", "dbp", "pain", "chest pain", "dyspnea", "altered mental"],
+    "title": "Emergency Severity Index (ESI) High-Acuity Vital Sign Triggers",
+    "evidence_pointer": "Under the Emergency Severity Index (ESI v4/5) framework, abnormal vital signs (hypoxemia, tachycardia, hypotension, tachypnea), severe acute pain, altered mental status, or high-risk chest/dyspnea complaints indicate immediate bedside physician evaluation (ESI Levels 1–2) rather than waiting room deferral.",
+    "citation_source": "Gilboy N, Tanabe P, Travers D, Rosenau AM. Emergency Severity Index (ESI): A Triage Tool for Emergency Department Care, Version 4 Implementation Handbook. AHRQ Publication No. 12-0014 (and ENA 5th Ed., 2023).",
+    "identifier": "AHRQ Publication No. 12-0014",
+    "verification_status": "VERIFIED_CITATION"
+  }
+]

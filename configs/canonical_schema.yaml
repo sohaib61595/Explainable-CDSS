@@ -1,0 +1,229 @@
+# §3.6 Cross-Dataset Canonical Harmonisation Schema
+# Maps shared clinical intake concepts onto dataset-specific columns with validated units & bounds.
+# Note per §3.6 & Operating Rule #1: LOINC / SNOMED-CT concept codes are set to null (TODO-VERIFY)
+# unless verified directly against institutional UMLS / MIMIC-IV d_labitems tables (never guessed).
+
+version: "1.0.0"
+terminology_note: "All LOINC/SNOMED codes kept null until verified against institutional terminology tables or MIMIC-IV d_labitems (§3.6)."
+
+concepts:
+  age:
+    canonical_name: "age"
+    ui_key: "age"
+    label_en: "Patient Age"
+    label_ur: "مریض کی عمر"
+    unit: "years"
+    field_type: "int"
+    valid_range: [1, 120]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ckd: "age"
+      diabetes_early: "age"
+      heart_failure: "age"
+      ed_triage: null
+      mimic_demo: "patients.anchor_age"
+
+  sex:
+    canonical_name: "sex"
+    ui_key: "sex"
+    label_en: "Biological Sex"
+    label_ur: "جنس"
+    unit: "category"
+    field_type: "category"
+    valid_values: ["Male", "Female"]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ckd: null  # Absent in Apollo CKD CSV — never fabricated (§3.3)
+      diabetes_early: "gender"
+      heart_failure: "sex"
+      ed_triage: null  # Requires edstays.csv (§3.4)
+      mimic_demo: "patients.gender"
+
+  systolic_bp:
+    canonical_name: "sbp"
+    ui_key: "sys"
+    label_en: "Systolic Blood Pressure"
+    label_ur: "سسٹولک بلڈ پریشر"
+    unit: "mmHg"
+    field_type: "float"
+    valid_range: [30, 300]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ckd: null
+      diabetes_early: null
+      heart_failure: "high_blood_pressure"
+      ed_triage: "sbp"
+
+  diastolic_bp:
+    canonical_name: "dbp"
+    ui_key: "dia"
+    label_en: "Diastolic Blood Pressure"
+    label_ur: "ڈائیسٹولک بلڈ پریشر"
+    unit: "mmHg"
+    field_type: "float"
+    valid_range: [15, 200]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ckd: "bp"
+      diabetes_early: null
+      heart_failure: null
+      ed_triage: "dbp"
+
+  heart_rate:
+    canonical_name: "heartrate"
+    ui_key: "hr"
+    label_en: "Heart Rate"
+    label_ur: "دل کی دھڑکن"
+    unit: "bpm"
+    field_type: "float"
+    valid_range: [20, 250]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ed_triage: "heartrate"
+
+  respiratory_rate:
+    canonical_name: "resprate"
+    ui_key: "rr"
+    label_en: "Respiratory Rate"
+    label_ur: "سانس کی رفتار"
+    unit: "/min"
+    field_type: "float"
+    valid_range: [4, 65]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ed_triage: "resprate"
+
+  spo2:
+    canonical_name: "o2sat"
+    ui_key: "spo2"
+    label_en: "Oxygen Saturation (SpO2)"
+    label_ur: "آکسیجن کی سطح"
+    unit: "%"
+    field_type: "float"
+    valid_range: [40, 100]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ed_triage: "o2sat"
+
+  temperature_f:
+    canonical_name: "temperature"
+    ui_key: "temp"
+    label_en: "Body Temperature"
+    label_ur: "جسم کا درجہ حرارت"
+    unit: "°F"
+    field_type: "float"
+    valid_range: [88.0, 110.0]
+    auto_celsius_below: 50.0
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ed_triage: "temperature"
+
+  serum_creatinine:
+    canonical_name: "serum_creatinine"
+    ui_key: "creatinine"
+    label_en: "Serum Creatinine"
+    label_ur: "سیرم کریٹینائن"
+    unit: "mg/dL"
+    field_type: "float"
+    valid_range: [0.1, 35.0]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ckd: "sc"
+      heart_failure: "serum_creatinine"
+      mimic_demo: "labevents"
+
+  serum_sodium:
+    canonical_name: "serum_sodium"
+    ui_key: "na"
+    label_en: "Serum Sodium"
+    label_ur: "سیرم سوڈیم"
+    unit: "mEq/L"
+    field_type: "float"
+    valid_range: [90, 180]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ckd: "sod"
+      heart_failure: "serum_sodium"
+      mimic_demo: "labevents"
+
+  hemoglobin:
+    canonical_name: "hemoglobin"
+    ui_key: "hemo"
+    label_en: "Hemoglobin"
+    label_ur: "ہیموگلوبن"
+    unit: "g/dL"
+    field_type: "float"
+    valid_range: [2.0, 25.0]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ckd: "hemo"
+      heart_failure: "anaemia"
+      mimic_demo: "labevents"
+
+  blood_glucose:
+    canonical_name: "blood_glucose"
+    ui_key: "fbg"
+    label_en: "Blood Glucose"
+    label_ur: "بلڈ گلوکوز"
+    unit: "mg/dL"
+    field_type: "float"
+    valid_range: [20, 900]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ckd: "bgr"
+      diabetes_early: null  # Derived/intake-mapped in UI
+      mimic_demo: "labevents"
+
+  diabetes_history:
+    canonical_name: "diabetes_history"
+    ui_key: "polyuria"
+    label_en: "Diabetes History / Glycemic Context"
+    label_ur: "ذیابیطس کی تاریخ"
+    unit: "binary"
+    field_type: "binary"
+    valid_range: [0, 1]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ckd: "dm"
+      heart_failure: "diabetes"
+      diabetes_early: "polyuria"
+
+  hypertension_history:
+    canonical_name: "hypertension_history"
+    ui_key: "sys"
+    label_en: "Hypertension Status"
+    label_ur: "بلڈ پریشر کی بیماری"
+    unit: "binary"
+    field_type: "binary"
+    valid_range: [0, 1]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      ckd: "htn"
+      heart_failure: "high_blood_pressure"
+
+  smoking_status:
+    canonical_name: "smoking"
+    ui_key: "smoking"
+    label_en: "Smoking History"
+    label_ur: "تمباکو نوشی"
+    unit: "binary"
+    field_type: "binary"
+    valid_range: [0, 1]
+    loinc: null
+    snomed_ct: null
+    dataset_columns:
+      heart_failure: "smoking"

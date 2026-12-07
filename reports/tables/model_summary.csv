@@ -1,0 +1,5 @@
+disease_id,model_family,synthetic_tag,n_samples,roc_auc,brier_score,ece,accuracy,latency_ms
+chronic_kidney_disease,LightGBM,REAL,400,0.9998,0.0044,0.0123,0.995,0.125
+early_stage_diabetes,XGBoost,REAL,520,0.9925,0.0297,0.045,0.9692,0.0974
+pakistan_heart_failure,CatBoost,REAL,299,0.7967,0.1635,0.0621,0.7391,0.0463
+triage_acuity,LightGBM,SYNTHETIC,3827,0.9031,0.1344,0.0838,0.8147,0.0135

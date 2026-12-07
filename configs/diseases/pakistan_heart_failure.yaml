@@ -1,0 +1,113 @@
+disease_id: "pakistan_heart_failure"
+display_name: "Heart Failure Decompensation & Survival"
+display_name_ur: "دل کی کمزوری / فیلیئر کا خطرہ"
+icd10_reference: "I50.9"
+organ_system: "Cardiovascular"
+category: "cardio"
+acuity_tier: 5
+
+data_source:
+  filepath: "datasets/pakistan_heart_failure.csv"
+  has_header: true
+  target_column: "target"
+  leakage_deny_list:
+    - "target"
+    - "time"  # Follow-up window strictly forbidden from predictors (temporal leakage)
+
+honest_expected_range:
+  roc_auc_min: 0.75
+  roc_auc_max: 0.90
+  trigger_too_good_audit: true
+  note: "Faisalabad tertiary HF cohort; dropping leakage-prone 'time' yields honest AUC ~0.78-0.84 (§2.1 #3)."
+
+preprocessing:
+  cleaner_type: "numeric_only"
+  filter_high_missing: false
+  max_missing_fraction: 0.25
+  add_missing_indicator: false
+
+model_spec:
+  selected_family: "CatBoost"
+  candidates: ["LightGBM", "XGBoost", "CatBoost", "RandomForest", "MLPClassifier_CPU_Sanity"]
+  optuna_tuning:
+    enabled: true
+    n_trials: 4
+
+clinical_expectations:
+  - feature: "ejection_fraction"
+    expected_direction: "higher_risk_when_lower"
+    clinical_rationale: "Lower LVEF signifies impaired systolic pumping efficiency (ESC 2021)."
+  - feature: "serum_creatinine"
+    expected_direction: "higher_risk_when_higher"
+    clinical_rationale: "Elevated serum creatinine captures cardiorenal congestion & poor prognosis."
+  - feature: "age"
+    expected_direction: "higher_risk_when_higher"
+    clinical_rationale: "Older HF patients carry higher mortality risk."
+  - feature: "serum_sodium"
+    expected_direction: "higher_risk_when_lower"
+    clinical_rationale: "Hyponatremia correlates with neurohormonal activation in advanced HF."
+
+input_form_metadata:
+  - key: "age"
+    canonical_field: "age"
+    field_type: "int"
+    unit: "years"
+    valid_range: [18, 115]
+    default_value: 60
+    label_en: "Patient Age"
+    label_ur: "مریض کی عمر"
+    group: "demographics"
+  - key: "lvef"
+    canonical_field: "ejection_fraction"
+    field_type: "float"
+    unit: "%"
+    valid_range: [5, 85]
+    default_value: 45
+    label_en: "Echo Left Ventricular EF (LVEF)"
+    label_ur: "ای سی او ایل وی ای ایف"
+    group: "labs"
+  - key: "creatinine"
+    canonical_field: "serum_creatinine"
+    field_type: "float"
+    unit: "mg/dL"
+    valid_range: [0.1, 35.0]
+    default_value: 1.1
+    label_en: "Serum Creatinine"
+    label_ur: "سیرم کریٹینائن"
+    group: "labs"
+  - key: "na"
+    canonical_field: "serum_sodium"
+    field_type: "float"
+    unit: "mEq/L"
+    valid_range: [90, 180]
+    default_value: 137
+    label_en: "Serum Sodium"
+    label_ur: "سیرم سوڈیم"
+    group: "labs"
+  - key: "platelets"
+    canonical_field: "platelets"
+    field_type: "float"
+    unit: "×10³/µL"
+    valid_range: [10, 1200]
+    default_value: 250
+    label_en: "Platelet Count"
+    label_ur: "پلیٹ لیٹس"
+    group: "labs"
+  - key: "sys"
+    canonical_field: "high_blood_pressure"
+    field_type: "float"
+    unit: "mmHg"
+    valid_range: [40, 260]
+    default_value: 130
+    label_en: "Systolic Blood Pressure"
+    label_ur: "سسٹولک بلڈ پریشر"
+    group: "vitals"
+  - key: "dyspnea"
+    canonical_field: "dyspnea"
+    field_type: "binary"
+    unit: "bool"
+    valid_range: [0, 1]
+    default_value: 0
+    label_en: "Exertional Dyspnea"
+    label_ur: "سانس پھولنا"
+    group: "symptoms"

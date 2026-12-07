@@ -1,0 +1,8 @@
+family: CatBoost
+iterations: 120
+depth: 4
+learning_rate: 0.05
+thread_count: 1
+random_seed: 42
+verbose: 0
+cpu_only: true

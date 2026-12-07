@@ -1,0 +1,7 @@
+family: MLPClassifier_CPU_Sanity
+hidden_layer_sizes:
+- 64
+- 32
+max_iter: 500
+random_state: 42
+cpu_only: true

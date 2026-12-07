@@ -1,0 +1,8 @@
+{
+  "disease_key": "ed_triage",
+  "internal_task_id": "triage_acuity",
+  "version": "v2.5.0",
+  "model_family": "LightGBM",
+  "synthetic": true,
+  "regulatory_disclaimer": "NOT A MEDICAL DEVICE \u2014 Research Prototype Only (\u00a79)"
+}

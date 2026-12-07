@@ -1,0 +1,30 @@
+{
+  "chronic_kidney_disease": {
+    "all_features": {
+      "roc_auc": 0.9997,
+      "brier_score": 0.0051,
+      "ece": 0.014,
+      "accuracy": 0.995
+    },
+    "filtered_le25pct_plus_indicators": {
+      "roc_auc": 0.9998,
+      "brier_score": 0.0044,
+      "ece": 0.0123,
+      "accuracy": 0.995
+    }
+  },
+  "triage_acuity": {
+    "all_features": {
+      "roc_auc": 0.9026,
+      "brier_score": 0.1345,
+      "ece": 0.0845,
+      "accuracy": 0.8158
+    },
+    "filtered_le25pct_plus_indicators": {
+      "roc_auc": 0.9031,
+      "brier_score": 0.1344,
+      "ece": 0.0838,
+      "accuracy": 0.8147
+    }
+  }
+}

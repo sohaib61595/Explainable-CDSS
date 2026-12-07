@@ -1,0 +1,30 @@
+{
+  "chronic_kidney_disease": {
+    "version": "v2.5.0",
+    "bundle_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\bundles\\chronic_kidney_disease_v2.5.0.joblib",
+    "interactive_plotly_html": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\reports\\figures\\chronic_kidney_disease_calibration_dca.html",
+    "clinical_expectation_pass_rate": 1.0,
+    "too_good_to_be_true_triggered": true
+  },
+  "early_stage_diabetes": {
+    "version": "v2.5.0",
+    "bundle_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\bundles\\early_stage_diabetes_v2.5.0.joblib",
+    "interactive_plotly_html": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\reports\\figures\\early_stage_diabetes_calibration_dca.html",
+    "clinical_expectation_pass_rate": 0.6667,
+    "too_good_to_be_true_triggered": true
+  },
+  "pakistan_heart_failure": {
+    "version": "v2.5.0",
+    "bundle_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\bundles\\pakistan_heart_failure_v2.5.0.joblib",
+    "interactive_plotly_html": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\reports\\figures\\pakistan_heart_failure_calibration_dca.html",
+    "clinical_expectation_pass_rate": 1.0,
+    "too_good_to_be_true_triggered": false
+  },
+  "triage_acuity": {
+    "version": "v2.5.0",
+    "bundle_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\bundles\\triage_acuity_v2.5.0.joblib",
+    "interactive_plotly_html": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\reports\\figures\\triage_acuity_calibration_dca.html",
+    "clinical_expectation_pass_rate": 0.6667,
+    "too_good_to_be_true_triggered": false
+  }
+}

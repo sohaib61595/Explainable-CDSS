@@ -1,0 +1,245 @@
+{
+  "provenance_caveat": "GEOGRAPHIC PROVENANCE CAVEAT (\u00a73): Only the Heart Failure cohort (Faisalabad Institute of Cardiology & Allied Hospital, Punjab, Pakistan; Chicco & Jurman 2020) contains locally collected Pakistani data. Early-Stage Diabetes is from Sylhet Diabetes Hospital, Bangladesh; Chronic Kidney Disease is from Apollo Hospitals, Tamil Nadu, India; ED Triage is from MIMIC-IV ED (USA). Applicability to Pakistani primary care is therefore framed strictly as regional/South-Asian relevance (plus cross-hospital triage mechanics) pending prospective local validation (e.g., HAAZIQ or multi-BHU cohort collection).",
+  "raw_sha256_manifest": {
+    "heart_failure": {
+      "raw_path": "data/raw/heart_failure/pakistan_heart_failure.csv",
+      "size_bytes": 13788,
+      "sha256": "335c390332bfe6714816da530aa08718cac8be4e1444f3988864fe67c9a3a3c6"
+    },
+    "diabetes_early": {
+      "raw_path": "data/raw/diabetes_early/early_stage_diabetes.csv",
+      "size_bytes": 34683,
+      "sha256": "cbc2011de394ce74e33711b23174d4918dcb4e514829f68638fb3e2bf3bc55c0"
+    },
+    "ckd": {
+      "raw_path": "data/raw/ckd/chronic_kidney_disease.csv",
+      "size_bytes": 48697,
+      "sha256": "cd558eff8dc13265517706e71500810a9839a5bc99c4a3be780eb879b4a2e232"
+    },
+    "triage_acuity": {
+      "raw_path": "data/raw/triage_acuity/triage.csv",
+      "size_bytes": 290164,
+      "sha256": "da358b6e12d06d0a96c2d806bacc616d0013648e47d9dd171d8b26f02eecce9c"
+    }
+  },
+  "heart_failure_section_3_1": {
+    "cohort_stats": {
+      "n_rows": 299,
+      "n_positive_death_events": 96,
+      "positive_rate": 0.3211,
+      "sex_counts": {
+        "1": 194,
+        "0": 105
+      },
+      "cpk_skewness": 4.4631
+    },
+    "deployable_11_features_catboost": {
+      "deployable": true,
+      "n_samples": 299,
+      "roc_auc": 0.7967,
+      "roc_auc_95ci": [
+        0.7368,
+        0.8517
+      ],
+      "brier_score": 0.1635,
+      "ece": 0.0621,
+      "calibration_slope": 1.2242,
+      "accuracy": 0.7391,
+      "sensitivity_recall": 0.4271,
+      "specificity": 0.8867
+    },
+    "not_deployable_with_time_leak_catboost": {
+      "deployable": false,
+      "label": "NOT DEPLOYABLE \u2014 TEMPORAL LEAKAGE SIMULATION",
+      "auc_inflation_from_time_leak": 0.117,
+      "n_samples": 299,
+      "roc_auc": 0.9137,
+      "roc_auc_95ci": [
+        0.8784,
+        0.9431
+      ],
+      "brier_score": 0.1095,
+      "ece": 0.0666,
+      "calibration_slope": 1.2892,
+      "accuracy": 0.8528,
+      "sensitivity_recall": 0.6875,
+      "specificity": 0.931
+    },
+    "cpk_log1p_ablation": {
+      "catboost_raw_cpk_auc": 0.7967,
+      "catboost_log1p_cpk_auc": 0.7967,
+      "mlp_raw_cpk_auc": 0.7132,
+      "mlp_log1p_cpk_auc": 0.7159,
+      "conclusion": "Tree ensembles are invariant to monotonic log(CPK) transform; MLP changes slightly."
+    },
+    "parsimony_2_feature_baseline": {
+      "features": [
+        "serum_creatinine",
+        "ejection_fraction"
+      ],
+      "n_samples": 299,
+      "roc_auc": 0.7809,
+      "roc_auc_95ci": [
+        0.719,
+        0.836
+      ],
+      "brier_score": 0.1613,
+      "ece": 0.0605,
+      "calibration_slope": 1.1127,
+      "accuracy": 0.7458,
+      "sensitivity_recall": 0.4792,
+      "specificity": 0.8719
+    }
+  },
+  "diabetes_early_section_3_2": {
+    "cohort_stats": {
+      "n_rows": 520,
+      "n_positive": 320,
+      "hospital_training_prevalence": 0.6154,
+      "exact_duplicate_feature_rows": 269,
+      "unique_feature_profiles": 251,
+      "gender_positive_rates": {
+        "Female": 0.901,
+        "Male": 0.4482
+      }
+    },
+    "ungrouped_5x3_cv": {
+      "n_samples": 520,
+      "roc_auc": 0.9925,
+      "roc_auc_95ci": [
+        0.9866,
+        0.9969
+      ],
+      "brier_score": 0.0297,
+      "ece": 0.045,
+      "calibration_slope": 1.5721,
+      "accuracy": 0.9692,
+      "sensitivity_recall": 0.9656,
+      "specificity": 0.975
+    },
+    "groupkfold_no_duplicate_straddling": {
+      "n_samples_evaluated": 520,
+      "n_unique_profile_groups": 251,
+      "roc_auc": 0.9528,
+      "brier_score": 0.0806,
+      "ece": 0.054,
+      "calibration_slope": 0.8875,
+      "accuracy": 0.9,
+      "sensitivity_recall": 0.9
+    },
+    "deduplicated_unique_rows_5x3_cv": {
+      "n_samples": 251,
+      "roc_auc": 0.9568,
+      "roc_auc_95ci": [
+        0.9307,
+        0.9777
+      ],
+      "brier_score": 0.0744,
+      "ece": 0.0372,
+      "calibration_slope": 1.131,
+      "accuracy": 0.9084,
+      "sensitivity_recall": 0.9364,
+      "specificity": 0.8462
+    },
+    "gender_fairness_flag": {
+      "gender_mean_abs_shap": 0.6155,
+      "gender_share_of_total_shap": 0.1173,
+      "flagged_excessive_reliance": true,
+      "warning": "FAIRNESS FLAG (\u00a73.2): In the Sylhet hospital sample, Female positivity is 0.901 vs Male 0.4482, causing gender to carry 11.7% of global TreeSHAP magnitude. Do not interpret biological sex causally in community screening."
+    }
+  },
+  "ckd_section_3_3": {
+    "cleaning_summary": {
+      "whitespace_or_tab_trimmed": 3,
+      "question_mark_or_na_tokens": 0,
+      "empty_strings_coerced_to_nan": 1012,
+      "numeric_text_strings_cleaned": 0,
+      "exact_whitespace_examples": [
+        {
+          "row": 188,
+          "column": "dm",
+          "raw_repr": "'\\tno'",
+          "cleaned": "no"
+        },
+        {
+          "row": 37,
+          "column": "target",
+          "raw_repr": "'ckd\\t'",
+          "cleaned": "ckd"
+        },
+        {
+          "row": 230,
+          "column": "target",
+          "raw_repr": "'ckd\\t'",
+          "cleaned": "ckd"
+        }
+      ]
+    },
+    "sex_column_present": false,
+    "ckd_epi_egfr_computable_on_csv": false,
+    "ablations": {
+      "full_24_features_lightgbm": {
+        "n_features": 24,
+        "n_samples": 400,
+        "roc_auc": 0.9997,
+        "roc_auc_95ci": [
+          0.999,
+          1.0
+        ],
+        "brier_score": 0.004,
+        "ece": 0.0115,
+        "calibration_slope": 1.7027,
+        "accuracy": 0.9975,
+        "sensitivity_recall": 0.996,
+        "specificity": 1.0
+      },
+      "no_direct_renal_markers": {
+        "dropped": [
+          "al",
+          "bu",
+          "sc",
+          "sg",
+          "su"
+        ],
+        "n_features": 19,
+        "n_samples": 400,
+        "roc_auc": 0.9987,
+        "roc_auc_95ci": [
+          0.997,
+          0.9998
+        ],
+        "brier_score": 0.0148,
+        "ece": 0.0222,
+        "calibration_slope": 1.382,
+        "accuracy": 0.98,
+        "sensitivity_recall": 0.98,
+        "specificity": 0.98
+      },
+      "soft_non_circular_signals_only": {
+        "dropped": [
+          "al",
+          "bu",
+          "hemo",
+          "pcv",
+          "rbcc",
+          "sc",
+          "sg",
+          "su"
+        ],
+        "n_features": 16,
+        "n_samples": 400,
+        "roc_auc": 0.998,
+        "roc_auc_95ci": [
+          0.9954,
+          0.9995
+        ],
+        "brier_score": 0.0183,
+        "ece": 0.0351,
+        "calibration_slope": 2.2239,
+        "accuracy": 0.98,
+        "sensitivity_recall": 0.968,
+        "specificity": 1.0
+      }
+    }
+  }
+}

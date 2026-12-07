@@ -1,0 +1,158 @@
+{
+  "chronic_kidney_disease": {
+    "stress_curve": {
+      "dropout_0pct": {
+        "dropout_fraction": 0.0,
+        "roc_auc": 0.9998,
+        "accuracy": 0.995,
+        "brier_score": 0.005
+      },
+      "dropout_10pct": {
+        "dropout_fraction": 0.1,
+        "roc_auc": 0.9991,
+        "accuracy": 0.9875,
+        "brier_score": 0.0108
+      },
+      "dropout_25pct": {
+        "dropout_fraction": 0.25,
+        "roc_auc": 0.9942,
+        "accuracy": 0.9475,
+        "brier_score": 0.0358
+      },
+      "dropout_50pct": {
+        "dropout_fraction": 0.5,
+        "roc_auc": 0.9711,
+        "accuracy": 0.865,
+        "brier_score": 0.0973
+      },
+      "dropout_75pct": {
+        "dropout_fraction": 0.75,
+        "roc_auc": 0.8884,
+        "accuracy": 0.74,
+        "brier_score": 0.1864
+      }
+    },
+    "compliance_gate_checks": {
+      "complete_record_passed": true,
+      "high_missingness_blocked": true,
+      "implausible_vital_blocked": true
+    }
+  },
+  "early_stage_diabetes": {
+    "stress_curve": {
+      "dropout_0pct": {
+        "dropout_fraction": 0.0,
+        "roc_auc": 0.9935,
+        "accuracy": 0.9673,
+        "brier_score": 0.029
+      },
+      "dropout_10pct": {
+        "dropout_fraction": 0.1,
+        "roc_auc": 0.9593,
+        "accuracy": 0.9135,
+        "brier_score": 0.07
+      },
+      "dropout_25pct": {
+        "dropout_fraction": 0.25,
+        "roc_auc": 0.9288,
+        "accuracy": 0.8712,
+        "brier_score": 0.1035
+      },
+      "dropout_50pct": {
+        "dropout_fraction": 0.5,
+        "roc_auc": 0.8478,
+        "accuracy": 0.7846,
+        "brier_score": 0.1712
+      },
+      "dropout_75pct": {
+        "dropout_fraction": 0.75,
+        "roc_auc": 0.6734,
+        "accuracy": 0.65,
+        "brier_score": 0.2985
+      }
+    },
+    "compliance_gate_checks": {
+      "complete_record_passed": true,
+      "high_missingness_blocked": true,
+      "implausible_vital_blocked": true
+    }
+  },
+  "pakistan_heart_failure": {
+    "stress_curve": {
+      "dropout_0pct": {
+        "dropout_fraction": 0.0,
+        "roc_auc": 0.7834,
+        "accuracy": 0.7258,
+        "brier_score": 0.1685
+      },
+      "dropout_10pct": {
+        "dropout_fraction": 0.1,
+        "roc_auc": 0.773,
+        "accuracy": 0.7157,
+        "brier_score": 0.1754
+      },
+      "dropout_25pct": {
+        "dropout_fraction": 0.25,
+        "roc_auc": 0.7193,
+        "accuracy": 0.7057,
+        "brier_score": 0.1924
+      },
+      "dropout_50pct": {
+        "dropout_fraction": 0.5,
+        "roc_auc": 0.7174,
+        "accuracy": 0.7057,
+        "brier_score": 0.1935
+      },
+      "dropout_75pct": {
+        "dropout_fraction": 0.75,
+        "roc_auc": 0.6564,
+        "accuracy": 0.6923,
+        "brier_score": 0.2202
+      }
+    },
+    "compliance_gate_checks": {
+      "complete_record_passed": true,
+      "high_missingness_blocked": true,
+      "implausible_vital_blocked": true
+    }
+  },
+  "triage_acuity": {
+    "stress_curve": {
+      "dropout_0pct": {
+        "dropout_fraction": 0.0,
+        "roc_auc": 0.9002,
+        "accuracy": 0.8119,
+        "brier_score": 0.1356
+      },
+      "dropout_10pct": {
+        "dropout_fraction": 0.1,
+        "roc_auc": 0.8586,
+        "accuracy": 0.7654,
+        "brier_score": 0.1564
+      },
+      "dropout_25pct": {
+        "dropout_fraction": 0.25,
+        "roc_auc": 0.7974,
+        "accuracy": 0.7131,
+        "brier_score": 0.1888
+      },
+      "dropout_50pct": {
+        "dropout_fraction": 0.5,
+        "roc_auc": 0.6989,
+        "accuracy": 0.6323,
+        "brier_score": 0.2527
+      },
+      "dropout_75pct": {
+        "dropout_fraction": 0.75,
+        "roc_auc": 0.5856,
+        "accuracy": 0.5662,
+        "brier_score": 0.3427
+      }
+    },
+    "compliance_gate_checks": {
+      "complete_record_passed": true,
+      "high_missingness_blocked": true,
+      "implausible_vital_blocked": true
+    }
+  }
+}

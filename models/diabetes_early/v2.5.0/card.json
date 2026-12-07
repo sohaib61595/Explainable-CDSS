@@ -1,0 +1,8 @@
+{
+  "disease_key": "diabetes_early",
+  "internal_task_id": "early_stage_diabetes",
+  "version": "v2.5.0",
+  "model_family": "XGBoost",
+  "synthetic": false,
+  "regulatory_disclaimer": "NOT A MEDICAL DEVICE \u2014 Research Prototype Only (\u00a79)"
+}

@@ -1,0 +1,7 @@
+# English UI & clinician disclaimer localization strings (cdss.app.i18n, §2.2.4, §4)
+
+language: "en"
+app_title: "Interpretable-CDSS (CPU-Only Research Prototype)"
+disclaimer: "RESEARCH PROTOTYPE ONLY — NOT A CERTIFIED MEDICAL DEVICE (§9). Risk estimates and evidence pointers require clinician judgment; no treatment recommendations are generated."
+safe_fallback: "Safety Kill-Switch Active — ML Risk Scores Suppressed."
+provenance_notice: "Only Heart Failure (Faisalabad) is locally collected Pakistani data; other cohorts are regional/external benchmarks."

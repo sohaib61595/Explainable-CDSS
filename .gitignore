@@ -1,0 +1,58 @@
+# Interpretable-CDSS .gitignore
+# Operating Rule #10: Privacy by design — raw patient datasets and local audit logs MUST NOT be committed.
+
+# Raw / intermediate / processed datasets
+datasets/*.csv
+datasets/*.parquet
+datasets/*.xlsx
+datasets/*.zip
+data/raw/
+data/interim/
+data/processed/
+
+# Model binaries (reproducible via make all / training pipeline; keep cards & metrics)
+models/*.joblib
+models/bundles/*.joblib
+models/*/*/model.joblib
+!models/*/*/card.json
+!models/*/*/metrics.json
+!models/*/*/data_hash.txt
+
+# Generated runtime/build/library caches
+catboost_info/
+cachedir/
+.hypothesis/
+.coverage
+reports/figures/plotly.min.js
+
+# Sensitive / local runtime logs & audit files
+reports/audit_*.jsonl
+*.jsonl
+*.log
+
+# Virtual environments
+.venv/
+venv/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+*.spec
+
+# Node / React artifacts
+react_app/node_modules/
+react_app/dist/
+node_modules/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

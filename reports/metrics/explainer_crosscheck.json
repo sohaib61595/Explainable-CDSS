@@ -1,0 +1,46 @@
+{
+  "chronic_kidney_disease": {
+    "n_instances_audited": 12,
+    "treeshap_vs_lime": {
+      "mean_spearman_rank_corr": 0.1021,
+      "mean_top3_jaccard_overlap": 0.4667
+    },
+    "treeshap_vs_ebm_native": {
+      "mean_spearman_rank_corr": 0.7623,
+      "mean_top3_jaccard_overlap": 0.7417
+    }
+  },
+  "early_stage_diabetes": {
+    "n_instances_audited": 12,
+    "treeshap_vs_lime": {
+      "mean_spearman_rank_corr": 0.7225,
+      "mean_top3_jaccard_overlap": 0.8333
+    },
+    "treeshap_vs_ebm_native": {
+      "mean_spearman_rank_corr": 0.6417,
+      "mean_top3_jaccard_overlap": 0.8333
+    }
+  },
+  "pakistan_heart_failure": {
+    "n_instances_audited": 12,
+    "treeshap_vs_lime": {
+      "mean_spearman_rank_corr": 0.4955,
+      "mean_top3_jaccard_overlap": 0.6167
+    },
+    "treeshap_vs_ebm_native": {
+      "mean_spearman_rank_corr": 0.7439,
+      "mean_top3_jaccard_overlap": 0.6833
+    }
+  },
+  "triage_acuity": {
+    "n_instances_audited": 12,
+    "treeshap_vs_lime": {
+      "mean_spearman_rank_corr": 0.3175,
+      "mean_top3_jaccard_overlap": 0.1833
+    },
+    "treeshap_vs_ebm_native": {
+      "mean_spearman_rank_corr": 0.707,
+      "mean_top3_jaccard_overlap": 0.5917
+    }
+  }
+}

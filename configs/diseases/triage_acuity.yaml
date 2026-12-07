@@ -1,0 +1,103 @@
+disease_id: "triage_acuity"
+display_name: "Emergency Department Triage Acuity (ESI 1–2)"
+display_name_ur: "ایمرجنسی ٹرائیج ترجیح"
+icd10_reference: "R57.9"
+organ_system: "Acute Care / Triage"
+category: "acute"
+acuity_tier: 5
+
+data_source:
+  filepath: "datasets/triage.csv"
+  has_header: false
+  target_column: "col_9_acuity"
+  target_rule: "lte_2"
+  leakage_deny_list:
+    - "subject_id"
+    - "stay_id"
+    - "acuity"
+
+honest_expected_range:
+  roc_auc_min: 0.85
+  roc_auc_max: 0.95
+  trigger_too_good_audit: true
+  note: "MIMIC-IV ED single-snapshot triage data (no rolling hourly ICU slopes)."
+
+preprocessing:
+  cleaner_type: "triage_extractor"
+  filter_high_missing: true
+  max_missing_fraction: 0.25
+  add_missing_indicator: true
+
+model_spec:
+  selected_family: "LightGBM"
+  candidates: ["LightGBM", "XGBoost", "CatBoost", "RandomForest", "MLPClassifier_CPU_Sanity"]
+  optuna_tuning:
+    enabled: false
+    n_trials: 4
+
+clinical_expectations:
+  - feature: "o2sat"
+    expected_direction: "higher_risk_when_lower"
+    clinical_rationale: "Hypoxemia triggers emergent ESI acuity classification (ESI Handbook)."
+  - feature: "heartrate"
+    expected_direction: "higher_risk_when_higher"
+    clinical_rationale: "Marked tachycardia flags acute hemodynamic/systemic distress."
+  - feature: "pain_score"
+    expected_direction: "higher_risk_when_higher"
+    clinical_rationale: "Severe pain scales (e.g. chest pain) elevate ESI level priority."
+
+input_form_metadata:
+  - key: "temp"
+    canonical_field: "temperature"
+    field_type: "float"
+    unit: "°F"
+    valid_range: [90.0, 108.0]
+    default_value: 98.4
+    label_en: "Body Temperature"
+    label_ur: "جسم کا درجہ حرارت"
+    group: "vitals"
+  - key: "hr"
+    canonical_field: "heartrate"
+    field_type: "float"
+    unit: "bpm"
+    valid_range: [20, 240]
+    default_value: 80
+    label_en: "Heart Rate"
+    label_ur: "دل کی دھڑکن"
+    group: "vitals"
+  - key: "rr"
+    canonical_field: "resprate"
+    field_type: "float"
+    unit: "/min"
+    valid_range: [4, 60]
+    default_value: 18
+    label_en: "Respiratory Rate"
+    label_ur: "سانس کی رفتار"
+    group: "vitals"
+  - key: "spo2"
+    canonical_field: "o2sat"
+    field_type: "float"
+    unit: "%"
+    valid_range: [40, 100]
+    default_value: 98
+    label_en: "Pulse Oximetry SpO2"
+    label_ur: "آکسیجن کی سطح"
+    group: "vitals"
+  - key: "sys"
+    canonical_field: "sbp"
+    field_type: "float"
+    unit: "mmHg"
+    valid_range: [40, 260]
+    default_value: 130
+    label_en: "Systolic Blood Pressure"
+    label_ur: "سسٹولک بلڈ پریشر"
+    group: "vitals"
+  - key: "chestTightness"
+    canonical_field: "cc_chest_pain"
+    field_type: "binary"
+    unit: "bool"
+    valid_range: [0, 1]
+    default_value: 0
+    label_en: "Chest Tightness / Pain"
+    label_ur: "سینے میں دباؤ یا درد"
+    group: "symptoms"

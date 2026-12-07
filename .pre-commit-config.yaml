@@ -1,0 +1,23 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: Ruff Lint
+        entry: python -m ruff check src tests ml_pipeline scripts tools
+        language: system
+        pass_filenames: false
+      - id: black-check
+        name: Black Format Check
+        entry: python -m black --check src/cdss tests/test_cdss_package.py
+        language: system
+        pass_filenames: false
+      - id: mypy-check
+        name: Mypy Static Type Check
+        entry: python -m mypy src --ignore-missing-imports
+        language: system
+        pass_filenames: false
+      - id: docs-check
+        name: Documentation Integrity Check
+        entry: python scripts/make_pipeline.py docs-check
+        language: system
+        pass_filenames: false

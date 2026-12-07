@@ -1,0 +1,250 @@
+{
+  "model_id": "pakistan_heart_failure",
+  "model_name": "Heart Failure Decompensation & Survival",
+  "icd10_reference": "I50.9",
+  "selected_model_family": "CatBoost",
+  "low_missingness_filter_applied": false,
+  "missingness_indicators_included": false,
+  "base_input_features": [
+    "age",
+    "anaemia",
+    "creatinine_phosphokinase",
+    "diabetes",
+    "ejection_fraction",
+    "high_blood_pressure",
+    "platelets",
+    "serum_creatinine",
+    "serum_sodium",
+    "sex",
+    "smoking"
+  ],
+  "transformed_features": [
+    "age",
+    "anaemia",
+    "creatinine_phosphokinase",
+    "diabetes",
+    "ejection_fraction",
+    "high_blood_pressure",
+    "platelets",
+    "serum_creatinine",
+    "serum_sodium",
+    "sex",
+    "smoking"
+  ],
+  "validation_protocol": "Repeated Stratified K-Fold CV (5x3 = 15 Folds)",
+  "metrics": {
+    "n_samples": 299,
+    "n_splits": 5,
+    "n_repeats": 3,
+    "total_folds_evaluated": 15,
+    "roc_auc": 0.7967,
+    "roc_auc_95ci": [
+      0.7368,
+      0.8517
+    ],
+    "roc_auc_fold_std": 0.0607,
+    "brier_score": 0.1635,
+    "brier_score_95ci": [
+      0.1415,
+      0.1857
+    ],
+    "ece": 0.0621,
+    "ece_95ci": [
+      0.0444,
+      0.1179
+    ],
+    "calibration_slope": 1.2242,
+    "calibration_intercept": 0.2154,
+    "accuracy": 0.7391,
+    "accuracy_95ci": [
+      0.6856,
+      0.7893
+    ],
+    "sensitivity_recall": 0.4271,
+    "sensitivity_95ci": [
+      0.3269,
+      0.5244
+    ],
+    "specificity": 0.8867,
+    "f1_score": 0.5125,
+    "f1_score_95ci": [
+      0.4109,
+      0.605
+    ],
+    "fit_time_sec_mean": 0.1198,
+    "inference_latency_ms_per_patient": 0.0463,
+    "confusion_matrix": {
+      "true_negative": 180,
+      "false_positive": 23,
+      "false_negative": 55,
+      "true_positive": 41
+    },
+    "calibration_curve_bins": [
+      {
+        "bin_mid": 0.05,
+        "mean_predicted_prob": 0.0888,
+        "fraction_positives": 0.0,
+        "count": 12
+      },
+      {
+        "bin_mid": 0.15,
+        "mean_predicted_prob": 0.1461,
+        "fraction_positives": 0.1094,
+        "count": 128
+      },
+      {
+        "bin_mid": 0.25,
+        "mean_predicted_prob": 0.2445,
+        "fraction_positives": 0.2162,
+        "count": 37
+      },
+      {
+        "bin_mid": 0.35,
+        "mean_predicted_prob": 0.3488,
+        "fraction_positives": 0.5417,
+        "count": 24
+      },
+      {
+        "bin_mid": 0.45,
+        "mean_predicted_prob": 0.4536,
+        "fraction_positives": 0.5882,
+        "count": 34
+      },
+      {
+        "bin_mid": 0.55,
+        "mean_predicted_prob": 0.5365,
+        "fraction_positives": 0.5185,
+        "count": 27
+      },
+      {
+        "bin_mid": 0.65,
+        "mean_predicted_prob": 0.6449,
+        "fraction_positives": 0.7,
+        "count": 20
+      },
+      {
+        "bin_mid": 0.75,
+        "mean_predicted_prob": 0.7428,
+        "fraction_positives": 0.7143,
+        "count": 14
+      },
+      {
+        "bin_mid": 0.85,
+        "mean_predicted_prob": 0.8125,
+        "fraction_positives": 1.0,
+        "count": 3
+      }
+    ],
+    "decision_curve_analysis": {
+      "prevalence": 0.3211,
+      "n_samples": 299,
+      "curve": [
+        {
+          "threshold": 0.05,
+          "net_benefit_model": 0.2853,
+          "net_benefit_treat_all": 0.2853,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": false
+        },
+        {
+          "threshold": 0.1,
+          "net_benefit_model": 0.2501,
+          "net_benefit_treat_all": 0.2456,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.15,
+          "net_benefit_model": 0.2223,
+          "net_benefit_treat_all": 0.2013,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.2,
+          "net_benefit_model": 0.2099,
+          "net_benefit_treat_all": 0.1513,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.25,
+          "net_benefit_model": 0.1817,
+          "net_benefit_treat_all": 0.0948,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.3,
+          "net_benefit_model": 0.1787,
+          "net_benefit_treat_all": 0.0301,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.4,
+          "net_benefit_model": 0.1215,
+          "net_benefit_treat_all": -0.1315,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.5,
+          "net_benefit_model": 0.0602,
+          "net_benefit_treat_all": -0.3579,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.6,
+          "net_benefit_model": 0.0401,
+          "net_benefit_treat_all": -0.6973,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.7,
+          "net_benefit_model": 0.0123,
+          "net_benefit_treat_all": -1.2631,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.8,
+          "net_benefit_model": 0.01,
+          "net_benefit_treat_all": -2.3946,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.9,
+          "net_benefit_model": 0.0,
+          "net_benefit_treat_all": -5.7893,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": false
+        }
+      ],
+      "useful_threshold_range": [
+        0.1,
+        0.8
+      ],
+      "n_thresholds_beating_baselines": 10
+    }
+  },
+  "shap_global_importances": {
+    "ejection_fraction": 0.5096,
+    "serum_creatinine": 0.4207,
+    "age": 0.2826,
+    "serum_sodium": 0.0965,
+    "creatinine_phosphokinase": 0.0805,
+    "platelets": 0.072,
+    "high_blood_pressure": 0.0675,
+    "sex": 0.0352,
+    "anaemia": 0.0272,
+    "diabetes": 0.0174,
+    "smoking": 0.007
+  },
+  "shap_base_expected_value": -0.9488,
+  "artifact_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\pakistan_heart_failure_pipeline.joblib",
+  "surrogate_artifact_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\pakistan_heart_failure_surrogate.joblib"
+}

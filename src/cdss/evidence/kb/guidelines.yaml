@@ -1,0 +1,15 @@
+# Offline guideline KB (cdss.evidence.kb, L5, §4) synced with configs/evidence_cards.json
+
+cards_source: "../configs/evidence_cards.json"
+offline_only: true
+verified_guideline_anchors:
+  - id: "KDIGO 2024"
+    identifier: "DOI: 10.1016/j.kint.2023.10.018"
+  - id: "ADA 2024"
+    identifier: "DOI: 10.2337/dc24-S002"
+  - id: "ESC 2021"
+    identifier: "DOI: 10.1093/eurheartj/ehab368"
+  - id: "WHO PEN 2020"
+    identifier: "ISBN: 978-92-4-000922-6"
+  - id: "ESI Handbook"
+    identifier: "AHRQ Pub. No. 12-0014"

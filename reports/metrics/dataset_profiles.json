@@ -1,0 +1,823 @@
+{
+  "chronic_kidney_disease": {
+    "dataset_name": "chronic_kidney_disease",
+    "filepath": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\datasets\\chronic_kidney_disease.csv",
+    "n_rows": 400,
+    "n_columns": 25,
+    "columns": {
+      "age": {
+        "dtype": "float64",
+        "null_count": 9,
+        "null_percent": 2.25,
+        "n_unique": 76,
+        "mean": 51.483,
+        "std": 17.17,
+        "min": 2.0,
+        "q25": 42.0,
+        "median": 55.0,
+        "q75": 64.5,
+        "max": 90.0
+      },
+      "bp": {
+        "dtype": "float64",
+        "null_count": 12,
+        "null_percent": 3.0,
+        "n_unique": 10,
+        "mean": 76.469,
+        "std": 13.684,
+        "min": 50.0,
+        "q25": 70.0,
+        "median": 80.0,
+        "q75": 80.0,
+        "max": 180.0
+      },
+      "sg": {
+        "dtype": "float64",
+        "null_count": 47,
+        "null_percent": 11.75,
+        "n_unique": 5,
+        "mean": 1.017,
+        "std": 0.006,
+        "min": 1.005,
+        "q25": 1.01,
+        "median": 1.02,
+        "q75": 1.02,
+        "max": 1.025
+      },
+      "al": {
+        "dtype": "float64",
+        "null_count": 46,
+        "null_percent": 11.5,
+        "n_unique": 6,
+        "mean": 1.017,
+        "std": 1.353,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 2.0,
+        "max": 5.0
+      },
+      "su": {
+        "dtype": "float64",
+        "null_count": 49,
+        "null_percent": 12.25,
+        "n_unique": 6,
+        "mean": 0.45,
+        "std": 1.099,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 5.0
+      },
+      "rbc": {
+        "dtype": "object",
+        "null_count": 152,
+        "null_percent": 38.0,
+        "n_unique": 2,
+        "top_values": {
+          "normal": 201,
+          "nan": 152,
+          "abnormal": 47
+        }
+      },
+      "pc": {
+        "dtype": "object",
+        "null_count": 65,
+        "null_percent": 16.25,
+        "n_unique": 2,
+        "top_values": {
+          "normal": 259,
+          "abnormal": 76,
+          "nan": 65
+        }
+      },
+      "pcc": {
+        "dtype": "object",
+        "null_count": 4,
+        "null_percent": 1.0,
+        "n_unique": 2,
+        "top_values": {
+          "notpresent": 354,
+          "present": 42,
+          "nan": 4
+        }
+      },
+      "ba": {
+        "dtype": "object",
+        "null_count": 4,
+        "null_percent": 1.0,
+        "n_unique": 2,
+        "top_values": {
+          "notpresent": 374,
+          "present": 22,
+          "nan": 4
+        }
+      },
+      "bgr": {
+        "dtype": "float64",
+        "null_count": 44,
+        "null_percent": 11.0,
+        "n_unique": 146,
+        "mean": 148.037,
+        "std": 79.282,
+        "min": 22.0,
+        "q25": 99.0,
+        "median": 121.0,
+        "q75": 163.0,
+        "max": 490.0
+      },
+      "bu": {
+        "dtype": "float64",
+        "null_count": 19,
+        "null_percent": 4.75,
+        "n_unique": 118,
+        "mean": 57.426,
+        "std": 50.503,
+        "min": 1.5,
+        "q25": 27.0,
+        "median": 42.0,
+        "q75": 66.0,
+        "max": 391.0
+      },
+      "sc": {
+        "dtype": "float64",
+        "null_count": 17,
+        "null_percent": 4.25,
+        "n_unique": 84,
+        "mean": 3.072,
+        "std": 5.741,
+        "min": 0.4,
+        "q25": 0.9,
+        "median": 1.3,
+        "q75": 2.8,
+        "max": 76.0
+      },
+      "sod": {
+        "dtype": "float64",
+        "null_count": 87,
+        "null_percent": 21.75,
+        "n_unique": 34,
+        "mean": 137.529,
+        "std": 10.409,
+        "min": 4.5,
+        "q25": 135.0,
+        "median": 138.0,
+        "q75": 142.0,
+        "max": 163.0
+      },
+      "pot": {
+        "dtype": "float64",
+        "null_count": 88,
+        "null_percent": 22.0,
+        "n_unique": 40,
+        "mean": 4.627,
+        "std": 3.194,
+        "min": 2.5,
+        "q25": 3.8,
+        "median": 4.4,
+        "q75": 4.9,
+        "max": 47.0
+      },
+      "hemo": {
+        "dtype": "float64",
+        "null_count": 52,
+        "null_percent": 13.0,
+        "n_unique": 115,
+        "mean": 12.526,
+        "std": 2.913,
+        "min": 3.1,
+        "q25": 10.3,
+        "median": 12.65,
+        "q75": 15.0,
+        "max": 17.8
+      },
+      "pcv": {
+        "dtype": "float64",
+        "null_count": 71,
+        "null_percent": 17.75,
+        "n_unique": 42,
+        "mean": 38.884,
+        "std": 8.99,
+        "min": 9.0,
+        "q25": 32.0,
+        "median": 40.0,
+        "q75": 45.0,
+        "max": 54.0
+      },
+      "wbcc": {
+        "dtype": "float64",
+        "null_count": 106,
+        "null_percent": 26.5,
+        "n_unique": 89,
+        "mean": 8406.122,
+        "std": 2944.474,
+        "min": 2200.0,
+        "q25": 6500.0,
+        "median": 8000.0,
+        "q75": 9800.0,
+        "max": 26400.0
+      },
+      "rbcc": {
+        "dtype": "float64",
+        "null_count": 131,
+        "null_percent": 32.75,
+        "n_unique": 45,
+        "mean": 4.707,
+        "std": 1.025,
+        "min": 2.1,
+        "q25": 3.9,
+        "median": 4.8,
+        "q75": 5.4,
+        "max": 8.0
+      },
+      "htn": {
+        "dtype": "object",
+        "null_count": 2,
+        "null_percent": 0.5,
+        "n_unique": 2,
+        "top_values": {
+          "no": 251,
+          "yes": 147,
+          "nan": 2
+        }
+      },
+      "dm": {
+        "dtype": "object",
+        "null_count": 2,
+        "null_percent": 0.5,
+        "n_unique": 3,
+        "top_values": {
+          "no": 260,
+          "yes": 137,
+          "nan": 2,
+          "\tno": 1
+        }
+      },
+      "cad": {
+        "dtype": "object",
+        "null_count": 2,
+        "null_percent": 0.5,
+        "n_unique": 2,
+        "top_values": {
+          "no": 364,
+          "yes": 34,
+          "nan": 2
+        }
+      },
+      "appet": {
+        "dtype": "object",
+        "null_count": 1,
+        "null_percent": 0.25,
+        "n_unique": 2,
+        "top_values": {
+          "good": 317,
+          "poor": 82,
+          "nan": 1
+        }
+      },
+      "pe": {
+        "dtype": "object",
+        "null_count": 1,
+        "null_percent": 0.25,
+        "n_unique": 2,
+        "top_values": {
+          "no": 323,
+          "yes": 76,
+          "nan": 1
+        }
+      },
+      "ane": {
+        "dtype": "object",
+        "null_count": 1,
+        "null_percent": 0.25,
+        "n_unique": 2,
+        "top_values": {
+          "no": 339,
+          "yes": 60,
+          "nan": 1
+        }
+      },
+      "target": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 3,
+        "top_values": {
+          "ckd": 248,
+          "notckd": 150,
+          "ckd\t": 2
+        }
+      }
+    }
+  },
+  "early_stage_diabetes": {
+    "dataset_name": "early_stage_diabetes",
+    "filepath": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\datasets\\early_stage_diabetes.csv",
+    "n_rows": 520,
+    "n_columns": 17,
+    "columns": {
+      "age": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 51,
+        "mean": 48.029,
+        "std": 12.151,
+        "min": 16.0,
+        "q25": 39.0,
+        "median": 47.5,
+        "q75": 57.0,
+        "max": 90.0
+      },
+      "gender": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "Male": 328,
+          "Female": 192
+        }
+      },
+      "polyuria": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "No": 262,
+          "Yes": 258
+        }
+      },
+      "polydipsia": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "No": 287,
+          "Yes": 233
+        }
+      },
+      "sudden_weight_loss": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "No": 303,
+          "Yes": 217
+        }
+      },
+      "weakness": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "Yes": 305,
+          "No": 215
+        }
+      },
+      "polyphagia": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "No": 283,
+          "Yes": 237
+        }
+      },
+      "genital_thrush": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "No": 404,
+          "Yes": 116
+        }
+      },
+      "visual_blurring": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "No": 287,
+          "Yes": 233
+        }
+      },
+      "itching": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "No": 267,
+          "Yes": 253
+        }
+      },
+      "irritability": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "No": 394,
+          "Yes": 126
+        }
+      },
+      "delayed_healing": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "No": 281,
+          "Yes": 239
+        }
+      },
+      "partial_paresis": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "No": 296,
+          "Yes": 224
+        }
+      },
+      "muscle_stiffness": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "No": 325,
+          "Yes": 195
+        }
+      },
+      "alopecia": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "No": 341,
+          "Yes": 179
+        }
+      },
+      "obesity": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "No": 432,
+          "Yes": 88
+        }
+      },
+      "target": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "top_values": {
+          "Positive": 320,
+          "Negative": 200
+        }
+      }
+    }
+  },
+  "pakistan_heart_failure": {
+    "dataset_name": "pakistan_heart_failure",
+    "filepath": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\datasets\\pakistan_heart_failure.csv",
+    "n_rows": 299,
+    "n_columns": 13,
+    "columns": {
+      "age": {
+        "dtype": "float64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 47,
+        "mean": 60.834,
+        "std": 11.895,
+        "min": 40.0,
+        "q25": 51.0,
+        "median": 60.0,
+        "q75": 70.0,
+        "max": 95.0
+      },
+      "anaemia": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "mean": 0.431,
+        "std": 0.496,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 1.0,
+        "max": 1.0
+      },
+      "creatinine_phosphokinase": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 208,
+        "mean": 581.839,
+        "std": 970.288,
+        "min": 23.0,
+        "q25": 116.5,
+        "median": 250.0,
+        "q75": 582.0,
+        "max": 7861.0
+      },
+      "diabetes": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "mean": 0.418,
+        "std": 0.494,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 1.0,
+        "max": 1.0
+      },
+      "ejection_fraction": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 17,
+        "mean": 38.084,
+        "std": 11.835,
+        "min": 14.0,
+        "q25": 30.0,
+        "median": 38.0,
+        "q75": 45.0,
+        "max": 80.0
+      },
+      "high_blood_pressure": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "mean": 0.351,
+        "std": 0.478,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 1.0,
+        "max": 1.0
+      },
+      "platelets": {
+        "dtype": "float64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 176,
+        "mean": 263358.029,
+        "std": 97804.237,
+        "min": 25100.0,
+        "q25": 212500.0,
+        "median": 262000.0,
+        "q75": 303500.0,
+        "max": 850000.0
+      },
+      "serum_creatinine": {
+        "dtype": "float64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 40,
+        "mean": 1.394,
+        "std": 1.035,
+        "min": 0.5,
+        "q25": 0.9,
+        "median": 1.1,
+        "q75": 1.4,
+        "max": 9.4
+      },
+      "serum_sodium": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 27,
+        "mean": 136.625,
+        "std": 4.412,
+        "min": 113.0,
+        "q25": 134.0,
+        "median": 137.0,
+        "q75": 140.0,
+        "max": 148.0
+      },
+      "sex": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "mean": 0.649,
+        "std": 0.478,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 1.0
+      },
+      "smoking": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "mean": 0.321,
+        "std": 0.468,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 1.0,
+        "max": 1.0
+      },
+      "time": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 148,
+        "mean": 130.261,
+        "std": 77.614,
+        "min": 4.0,
+        "q25": 73.0,
+        "median": 115.0,
+        "q75": 203.0,
+        "max": 285.0
+      },
+      "target": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2,
+        "mean": 0.321,
+        "std": 0.468,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.0,
+        "q75": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "triage_acuity": {
+    "dataset_name": "triage_acuity",
+    "filepath": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\datasets\\triage.csv",
+    "n_rows": 4000,
+    "n_columns": 11,
+    "columns": {
+      "0": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 2069,
+        "mean": 10044387.563,
+        "std": 8102.257,
+        "min": 10000032.0,
+        "q25": 10045583.75,
+        "median": 10046407.5,
+        "q75": 10047272.0,
+        "max": 10048096.0
+      },
+      "1": {
+        "dtype": "int64",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 4000,
+        "mean": 30494291.537,
+        "std": 1372678.907,
+        "min": 30017303.0,
+        "q25": 30118994.5,
+        "median": 30220709.5,
+        "q75": 30324119.75,
+        "max": 39968716.0
+      },
+      "2": {
+        "dtype": "float64",
+        "null_count": 423,
+        "null_percent": 10.57,
+        "n_unique": 53,
+        "mean": 98.125,
+        "std": 0.947,
+        "min": 95.6,
+        "q25": 97.5,
+        "median": 98.1,
+        "q75": 98.6,
+        "max": 101.4
+      },
+      "3": {
+        "dtype": "float64",
+        "null_count": 346,
+        "null_percent": 8.65,
+        "n_unique": 92,
+        "mean": 91.645,
+        "std": 18.855,
+        "min": 43.0,
+        "q25": 77.0,
+        "median": 91.0,
+        "q75": 105.0,
+        "max": 157.0
+      },
+      "4": {
+        "dtype": "float64",
+        "null_count": 346,
+        "null_percent": 8.65,
+        "n_unique": 20,
+        "mean": 18.108,
+        "std": 3.136,
+        "min": 12.0,
+        "q25": 16.0,
+        "median": 18.0,
+        "q75": 19.0,
+        "max": 32.0
+      },
+      "5": {
+        "dtype": "float64",
+        "null_count": 331,
+        "null_percent": 8.28,
+        "n_unique": 16,
+        "mean": 97.593,
+        "std": 2.522,
+        "min": 78.0,
+        "q25": 96.0,
+        "median": 98.0,
+        "q75": 100.0,
+        "max": 100.0
+      },
+      "6": {
+        "dtype": "float64",
+        "null_count": 348,
+        "null_percent": 8.7,
+        "n_unique": 121,
+        "mean": 135.622,
+        "std": 27.294,
+        "min": 70.0,
+        "q25": 115.0,
+        "median": 134.0,
+        "q75": 154.0,
+        "max": 218.0
+      },
+      "7": {
+        "dtype": "float64",
+        "null_count": 348,
+        "null_percent": 8.7,
+        "n_unique": 72,
+        "mean": 80.265,
+        "std": 18.622,
+        "min": 42.0,
+        "q25": 66.0,
+        "median": 80.0,
+        "q75": 95.0,
+        "max": 118.0
+      },
+      "8": {
+        "dtype": "object",
+        "null_count": 369,
+        "null_percent": 9.22,
+        "n_unique": 16,
+        "top_values": {
+          "0": 1200,
+          "10": 389,
+          "1": 383,
+          "nan": 369,
+          "8": 319
+        }
+      },
+      "9": {
+        "dtype": "float64",
+        "null_count": 173,
+        "null_percent": 4.32,
+        "n_unique": 4,
+        "mean": 2.369,
+        "std": 0.652,
+        "min": 1.0,
+        "q25": 2.0,
+        "median": 2.0,
+        "q75": 3.0,
+        "max": 4.0
+      },
+      "10": {
+        "dtype": "object",
+        "null_count": 0,
+        "null_percent": 0.0,
+        "n_unique": 182,
+        "top_values": {
+          "Abd pain": 105,
+          "Chest pain": 94,
+          "Dyspnea": 76,
+          "BRBPR": 66,
+          "Altered mental status": 63
+        }
+      }
+    }
+  }
+}

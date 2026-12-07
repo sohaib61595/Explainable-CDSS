@@ -1,0 +1,145 @@
+{
+  "chronic_kidney_disease": {
+    "triggered": true,
+    "trigger_threshold_auc": 0.98,
+    "observed_cv_auc": 0.9998,
+    "exact_duplicate_feature_rows": 0,
+    "top_single_feature_separators": [
+      {
+        "feature": "hemo",
+        "univariate_roc_auc": 0.9688,
+        "abs_pearson_r_target": 0.7689
+      },
+      {
+        "feature": "pcv",
+        "univariate_roc_auc": 0.9524,
+        "abs_pearson_r_target": 0.7414
+      },
+      {
+        "feature": "rbcc",
+        "univariate_roc_auc": 0.9243,
+        "abs_pearson_r_target": 0.6991
+      },
+      {
+        "feature": "sc",
+        "univariate_roc_auc": 0.9227,
+        "abs_pearson_r_target": 0.3
+      },
+      {
+        "feature": "sg",
+        "univariate_roc_auc": 0.9213,
+        "abs_pearson_r_target": 0.7322
+      }
+    ],
+    "near_deterministic_single_predictors": [
+      "hemo",
+      "pcv"
+    ],
+    "interpretation_warning": "WARNING (\u00a76 P4.5): Near-perfect discrimination detected. Audit confirms high univariate separability or duplicate rows (0 dup rows; top univariate: hemo=0.9688). Treat generalization conservatively on external cohorts."
+  },
+  "early_stage_diabetes": {
+    "triggered": true,
+    "trigger_threshold_auc": 0.98,
+    "observed_cv_auc": 0.9925,
+    "exact_duplicate_feature_rows": 269,
+    "top_single_feature_separators": [
+      {
+        "feature": "polyuria",
+        "univariate_roc_auc": 0.8422,
+        "abs_pearson_r_target": 0.6659
+      },
+      {
+        "feature": "polydipsia",
+        "univariate_roc_auc": 0.8316,
+        "abs_pearson_r_target": 0.6487
+      },
+      {
+        "feature": "gender",
+        "univariate_roc_auc": 0.7228,
+        "abs_pearson_r_target": 0.4492
+      },
+      {
+        "feature": "sudden_weight_loss",
+        "univariate_roc_auc": 0.7212,
+        "abs_pearson_r_target": 0.4366
+      },
+      {
+        "feature": "partial_paresis",
+        "univariate_roc_auc": 0.72,
+        "abs_pearson_r_target": 0.4323
+      }
+    ],
+    "near_deterministic_single_predictors": [],
+    "interpretation_warning": "WARNING (\u00a76 P4.5): Near-perfect discrimination detected. Audit confirms high univariate separability or duplicate rows (269 dup rows; top univariate: polyuria=0.8422). Treat generalization conservatively on external cohorts."
+  },
+  "pakistan_heart_failure": {
+    "triggered": false,
+    "trigger_threshold_auc": 0.98,
+    "observed_cv_auc": 0.7967,
+    "exact_duplicate_feature_rows": 0,
+    "top_single_feature_separators": [
+      {
+        "feature": "serum_creatinine",
+        "univariate_roc_auc": 0.7281,
+        "abs_pearson_r_target": 0.2943
+      },
+      {
+        "feature": "ejection_fraction",
+        "univariate_roc_auc": 0.6761,
+        "abs_pearson_r_target": 0.2686
+      },
+      {
+        "feature": "age",
+        "univariate_roc_auc": 0.6346,
+        "abs_pearson_r_target": 0.2537
+      },
+      {
+        "feature": "serum_sodium",
+        "univariate_roc_auc": 0.6292,
+        "abs_pearson_r_target": 0.1952
+      },
+      {
+        "feature": "high_blood_pressure",
+        "univariate_roc_auc": 0.5406,
+        "abs_pearson_r_target": 0.0794
+      }
+    ],
+    "near_deterministic_single_predictors": [],
+    "interpretation_warning": "AUROC within realistic non-separable clinical bounds (<0.98)."
+  },
+  "triage_acuity": {
+    "triggered": false,
+    "trigger_threshold_auc": 0.98,
+    "observed_cv_auc": 0.9031,
+    "exact_duplicate_feature_rows": 144,
+    "top_single_feature_separators": [
+      {
+        "feature": "dbp",
+        "univariate_roc_auc": 0.6176,
+        "abs_pearson_r_target": 0.2059
+      },
+      {
+        "feature": "pain_score",
+        "univariate_roc_auc": 0.6144,
+        "abs_pearson_r_target": 0.2105
+      },
+      {
+        "feature": "sbp",
+        "univariate_roc_auc": 0.6076,
+        "abs_pearson_r_target": 0.1842
+      },
+      {
+        "feature": "o2sat",
+        "univariate_roc_auc": 0.6035,
+        "abs_pearson_r_target": 0.2115
+      },
+      {
+        "feature": "heartrate",
+        "univariate_roc_auc": 0.5903,
+        "abs_pearson_r_target": 0.1547
+      }
+    ],
+    "near_deterministic_single_predictors": [],
+    "interpretation_warning": "AUROC within realistic non-separable clinical bounds (<0.98)."
+  }
+}

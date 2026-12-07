@@ -1,0 +1,313 @@
+{
+  "model_id": "chronic_kidney_disease",
+  "model_name": "Chronic Kidney Disease Progression",
+  "icd10_reference": "N18.9",
+  "selected_model_family": "LightGBM",
+  "low_missingness_filter_applied": true,
+  "missingness_indicators_included": true,
+  "base_input_features": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wbcc",
+    "rbcc",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "transformed_features": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "pc",
+    "pcc",
+    "ba",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane",
+    "age_missing_ind",
+    "bp_missing_ind",
+    "sg_missing_ind",
+    "al_missing_ind",
+    "su_missing_ind",
+    "pc_missing_ind",
+    "pcc_missing_ind",
+    "ba_missing_ind",
+    "bgr_missing_ind",
+    "bu_missing_ind",
+    "sc_missing_ind",
+    "sod_missing_ind",
+    "pot_missing_ind",
+    "hemo_missing_ind",
+    "pcv_missing_ind",
+    "htn_missing_ind",
+    "dm_missing_ind",
+    "cad_missing_ind",
+    "appet_missing_ind",
+    "pe_missing_ind",
+    "ane_missing_ind"
+  ],
+  "validation_protocol": "Repeated Stratified K-Fold CV (5x3 = 15 Folds)",
+  "metrics": {
+    "n_samples": 400,
+    "n_splits": 5,
+    "n_repeats": 3,
+    "total_folds_evaluated": 15,
+    "roc_auc": 0.9998,
+    "roc_auc_95ci": [
+      0.9994,
+      1.0
+    ],
+    "roc_auc_fold_std": 0.0007,
+    "brier_score": 0.0044,
+    "brier_score_95ci": [
+      0.0011,
+      0.0093
+    ],
+    "ece": 0.0123,
+    "ece_95ci": [
+      0.0108,
+      0.0198
+    ],
+    "calibration_slope": 1.72,
+    "calibration_intercept": 0.4732,
+    "accuracy": 0.995,
+    "accuracy_95ci": [
+      0.9875,
+      1.0
+    ],
+    "sensitivity_recall": 0.996,
+    "sensitivity_95ci": [
+      0.9873,
+      1.0
+    ],
+    "specificity": 0.9933,
+    "f1_score": 0.996,
+    "f1_score_95ci": [
+      0.99,
+      1.0
+    ],
+    "fit_time_sec_mean": 0.0292,
+    "inference_latency_ms_per_patient": 0.125,
+    "confusion_matrix": {
+      "true_negative": 149,
+      "false_positive": 1,
+      "false_negative": 1,
+      "true_positive": 249
+    },
+    "calibration_curve_bins": [
+      {
+        "bin_mid": 0.05,
+        "mean_predicted_prob": 0.0085,
+        "fraction_positives": 0.0,
+        "count": 142
+      },
+      {
+        "bin_mid": 0.15,
+        "mean_predicted_prob": 0.1413,
+        "fraction_positives": 0.1667,
+        "count": 6
+      },
+      {
+        "bin_mid": 0.25,
+        "mean_predicted_prob": 0.22,
+        "fraction_positives": 0.0,
+        "count": 2
+      },
+      {
+        "bin_mid": 0.55,
+        "mean_predicted_prob": 0.5887,
+        "fraction_positives": 0.5,
+        "count": 2
+      },
+      {
+        "bin_mid": 0.75,
+        "mean_predicted_prob": 0.757,
+        "fraction_positives": 1.0,
+        "count": 2
+      },
+      {
+        "bin_mid": 0.85,
+        "mean_predicted_prob": 0.8734,
+        "fraction_positives": 1.0,
+        "count": 3
+      },
+      {
+        "bin_mid": 0.95,
+        "mean_predicted_prob": 0.9915,
+        "fraction_positives": 1.0,
+        "count": 243
+      }
+    ],
+    "decision_curve_analysis": {
+      "prevalence": 0.625,
+      "n_samples": 400,
+      "curve": [
+        {
+          "threshold": 0.05,
+          "net_benefit_model": 0.6238,
+          "net_benefit_treat_all": 0.6053,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.1,
+          "net_benefit_model": 0.6228,
+          "net_benefit_treat_all": 0.5833,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.15,
+          "net_benefit_model": 0.6203,
+          "net_benefit_treat_all": 0.5588,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.2,
+          "net_benefit_model": 0.6206,
+          "net_benefit_treat_all": 0.5312,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.25,
+          "net_benefit_model": 0.6217,
+          "net_benefit_treat_all": 0.5,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.3,
+          "net_benefit_model": 0.6214,
+          "net_benefit_treat_all": 0.4643,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.4,
+          "net_benefit_model": 0.6208,
+          "net_benefit_treat_all": 0.375,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.5,
+          "net_benefit_model": 0.62,
+          "net_benefit_treat_all": 0.25,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.6,
+          "net_benefit_model": 0.62,
+          "net_benefit_treat_all": 0.0625,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.7,
+          "net_benefit_model": 0.62,
+          "net_benefit_treat_all": -0.25,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.8,
+          "net_benefit_model": 0.615,
+          "net_benefit_treat_all": -0.875,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        },
+        {
+          "threshold": 0.9,
+          "net_benefit_model": 0.6075,
+          "net_benefit_treat_all": -2.75,
+          "net_benefit_treat_none": 0.0,
+          "beats_both_baselines": true
+        }
+      ],
+      "useful_threshold_range": [
+        0.05,
+        0.9
+      ],
+      "n_thresholds_beating_baselines": 12
+    }
+  },
+  "shap_global_importances": {
+    "hemo": 1.5494,
+    "sg": 1.3531,
+    "sc": 0.9597,
+    "al": 0.8645,
+    "dm": 0.1936,
+    "htn": 0.1198,
+    "appet": 0.101,
+    "sod_missing_ind": 0.0912,
+    "bgr": 0.0886,
+    "hemo_missing_ind": 0.0632,
+    "pcv": 0.0551,
+    "age": 0.0435,
+    "sod": 0.028,
+    "pc_missing_ind": 0.0173,
+    "pot": 0.0119,
+    "bu": 0.0063,
+    "pcv_missing_ind": 0.0003,
+    "sg_missing_ind": 0.0001,
+    "bp": 0.0001,
+    "su": 0.0,
+    "pc": 0.0,
+    "pcc": 0.0,
+    "ba": 0.0,
+    "cad": 0.0,
+    "pe": 0.0,
+    "ane": 0.0,
+    "age_missing_ind": 0.0,
+    "bp_missing_ind": 0.0,
+    "al_missing_ind": 0.0,
+    "su_missing_ind": 0.0,
+    "pcc_missing_ind": 0.0,
+    "ba_missing_ind": 0.0,
+    "bgr_missing_ind": 0.0,
+    "bu_missing_ind": 0.0,
+    "sc_missing_ind": 0.0,
+    "pot_missing_ind": 0.0,
+    "htn_missing_ind": 0.0,
+    "dm_missing_ind": 0.0,
+    "cad_missing_ind": 0.0,
+    "appet_missing_ind": 0.0,
+    "pe_missing_ind": 0.0,
+    "ane_missing_ind": 0.0
+  },
+  "shap_base_expected_value": 1.5854,
+  "artifact_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\chronic_kidney_disease_pipeline.joblib",
+  "surrogate_artifact_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\chronic_kidney_disease_surrogate.joblib"
+}

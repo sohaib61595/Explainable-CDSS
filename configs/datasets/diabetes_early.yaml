@@ -1,0 +1,104 @@
+disease_id: "early_stage_diabetes"
+display_name: "Type 2 Diabetes Early-Stage Progression"
+display_name_ur: "ذیابیطس ٹائپ 2 کا ابتدائی خطرہ"
+icd10_reference: "E11.9"
+organ_system: "Endocrine / Metabolic"
+category: "metabolic"
+acuity_tier: 4
+
+data_source:
+  filepath: "datasets/early_stage_diabetes.csv"
+  has_header: true
+  target_column: "target"
+  target_mapping:
+    positive: 1
+    negative: 0
+  leakage_deny_list:
+    - "target"
+
+honest_expected_range:
+  roc_auc_min: 0.95
+  roc_auc_max: 0.99
+  trigger_too_good_audit: true
+  note: "Sylhet questionnaire cohort exhibits strong osmotic symptom separability; audited via §6 P4.5."
+
+preprocessing:
+  cleaner_type: "diabetes_encoder"
+  filter_high_missing: false
+  max_missing_fraction: 0.25
+  add_missing_indicator: false
+
+model_spec:
+  selected_family: "XGBoost"
+  candidates: ["LightGBM", "XGBoost", "CatBoost", "RandomForest", "MLPClassifier_CPU_Sanity"]
+  optuna_tuning:
+    enabled: true
+    n_trials: 4
+
+clinical_expectations:
+  - feature: "polyuria"
+    expected_direction: "higher_risk_when_higher"
+    clinical_rationale: "Osmotic diuresis (polyuria) is a hallmark early indicator of hyperglycemia (ADA 2024)."
+  - feature: "polydipsia"
+    expected_direction: "higher_risk_when_higher"
+    clinical_rationale: "Excessive thirst (polydipsia) compensates for fluid loss from glucosuria."
+  - feature: "age"
+    expected_direction: "higher_risk_when_higher"
+    clinical_rationale: "Advancing adult age increases insulin resistance risk in South Asian screening."
+
+input_form_metadata:
+  - key: "age"
+    canonical_field: "age"
+    field_type: "int"
+    unit: "years"
+    valid_range: [1, 115]
+    default_value: 48
+    label_en: "Patient Age"
+    label_ur: "مریض کی عمر"
+    group: "demographics"
+  - key: "sex"
+    canonical_field: "gender"
+    field_type: "category"
+    unit: "class"
+    valid_range: [0, 1]
+    category_options: ["Male", "Female"]
+    default_value: "Male"
+    label_en: "Biological Sex"
+    label_ur: "جنس"
+    group: "demographics"
+  - key: "polyuria"
+    canonical_field: "polyuria"
+    field_type: "binary"
+    unit: "bool"
+    valid_range: [0, 1]
+    default_value: 0
+    label_en: "Polyuria (Excessive Urination)"
+    label_ur: "پیشاب کی زیادتی"
+    group: "symptoms"
+  - key: "fatigue"
+    canonical_field: "weakness"
+    field_type: "binary"
+    unit: "bool"
+    valid_range: [0, 1]
+    default_value: 0
+    label_en: "Asthenia / Chronic Weakness"
+    label_ur: "کمزوری اور تھکاوٹ"
+    group: "symptoms"
+  - key: "hba1c"
+    canonical_field: "hba1c"
+    field_type: "float"
+    unit: "%"
+    valid_range: [3.0, 20.0]
+    default_value: 6.5
+    label_en: "HbA1c (Glycated Hemoglobin)"
+    label_ur: "ایچ بی اے ون سی"
+    group: "labs"
+  - key: "fbg"
+    canonical_field: "fbg"
+    field_type: "float"
+    unit: "mg/dL"
+    valid_range: [20, 900]
+    default_value: 115
+    label_en: "Fasting Blood Glucose"
+    label_ur: "فاسٹنگ شوگر"
+    group: "labs"

@@ -1,0 +1,66 @@
+{
+  "chronic_kidney_disease": {
+    "native_gbdt": {
+      "roc_auc": 0.9998,
+      "brier_score": 0.0044,
+      "ece": 0.0123,
+      "calibration_slope": 1.72,
+      "calibration_intercept": 0.4732
+    },
+    "platt_sigmoid_calibrated_gbdt": {
+      "roc_auc": 0.9998,
+      "brier_score": 0.005,
+      "ece": 0.0266,
+      "calibration_slope": 1.8796,
+      "calibration_intercept": 0.2614
+    }
+  },
+  "early_stage_diabetes": {
+    "native_gbdt": {
+      "roc_auc": 0.9925,
+      "brier_score": 0.0297,
+      "ece": 0.045,
+      "calibration_slope": 1.5721,
+      "calibration_intercept": 0.5059
+    },
+    "platt_sigmoid_calibrated_gbdt": {
+      "roc_auc": 0.9919,
+      "brier_score": 0.0313,
+      "ece": 0.0489,
+      "calibration_slope": 1.4544,
+      "calibration_intercept": 0.0438
+    }
+  },
+  "pakistan_heart_failure": {
+    "native_gbdt": {
+      "roc_auc": 0.7967,
+      "brier_score": 0.1635,
+      "ece": 0.0621,
+      "calibration_slope": 1.2242,
+      "calibration_intercept": 0.2154
+    },
+    "platt_sigmoid_calibrated_gbdt": {
+      "roc_auc": 0.7932,
+      "brier_score": 0.1663,
+      "ece": 0.0664,
+      "calibration_slope": 1.2228,
+      "calibration_intercept": 0.1373
+    }
+  },
+  "triage_acuity": {
+    "native_gbdt": {
+      "roc_auc": 0.9031,
+      "brier_score": 0.1344,
+      "ece": 0.0838,
+      "calibration_slope": 1.8442,
+      "calibration_intercept": -0.0362
+    },
+    "platt_sigmoid_calibrated_gbdt": {
+      "roc_auc": 0.9017,
+      "brier_score": 0.1267,
+      "ece": 0.0221,
+      "calibration_slope": 1.1082,
+      "calibration_intercept": -0.0075
+    }
+  }
+}

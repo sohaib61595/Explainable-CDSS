@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com">
+  function runCDSSAndNavigate() {
+    const data = {
+      name: patientDisplayName.textContent || "Tariq Mahmood",
+      age: inputAge.value,
+      weight: inputWeight.value,
+      height: inputHeight.value,
+      sys: inputSys.value,
+      dia: inputDia.value,
+      hr: inputHR.value,
+      spo2: inputSpo2.value,
+      rr: inputRR.value,
+      creatinine: inputCreatinine.value,
+      lvef: inputLVEF.value,
+      fbg: inputFBG.value,
+      hba1c: inputHba1c.value,
+      uacr: inputUACR.value,
+      na: inputNa.value,
+      k: inputK.value,
+      platelets: inputPlatelets.value,
+      dyspnea: symDyspnea.checked,
+      edema: symEdema.checked,
+      fatigue: symFatigue.checked,
+      polyuria: symPolyuria.checked,
+      chestTightness: symChestTightness.checked
+    };
+    localStorage.setItem('cdss_patient_data', JSON.stringify(data));
+    window.location.href = 'primary_risk_summary.html';
+  }
+
+  // Auto-load patient on intake open
+  window.addEventListener('DOMContentLoaded', () => {
+    const activeId = localStorage.getItem('current_active_patient_id');
+    if (activeId === 'PK-BHU-2024-9102') {
+      btnPresetAyesha.click();
+    } else {
+      btnPresetTariq.click();
+    }
+  });
+
+</script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-container":"#004f7b","on-primary-container":"#a3faef","surface-variant":"#d5e3fd","secondary":"#006399","surface":"#f8f9ff","surface-bright":"#f8f9ff","outline":"#6e7977","tertiary":"#863b00","on-surface":"#0d1c2f","secondary-container":"#7bc2ff","tertiary-fixed-dim":"#ffb68e","primary-container":"#0f766e","primary-fixed":"#9cf2e8","on-error-container":"#93000a","error":"#ba1a1a","on-tertiary-container":"#ffe4d7","surface-dim":"#ccdbf4","surface-container-highest":"#d5e3fd","inverse-on-surface":"#ebf1ff","on-tertiary":"#ffffff","on-primary-fixed":"#00201d","background":"#f8f9ff","outline-variant":"#bdc9c6","on-tertiary-fixed-variant":"#763300","surface-container-low":"#eff4ff","primary":"#005c55","surface-tint":"#006a63","on-error":"#ffffff","surface-container-lowest":"#ffffff","inverse-surface":"#233144","primary-fixed-dim":"#80d5cb","on-primary-fixed-variant":"#00504a","surface-container":"#e6eeff","inverse-primary":"#80d5cb","surface-container-high":"#dde9ff","error-container":"#ffdad6","secondary-fixed":"#cde5ff","secondary-fixed-dim":"#94ccff","on-primary":"#ffffff","on-surface-variant":"#3e4947","on-background":"#0d1c2f","on-secondary-fixed":"#001d32","tertiary-fixed":"#ffdbca","tertiary-container":"#ac4d01","on-secondary":"#ffffff","on-secondary-fixed-variant":"#004b74","on-tertiary-fixed":"#331200"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"gutter":"1rem","margin":"1rem","space-xl":"1.5rem","space-md":"0.75rem","space-lg":"1rem","space-xs":"0.25rem","gutter-mobile":"0.5rem","space-sm":"0.5rem","margin-mobile":"0.75rem"},fontFamily:{"display-lg":["Work Sans"],"headline-md":["Work Sans"],"label-sm":["Work Sans"],"label-md":["Work Sans"],"body-sm":["Work Sans"],"headline-sm":["Work Sans"],"body-lg":["Work Sans"],"title-md":["Work Sans"],"data-tabular":["JetBrains Mono"],"body-md":["Work Sans"],"headline-lg-mobile":["Work Sans"],"data-metric":["JetBrains Mono"],"headline-lg":["Work Sans"]},fontSize:{"display-lg":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["1.25rem",{"lineHeight":"1.75rem","fontWeight":"600"}],"label-sm":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.04em","fontWeight":"600"}],"label-md":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.05em","fontWeight":"600"}],"body-sm":["0.75rem",{"lineHeight":"1.125rem","fontWeight":"400"}],"headline-sm":["1.125rem",{"lineHeight":"1.5rem","fontWeight":"600"}],"body-lg":["1rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"title-md":["1rem",{"lineHeight":"1.375rem","fontWeight":"600"}],"data-tabular":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"500"}],"body-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"headline-lg-mobile":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"-0.01em","fontWeight":"600"}],"data-metric":["1.75rem",{"lineHeight":"2rem","letterSpacing":"-0.03em","fontWeight":"600"}],"headline-lg":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.01em","fontWeight":"600"}]}}}};
+  function runCDSSAndNavigate() {
+    const data = {
+      name: patientDisplayName.textContent || "Tariq Mahmood",
+      age: inputAge.value,
+      weight: inputWeight.value,
+      height: inputHeight.value,
+      sys: inputSys.value,
+      dia: inputDia.value,
+      hr: inputHR.value,
+      spo2: inputSpo2.value,
+      rr: inputRR.value,
+      creatinine: inputCreatinine.value,
+      lvef: inputLVEF.value,
+      fbg: inputFBG.value,
+      hba1c: inputHba1c.value,
+      uacr: inputUACR.value,
+      na: inputNa.value,
+      k: inputK.value,
+      platelets: inputPlatelets.value,
+      dyspnea: symDyspnea.checked,
+      edema: symEdema.checked,
+      fatigue: symFatigue.checked,
+      polyuria: symPolyuria.checked,
+      chestTightness: symChestTightness.checked
+    };
+    localStorage.setItem('cdss_patient_data', JSON.stringify(data));
+    window.location.href = 'primary_risk_summary.html';
+  }
+
+  // Auto-load patient on intake open
+  window.addEventListener('DOMContentLoaded', () => {
+    const activeId = localStorage.getItem('current_active_patient_id');
+    if (activeId === 'PK-BHU-2024-9102') {
+      btnPresetAyesha.click();
+    } else {
+      btnPresetTariq.click();
+    }
+  });
+
+</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest border-b border-outline-variant"><div class="bg-surface-container-high px-space-md py-0.5 flex flex-wrap items-center justify-between border-b border-outline-variant"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-tertiary text-sm">warning</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-bold">NOT A MEDICAL DEVICE — CLINICAL DECISION SUPPORT ASSISTANT</span><span class="text-outline-variant">|</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">ILLUSTRATIVE EXAMPLE</span></div><div class="flex items-center gap-space-md"><span class="font-label-sm text-label-sm text-on-surface-variant">VALIDATED FOR PRIMARY CARE / TRIAGE SIMULATION</span></div></div><div class="h-16 px-space-md flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 bg-primary flex items-center justify-center rounded"><span class="material-symbols-outlined text-on-primary text-xl">vital_signs</span></div><div><div class="font-title-md text-title-md font-bold tracking-tight text-on-surface flex items-center gap-space-xs">Interpretable-CDSS<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed px-1.5 py-0.5 rounded font-bold">v2.4-CLINICAL</span></div><div class="font-label-sm text-label-sm text-on-surface-variant">BHU / Primary Health Protocol Engine</div></div></div><div class="hidden xl:flex items-center pl-space-lg border-l border-outline-variant">
+<div class="flex items-center gap-space-xs font-label-md text-label-md">
+  <a href="patient_intake.html" class="flex items-center gap-1.5 px-2 py-1 rounded border border-outline-variant bg-surface-container-low font-semibold text-on-surface">
+    <span class="w-2 h-2 rounded-full bg-primary"></span>
+    <span>Step 1: Patient Data &amp; Labs</span>
+  </a>
+  <span class="material-symbols-outlined text-outline-variant text-sm">arrow_forward</span>
+  <a href="primary_risk_summary.html" class="flex items-center gap-1.5 px-2 py-1 rounded border border-outline-variant bg-surface-container-lowest font-medium text-on-surface-variant hover:text-on-surface">
+    <span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+    <span>Step 2: Most Probable Risk</span>
+  </a>
+  <span class="material-symbols-outlined text-outline-variant text-sm">arrow_forward</span>
+  <a href="all_diseases_overview.html" class="flex items-center gap-1.5 px-2 py-1 rounded border border-outline-variant bg-surface-container-lowest font-medium text-on-surface-variant hover:text-on-surface">
+    <span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+    <span>Step 3: Multi-Disease Overview</span>
+  </a>
+</div>
+</div></div></div><div class="flex items-center gap-space-md"><div class="hidden lg:flex items-center gap-1.5 bg-surface-container-low px-2.5 py-1.5 rounded border border-outline-variant"><span class="material-symbols-outlined text-primary text-base">stethoscope</span><span class="font-label-md text-label-md text-on-surface font-semibold">Role:</span><span class="font-label-md text-label-md text-primary font-bold">Clinician (OPD / BHU / Clinic)</span></div><div class="flex items-center bg-surface-container-low p-0.5 rounded border border-outline-variant"><button class="px-2 py-1 rounded font-label-sm text-label-sm font-bold bg-surface-container-lowest text-primary shadow-sm" type="button">EN</button><button class="px-2 py-1 rounded font-label-sm text-label-sm font-semibold text-on-surface-variant hover:text-on-surface" type="button">اردو</button></div><button class="flex items-center gap-1.5 bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container px-3 py-2 rounded font-label-md text-label-md font-semibold transition-colors" type="button"><span class="material-symbols-outlined text-base">person_add</span><span>+ New Patient</span></button><div class="flex items-center pl-space-sm border-l border-outline-variant"><img alt="Profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant" src="https://lh3.googleusercontent.com/aida/AEtjO1Wd3Yka4kZtqpgSqhyKP5XOVHg_jvf9PK2Bp_bI7_ALydMEwRvVBrApP6YaAPtYACwTMtuoE8s5wf_G-DpCgbxk9j4dpz38WBGHHdblVZIKAw5C1F1K1jIuurTqKOl8C6GuTLnhvFAE2buoEqgAxpjBNXO_AUGBNO-tTkm8O46QkD49xGpVCkAYBjXvzTvO8lfi8QjEGtSCxLxu6ZYY5nr6BZA_L0zHhyE5tNtGfySb"/></div></div></div></header><aside class="fixed left-0 top-[5.25rem] bottom-0 w-64 bg-surface-container-lowest border-r border-outline-variant z-40 flex flex-col justify-between overflow-y-auto"><div class="py-space-md"><div class="px-space-md mb-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold">Clinical Navigation</span></div><nav class="flex flex-col gap-0.5 px-space-xs" data-active-classes="bg-surface-container-high text-primary font-bold border-l-4 border-primary">
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded transition-colors  font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface" href="patient_directory.html">
+  <span class="material-symbols-outlined text-lg">folder_shared</span>
+  <span>Patient Directory</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded transition-colors  bg-surface-container-high text-primary font-bold border-l-4 border-primary" href="patient_intake.html">
+  <span class="material-symbols-outlined text-lg">assignment</span>
+  <span>Patient Intake</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded transition-colors  font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface" href="primary_risk_summary.html">
+  <span class="material-symbols-outlined text-lg">clinical_notes</span>
+  <span>Primary Risk Summary</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded transition-colors  font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface" href="all_diseases_overview.html">
+  <span class="material-symbols-outlined text-lg">grid_view</span>
+  <span>All Diseases Overview</span>
+</a>
+<div class="my-2 border-t border-outline-variant"></div>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded transition-colors bg-primary/10 text-primary font-semibold hover:bg-primary/20" href="../index.html">
+  <span class="material-symbols-outlined text-lg">dashboard</span>
+  <span>Launch Unified App</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded transition-colors font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface" href="../index.html#guidelines">
+  <span class="material-symbols-outlined text-lg">menu_book</span>
+  <span>Clinical Guidelines</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded transition-colors font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface" href="../index.html#counselling">
+  <span class="material-symbols-outlined text-lg">record_voice_over</span>
+  <span>Patient Counselling</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-2.5 rounded transition-colors font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface" href="../index.html#audit">
+  <span class="material-symbols-outlined text-lg">history</span>
+  <span>Audit History</span>
+</a>
+</nav></div><div class="p-space-md bg-surface-container-low border-t border-outline-variant"><div class="flex items-center gap-2 mb-1"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="font-label-sm text-label-sm font-bold text-on-surface">Telemetry Stream Active</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Offline-first buffer synchronization active for rural clinic mode.</p></div></aside><div class="pl-64"><main class="relative pt-[5.25rem] min-h-screen bg-surface w-full px-space-lg py-space-lg"><div class="flex flex-col w-full">
+<!-- Presets & Workflow Status Banner -->
+<div class="mb-space-lg flex flex-col md:flex-row md:items-center md:justify-between gap-space-md bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center justify-center w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed">
+<span class="material-symbols-outlined text-2xl">clinical_notes</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold">Step 1 of 3</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Patient Context &amp; Diagnostic Test Reports</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Validated clinical triage entry — Basic Health Unit (BHU) &amp; Outpatient protocol</p>
+</div>
+</div>
+<!-- Quick Presets -->
+<div class="flex items-center gap-2 self-start md:self-auto flex-wrap">
+<span class="font-label-sm text-label-sm uppercase font-semibold text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">flash_on</span> Quick Load:
+      </span>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-primary hover:bg-surface-container font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5" id="btnPresetTariq" type="button">
+<span class="material-symbols-outlined text-sm">person</span>
+        Tariq Mahmood (58y M - Cardiac/Metabolic)
+      </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5" id="btnPresetAyesha" type="button">
+<span class="material-symbols-outlined text-sm">person_outline</span>
+        Ayesha Bibi (52y F - Diabetic/Renal)
+      </button>
+</div>
+</div>
+<!-- Main 12-Column Grid Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+<!-- Left Column: Patient Demographics, Vitals & Clinical Presentation (5 Columns) -->
+<div class="xl:col-span-5 flex flex-col gap-space-lg">
+<!-- Patient Demographic Card with Live Gender Avatar -->
+<section class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-low -mx-space-md -mt-space-md px-space-md pt-space-sm rounded-t-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">badge</span>
+<h2 class="font-title-md text-title-md font-bold text-on-surface">Demographic Baseline</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">URDU / EN BI-LINGUAL</span>
+</div>
+<div class="flex items-center gap-space-md mb-space-md bg-surface-container-low p-space-sm rounded-lg">
+<!-- Dynamic Avatar Display -->
+<div class="relative w-16 h-16 rounded-full overflow-hidden bg-surface-container-highest shrink-0 shadow-sm flex items-center justify-center">
+<img alt="Patient Doodle Male Avatar" class="w-full h-full object-cover" id="avatarMale" src="https://lh3.googleusercontent.com/aida/AEtjO1Wd3Yka4kZtqpgSqhyKP5XOVHg_jvf9PK2Bp_bI7_ALydMEwRvVBrApP6YaAPtYACwTMtuoE8s5wf_G-DpCgbxk9j4dpz38WBGHHdblVZIKAw5C1F1K1jIuurTqKOl8C6GuTLnhvFAE2buoEqgAxpjBNXO_AUGBNO-tTkm8O46QkD49xGpVCkAYBjXvzTvO8lfi8QjEGtSCxLxu6ZYY5nr6BZA_L0zHhyE5tNtGfySb"/>
+<img alt="Patient Doodle Female Avatar" class="w-full h-full object-cover hidden" id="avatarFemale" src="https://lh3.googleusercontent.com/aida/AEtjO1VZ9YoXGN07udX9WlzDGe8KBB6q1H5klT7UdhNXfK_yDu_iIn5dgu5zI3WJhHyhdmlnm0t8h0I5-4vBzn1wZOI32K8hEHVSDliz3iqSlepGLs2pSHhu3Zi7OABhQoKrPwMlT4whp7bSC-JkI30nCcF85XCovzGkPIrSYSxFN5dg9z80Wb9zzaJYjnTX8-TxnJL0XIbpa9k7BCXzt-Ab5Dbi3yVkxB6fMVpegFAPZ_Oh"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-title-md text-title-md font-bold text-on-surface" id="patientDisplayName">Tariq Mahmood</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-2">ID: PK-BHU-2024-8841</span>
+</div>
+</div>
+<!-- Sex Toggle Button Group -->
+<div class="mt-1 flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant">Sex / جنس:</span>
+<div class="inline-flex rounded-lg bg-surface-container p-0.5">
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm font-bold bg-primary text-on-primary shadow-sm flex items-center gap-1 transition-all" id="btnSexMale" type="button">
+<span>Male (مرد)</span>
+</button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-1 transition-all" id="btnSexFemale" type="button">
+<span>Female (عورت)</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Demographic Input Grid -->
+<div class="grid grid-cols-2 gap-space-md">
+<div class="flex flex-col">
+<label class="font-label-sm text-label-sm uppercase font-semibold text-on-surface-variant mb-1 flex justify-between" for="inputAge">
+<span>Age (عمر)</span>
+<span class="text-primary font-bold">Years</span>
+</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low px-3 py-2 rounded-lg font-data-tabular text-data-tabular font-bold text-on-surface focus:outline-none focus:bg-surface-container-lowest" id="inputAge" max="110" min="1" type="number" value="58"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Adult triage ≥18y</span>
+</div>
+<div class="flex flex-col">
+<label class="font-label-sm text-label-sm uppercase font-semibold text-on-surface-variant mb-1 flex justify-between" for="inputWeight">
+<span>Weight (وزن)</span>
+<span class="text-primary font-bold">kg</span>
+</label>
+<input class="w-full bg-surface-container-low px-3 py-2 rounded-lg font-data-tabular text-data-tabular font-bold text-on-surface focus:outline-none focus:bg-surface-container-lowest" id="inputWeight" step="0.5" type="number" value="74"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Calibrated balance</span>
+</div>
+<div class="flex flex-col">
+<label class="font-label-sm text-label-sm uppercase font-semibold text-on-surface-variant mb-1 flex justify-between" for="inputHeight">
+<span>Height (قد)</span>
+<span class="text-primary font-bold">cm</span>
+</label>
+<input class="w-full bg-surface-container-low px-3 py-2 rounded-lg font-data-tabular text-data-tabular font-bold text-on-surface focus:outline-none focus:bg-surface-container-lowest" id="inputHeight" type="number" value="170"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Stadiometer measurement</span>
+</div>
+<div class="flex flex-col justify-center bg-surface-container-low px-3 py-2 rounded-lg">
+<span class="font-label-sm text-label-sm uppercase font-semibold text-on-surface-variant">BMI Calculated</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-data-metric text-headline-md font-bold text-tertiary" id="displayBMI">25.6</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">kg/m²</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-tertiary" id="bmiCategory">Slightly Overweight</span>
+</div>
+</div>
+</section>
+<!-- Clinical Vitals Card -->
+<section class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-low -mx-space-md -mt-space-md px-space-md pt-space-sm rounded-t-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">ecg_heart</span>
+<h2 class="font-title-md text-title-md font-bold text-on-surface">Bedside Vitals &amp; Hemodynamics</h2>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-bold">OPD NURSE VERIFIED</span>
+</div>
+<!-- Blood Pressure Highlight Box -->
+<div class="bg-tertiary-fixed/40 p-space-sm rounded-lg mb-space-md">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md font-bold text-on-tertiary-fixed">Blood Pressure (بلڈ پریشر)</span>
+<span class="font-label-sm text-label-sm bg-tertiary text-on-tertiary px-2 py-0.5 rounded font-bold uppercase tracking-wider">▲ Elevated: Stage 1 HTN</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-2">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="inputSys">Systolic (mmHg)</label>
+<input class="w-full bg-surface-container-lowest px-3 py-2 rounded-lg font-data-tabular text-data-tabular font-bold text-on-surface focus:outline-none" id="inputSys" type="number" value="142"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1" for="inputDia">Diastolic (mmHg)</label>
+<input class="w-full bg-surface-container-lowest px-3 py-2 rounded-lg font-data-tabular text-data-tabular font-bold text-on-surface focus:outline-none" id="inputDia" type="number" value="88"/>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-tertiary mt-1.5">Mean Arterial Pressure (MAP): 106 mmHg — Cardiac afterload increased</p>
+</div>
+<!-- Vitals Metric Grid -->
+<div class="grid grid-cols-3 gap-space-sm">
+<!-- Heart Rate -->
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Heart Rate</span>
+<span class="material-symbols-outlined text-sm text-primary">favorite</span>
+</div>
+<div class="my-1">
+<input class="w-full bg-transparent font-data-metric text-headline-sm font-bold text-on-surface focus:outline-none" id="inputHR" type="number" value="84"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">bpm</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Normal sinus</span>
+</div>
+</div>
+<!-- SpO2 -->
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">SpO₂ Pulse-Ox</span>
+<span class="material-symbols-outlined text-sm text-primary">air</span>
+</div>
+<div class="my-1">
+<input class="w-full bg-transparent font-data-metric text-headline-sm font-bold text-on-surface focus:outline-none" id="inputSpo2" type="number" value="97"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">%</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Adequate</span>
+</div>
+</div>
+<!-- Respiratory Rate -->
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Resp. Rate</span>
+<span class="material-symbols-outlined text-sm text-primary">pulmonology</span>
+</div>
+<div class="my-1">
+<input class="w-full bg-transparent font-data-metric text-headline-sm font-bold text-on-surface focus:outline-none" id="inputRR" type="number" value="18"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">/min</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Eupnea</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Symptoms & Presentation Checklist -->
+<section class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-low -mx-space-md -mt-space-md px-space-md pt-space-sm rounded-t-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">checklist_rtl</span>
+<h2 class="font-title-md text-title-md font-bold text-on-surface">Symptoms &amp; Clinical Presentation</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SYMPTOM ENUMERATION</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Toggle positive findings reported during current clinical episode:</p>
+<div class="space-y-2">
+<!-- Dyspnea -->
+<label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<div class="flex items-center gap-2.5">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0" id="symDyspnea" type="checkbox"/>
+<div>
+<span class="font-body-md text-body-md font-bold text-on-surface">Exertional Dyspnea</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant">Shortness of breath on walking &gt;50 meters (سانس کا پھولنا)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm uppercase font-bold text-tertiary bg-tertiary-fixed/60 px-2 py-0.5 rounded">HF Indicator</span>
+</label>
+<!-- Peripheral Edema -->
+<label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<div class="flex items-center gap-2.5">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0" id="symEdema" type="checkbox"/>
+<div>
+<span class="font-body-md text-body-md font-bold text-on-surface">Ankle / Peripheral Edema</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant">Bilateral pitting ankle swelling ± fluid retention (ٹخنوں کی سوجن)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm uppercase font-bold text-tertiary bg-tertiary-fixed/60 px-2 py-0.5 rounded">Volume Overload</span>
+</label>
+<!-- Fatigue -->
+<label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<div class="flex items-center gap-2.5">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0" id="symFatigue" type="checkbox"/>
+<div>
+<span class="font-body-md text-body-md font-bold text-on-surface">General Chronic Fatigue</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant">Reduced functional endurance in daily living (مسلسل تھکاوٹ)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm uppercase font-bold text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">Systemic</span>
+</label>
+<!-- Polyuria / Polydipsia -->
+<label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<div class="flex items-center gap-2.5">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0" id="symPolyuria" type="checkbox"/>
+<div>
+<span class="font-body-md text-body-md font-bold text-on-surface">Polyuria &amp; Polydipsia</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant">Frequent nocturnal urination &amp; excessive thirst (پیشاب اور پیاس کی زیادتی)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm uppercase font-bold text-secondary bg-secondary-fixed px-2 py-0.5 rounded">Metabolic</span>
+</label>
+<!-- Chest Tightness -->
+<label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<div class="flex items-center gap-2.5">
+<input class="w-4 h-4 rounded text-primary focus:ring-0" id="symChestTightness" type="checkbox"/>
+<div>
+<span class="font-body-md text-body-md font-bold text-on-surface">Chest Tightness / Retrosternal Discomfort</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant">Heaviness or non-pleuritic squeeze (سینے پر بوجھ یا دباؤ)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm uppercase font-bold text-error bg-error-container text-on-error-container px-2 py-0.5 rounded">Ischemic</span>
+</label>
+</div>
+</section>
+</div>
+<!-- Right Column: Laboratory Biomarkers & Readiness Meter Deck (7 Columns) -->
+<div class="xl:col-span-7 flex flex-col gap-space-lg">
+<!-- Diagnostic Laboratory Biomarkers Entry -->
+<section class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-low -mx-space-md -mt-space-md px-space-md pt-space-sm rounded-t-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">science</span>
+<h2 class="font-title-md text-title-md font-bold text-on-surface">Laboratory Biomarkers &amp; Diagnostic Reports</h2>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-sm">verified</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Standardized Reference Units</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Serum Creatinine with Unit Toggle -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="inputCreatinine">Serum Creatinine (سیرم کریٹینین)</label>
+<div class="flex items-center bg-surface-container rounded p-0.5">
+<button class="px-1.5 py-0.5 rounded font-label-sm text-label-sm font-bold bg-primary text-on-primary" id="unitMgdl" type="button">mg/dL</button>
+<button class="px-1.5 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface" id="unitUmol" type="button">µmol/L</button>
+</div>
+</div>
+<div class="flex items-baseline gap-2 my-2">
+<input class="w-28 bg-surface-container-lowest px-3 py-1.5 rounded-lg font-data-tabular text-headline-sm font-bold text-tertiary focus:outline-none" id="inputCreatinine" step="0.1" type="number" value="1.8"/>
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant" id="unitCreatinineLabel">mg/dL</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm font-bold text-tertiary bg-tertiary-fixed/60 px-2 py-0.5 rounded">▲ Elevated (&gt;1.2 mg/dL)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">eGFR ~39 mL/min</span>
+</div>
+</div>
+<!-- LVEF -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="inputLVEF">Left Ventricular EF (LVEF Echo)</label>
+<span class="font-label-sm text-label-sm uppercase font-semibold text-on-surface-variant">Echocardiogram</span>
+</div>
+<div class="flex items-baseline gap-2 my-2">
+<input class="w-28 bg-surface-container-lowest px-3 py-1.5 rounded-lg font-data-tabular text-headline-sm font-bold text-error focus:outline-none" id="inputLVEF" max="80" min="10" type="number" value="35"/>
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">%</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm font-bold text-error bg-error-container text-on-error-container px-2 py-0.5 rounded">▼ Reduced (&lt;40% HFrEF)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Systolic Dysfunction</span>
+</div>
+</div>
+<!-- Fasting Blood Glucose & HbA1c Group -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="inputFBG">Glucose &amp; Glycated HbA1c</label>
+<span class="font-label-sm text-label-sm uppercase font-semibold text-on-surface-variant">Metabolic Panel</span>
+</div>
+<div class="grid grid-cols-2 gap-2 my-2">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">FBG (mg/dL)</span>
+<input class="w-full bg-surface-container-lowest px-2.5 py-1 rounded font-data-tabular text-body-lg font-bold text-tertiary focus:outline-none" id="inputFBG" type="number" value="154"/>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">HbA1c (%)</span>
+<input class="w-full bg-surface-container-lowest px-2.5 py-1 rounded font-data-tabular text-body-lg font-bold text-tertiary focus:outline-none" id="inputHba1c" step="0.1" type="number" value="8.4"/>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm font-bold text-tertiary bg-tertiary-fixed/60 px-2 py-0.5 rounded">▲ Suboptimal Control</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Target &lt;7.0%</span>
+</div>
+</div>
+<!-- Urine Albumin-to-Creatinine Ratio (uACR) -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="inputUACR">Urine Albumin / Creatinine (uACR)</label>
+<span class="font-label-sm text-label-sm uppercase font-semibold text-on-surface-variant">Spot Urine</span>
+</div>
+<div class="flex items-baseline gap-2 my-2">
+<input class="w-28 bg-surface-container-lowest px-3 py-1.5 rounded-lg font-data-tabular text-headline-sm font-bold text-tertiary focus:outline-none" id="inputUACR" type="number" value="180"/>
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">mg/g</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm font-bold text-tertiary bg-tertiary-fixed/60 px-2 py-0.5 rounded">▲ Microalbuminuria</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">30 - 300 mg/g (A2)</span>
+</div>
+</div>
+<!-- Serum Sodium -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="inputNa">Serum Sodium (Na⁺)</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Normal: 135-145</span>
+</div>
+<div class="flex items-baseline gap-2 my-2">
+<input class="w-28 bg-surface-container-lowest px-3 py-1.5 rounded-lg font-data-tabular text-headline-sm font-bold text-on-surface focus:outline-none" id="inputNa" type="number" value="136"/>
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">mEq/L</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm font-bold text-primary bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded">● Within Normal Range</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Eunatremic</span>
+</div>
+</div>
+<!-- Serum Potassium -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="inputK">Serum Potassium (K⁺)</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Normal: 3.5-5.0</span>
+</div>
+<div class="flex items-baseline gap-2 my-2">
+<input class="w-28 bg-surface-container-lowest px-3 py-1.5 rounded-lg font-data-tabular text-headline-sm font-bold text-on-surface focus:outline-none" id="inputK" step="0.1" type="number" value="4.4"/>
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">mEq/L</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm font-bold text-primary bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded">● Normokalemic</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Safe for RAASi</span>
+</div>
+</div>
+<!-- Platelet Count -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col justify-between md:col-span-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md font-bold text-on-surface" for="inputPlatelets">Platelet Count (CBC)</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Standard CBC Analyzer</span>
+</div>
+<div class="flex items-baseline gap-2 my-2">
+<input class="w-28 bg-surface-container-lowest px-3 py-1.5 rounded-lg font-data-tabular text-headline-sm font-bold text-on-surface focus:outline-none" id="inputPlatelets" type="number" value="240"/>
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">×10³ / µL</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm font-bold text-primary bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded">● Normal (150 - 450)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">No thrombocytopenia risk</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Protocol Readiness Meter Across Disease Modules -->
+<section class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-low -mx-space-md -mt-space-md px-space-md pt-space-sm rounded-t-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">assessment</span>
+<h2 class="font-title-md text-title-md font-bold text-on-surface">Clinical Decision Readiness Meter</h2>
+</div>
+<span class="font-label-sm text-label-sm font-bold text-primary">DATA SUFFICIENCY CHECK</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Evaluates required parameters before generating differential evidence summaries:</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm">
+<!-- Module 1: Heart Failure -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-body-md text-body-md font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-primary">cardiology</span>
+                Heart Failure
+              </span>
+<span class="font-label-sm text-label-sm font-bold text-primary bg-primary-fixed px-2 py-0.5 rounded">100% COMPLETE</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden mb-1.5">
+<div class="bg-primary h-full rounded-full w-full"></div>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>LVEF, Dyspnea, BP, Edema recorded</span>
+<span class="text-primary font-bold">Ready</span>
+</div>
+</div>
+<!-- Module 2: Type 2 Diabetes -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-body-md text-body-md font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-primary">water_drop</span>
+                Type 2 Diabetes
+              </span>
+<span class="font-label-sm text-label-sm font-bold text-primary bg-primary-fixed px-2 py-0.5 rounded">100% COMPLETE</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden mb-1.5">
+<div class="bg-primary h-full rounded-full w-full"></div>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>FBG, HbA1c, Polyuria recorded</span>
+<span class="text-primary font-bold">Ready</span>
+</div>
+</div>
+<!-- Module 3: Chronic Kidney Disease -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-body-md text-body-md font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-primary">nephrology</span>
+                Chronic Kidney Disease
+              </span>
+<span class="font-label-sm text-label-sm font-bold text-primary bg-primary-fixed px-2 py-0.5 rounded">100% COMPLETE</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden mb-1.5">
+<div class="bg-primary h-full rounded-full w-full"></div>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>Creatinine, uACR, Blood Pressure</span>
+<span class="text-primary font-bold">Ready</span>
+</div>
+</div>
+<!-- Module 4: Acute Coronary Syndrome -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-body-md text-body-md font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-tertiary">monitor_heart</span>
+                Acute Coronary Syndrome
+              </span>
+<span class="font-label-sm text-label-sm font-bold text-tertiary bg-tertiary-fixed/60 px-2 py-0.5 rounded">85% SUFFICIENT</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 overflow-hidden mb-1.5">
+<div class="bg-tertiary h-full rounded-full w-[85%]"></div>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>Missing 12-lead ECG strip telemetry</span>
+<span class="text-tertiary font-bold">Triage Active</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Clean Action Panel -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<button class="px-3.5 py-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-1.5 w-1/2 sm:w-auto" id="btnReset" type="button">
+<span class="material-symbols-outlined text-base">restart_alt</span>
+<span>Reset Inputs</span>
+</button>
+<button class="px-3.5 py-2 rounded-lg bg-surface-container text-primary hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-1.5 w-1/2 sm:w-auto" id="btnSaveDraft" type="button">
+<span class="material-symbols-outlined text-base">save</span>
+<span>Save Draft</span>
+</button>
+</div>
+<button onclick="runCDSSAndNavigate()" type="button" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container px-6 py-2.5 rounded-lg font-headline-sm text-headline-sm font-bold transition-all shadow-sm">
+<span>Run CDSS &amp; Calculate Risks</span>
+<span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Dynamic sex avatar and preset toggle logic
+  const btnSexMale = document.getElementById('btnSexMale');
+  const btnSexFemale = document.getElementById('btnSexFemale');
+  const avatarMale = document.getElementById('avatarMale');
+  const avatarFemale = document.getElementById('avatarFemale');
+  const patientDisplayName = document.getElementById('patientDisplayName');
+
+  const btnPresetTariq = document.getElementById('btnPresetTariq');
+  const btnPresetAyesha = document.getElementById('btnPresetAyesha');
+  const btnReset = document.getElementById('btnReset');
+
+  // Input elements
+  const inputAge = document.getElementById('inputAge');
+  const inputWeight = document.getElementById('inputWeight');
+  const inputHeight = document.getElementById('inputHeight');
+  const displayBMI = document.getElementById('displayBMI');
+  const bmiCategory = document.getElementById('bmiCategory');
+
+  const inputSys = document.getElementById('inputSys');
+  const inputDia = document.getElementById('inputDia');
+  const inputHR = document.getElementById('inputHR');
+  const inputSpo2 = document.getElementById('inputSpo2');
+  const inputRR = document.getElementById('inputRR');
+
+  const symDyspnea = document.getElementById('symDyspnea');
+  const symEdema = document.getElementById('symEdema');
+  const symFatigue = document.getElementById('symFatigue');
+  const symPolyuria = document.getElementById('symPolyuria');
+  const symChestTightness = document.getElementById('symChestTightness');
+
+  const inputCreatinine = document.getElementById('inputCreatinine');
+  const unitCreatinineLabel = document.getElementById('unitCreatinineLabel');
+  const unitMgdl = document.getElementById('unitMgdl');
+  const unitUmol = document.getElementById('unitUmol');
+
+  const inputLVEF = document.getElementById('inputLVEF');
+  const inputFBG = document.getElementById('inputFBG');
+  const inputHba1c = document.getElementById('inputHba1c');
+  const inputUACR = document.getElementById('inputUACR');
+  const inputNa = document.getElementById('inputNa');
+  const inputK = document.getElementById('inputK');
+  const inputPlatelets = document.getElementById('inputPlatelets');
+
+  function calculateBMI() {
+    const w = parseFloat(inputWeight.value) || 0;
+    const h = (parseFloat(inputHeight.value) || 0) / 100;
+    if (w > 0 && h > 0) {
+      const bmi = (w / (h * h)).toFixed(1);
+      displayBMI.textContent = bmi;
+      if (bmi < 18.5) {
+        bmiCategory.textContent = "Underweight";
+      } else if (bmi < 25) {
+        bmiCategory.textContent = "Normal Weight";
+      } else if (bmi < 30) {
+        bmiCategory.textContent = "Slightly Overweight";
+      } else {
+        bmiCategory.textContent = "Obese Grade I/II";
+      }
+    }
+  }
+
+  inputWeight.addEventListener('input', calculateBMI);
+  inputHeight.addEventListener('input', calculateBMI);
+
+  function setSex(isMale) {
+    if (isMale) {
+      avatarMale.classList.remove('hidden');
+      avatarFemale.classList.add('hidden');
+      btnSexMale.className = "px-2.5 py-1 rounded font-label-sm text-label-sm font-bold bg-primary text-on-primary shadow-sm flex items-center gap-1 transition-all";
+      btnSexFemale.className = "px-2.5 py-1 rounded font-label-sm text-label-sm font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-1 transition-all";
+    } else {
+      avatarMale.classList.add('hidden');
+      avatarFemale.classList.remove('hidden');
+      btnSexFemale.className = "px-2.5 py-1 rounded font-label-sm text-label-sm font-bold bg-primary text-on-primary shadow-sm flex items-center gap-1 transition-all";
+      btnSexMale.className = "px-2.5 py-1 rounded font-label-sm text-label-sm font-medium text-on-surface-variant hover:text-on-surface flex items-center gap-1 transition-all";
+    }
+  }
+
+  btnSexMale.addEventListener('click', () => setSex(true));
+  btnSexFemale.addEventListener('click', () => setSex(false));
+
+  // Unit switcher for Creatinine
+  let currentUnit = 'mgdl';
+  unitMgdl.addEventListener('click', () => {
+    if (currentUnit !== 'mgdl') {
+      currentUnit = 'mgdl';
+      unitMgdl.className = "px-1.5 py-0.5 rounded font-label-sm text-label-sm font-bold bg-primary text-on-primary";
+      unitUmol.className = "px-1.5 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface";
+      unitCreatinineLabel.textContent = "mg/dL";
+      const val = parseFloat(inputCreatinine.value);
+      if (!isNaN(val)) inputCreatinine.value = (val / 88.4).toFixed(1);
+    }
+  });
+
+  unitUmol.addEventListener('click', () => {
+    if (currentUnit !== 'umol') {
+      currentUnit = 'umol';
+      unitUmol.className = "px-1.5 py-0.5 rounded font-label-sm text-label-sm font-bold bg-primary text-on-primary";
+      unitMgdl.className = "px-1.5 py-0.5 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface";
+      unitCreatinineLabel.textContent = "µmol/L";
+      const val = parseFloat(inputCreatinine.value);
+      if (!isNaN(val)) inputCreatinine.value = Math.round(val * 88.4);
+    }
+  });
+
+  // Preset 1: Tariq Mahmood
+  btnPresetTariq.addEventListener('click', () => {
+    patientDisplayName.textContent = "Tariq Mahmood";
+    setSex(true);
+    inputAge.value = 58;
+    inputWeight.value = 74;
+    inputHeight.value = 170;
+    calculateBMI();
+    inputSys.value = 142;
+    inputDia.value = 88;
+    inputHR.value = 84;
+    inputSpo2.value = 97;
+    inputRR.value = 18;
+    symDyspnea.checked = true;
+    symEdema.checked = true;
+    symFatigue.checked = true;
+    symPolyuria.checked = true;
+    symChestTightness.checked = false;
+
+    if (currentUnit === 'umol') unitMgdl.click();
+    inputCreatinine.value = 1.8;
+    inputLVEF.value = 35;
+    inputFBG.value = 154;
+    inputHba1c.value = 8.4;
+    inputUACR.value = 180;
+    inputNa.value = 136;
+    inputK.value = 4.4;
+    inputPlatelets.value = 240;
+
+    btnPresetTariq.className = "px-3 py-1.5 rounded-lg bg-surface-container-high text-primary hover:bg-surface-container font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5";
+    btnPresetAyesha.className = "px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5";
+  });
+
+  // Preset 2: Ayesha Bibi
+  btnPresetAyesha.addEventListener('click', () => {
+    patientDisplayName.textContent = "Ayesha Bibi";
+    setSex(false);
+    inputAge.value = 52;
+    inputWeight.value = 68;
+    inputHeight.value = 158;
+    calculateBMI();
+    inputSys.value = 138;
+    inputDia.value = 86;
+    inputHR.value = 78;
+    inputSpo2.value = 98;
+    inputRR.value = 16;
+    symDyspnea.checked = false;
+    symEdema.checked = false;
+    symFatigue.checked = true;
+    symPolyuria.checked = true;
+    symChestTightness.checked = false;
+
+    if (currentUnit === 'umol') unitMgdl.click();
+    inputCreatinine.value = 2.1;
+    inputLVEF.value = 55;
+    inputFBG.value = 168;
+    inputHba1c.value = 9.1;
+    inputUACR.value = 320;
+    inputNa.value = 138;
+    inputK.value = 4.7;
+    inputPlatelets.value = 210;
+
+    btnPresetAyesha.className = "px-3 py-1.5 rounded-lg bg-surface-container-high text-primary hover:bg-surface-container font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5";
+    btnPresetTariq.className = "px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5";
+  });
+
+  // Reset inputs
+  btnReset.addEventListener('click', () => {
+    patientDisplayName.textContent = "Unnamed Patient";
+    inputAge.value = 45;
+    inputWeight.value = 70;
+    inputHeight.value = 165;
+    calculateBMI();
+    inputSys.value = 120;
+    inputDia.value = 80;
+    inputHR.value = 72;
+    inputSpo2.value = 98;
+    inputRR.value = 16;
+    symDyspnea.checked = false;
+    symEdema.checked = false;
+    symFatigue.checked = false;
+    symPolyuria.checked = false;
+    symChestTightness.checked = false;
+    inputCreatinine.value = 1.0;
+    inputLVEF.value = 55;
+    inputFBG.value = 100;
+    inputHba1c.value = 5.6;
+    inputUACR.value = 20;
+    inputNa.value = 140;
+    inputK.value = 4.0;
+    inputPlatelets.value = 250;
+  });
+
+  function runCDSSAndNavigate() {
+    const data = {
+      name: patientDisplayName.textContent || "Tariq Mahmood",
+      age: inputAge.value,
+      weight: inputWeight.value,
+      height: inputHeight.value,
+      sys: inputSys.value,
+      dia: inputDia.value,
+      hr: inputHR.value,
+      spo2: inputSpo2.value,
+      rr: inputRR.value,
+      creatinine: inputCreatinine.value,
+      lvef: inputLVEF.value,
+      fbg: inputFBG.value,
+      hba1c: inputHba1c.value,
+      uacr: inputUACR.value,
+      na: inputNa.value,
+      k: inputK.value,
+      platelets: inputPlatelets.value,
+      dyspnea: symDyspnea.checked,
+      edema: symEdema.checked,
+      fatigue: symFatigue.checked,
+      polyuria: symPolyuria.checked,
+      chestTightness: symChestTightness.checked
+    };
+    localStorage.setItem('cdss_patient_data', JSON.stringify(data));
+    window.location.href = 'primary_risk_summary.html';
+  }
+
+  // Auto-load patient on intake open
+  window.addEventListener('DOMContentLoaded', () => {
+    const activeId = localStorage.getItem('current_active_patient_id');
+    if (activeId === 'PK-BHU-2024-9102') {
+      btnPresetAyesha.click();
+    } else {
+      btnPresetTariq.click();
+    }
+  });
+
+</script></main></div></body></html>

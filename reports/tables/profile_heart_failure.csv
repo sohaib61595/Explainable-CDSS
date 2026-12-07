@@ -1,0 +1,14 @@
+column,dtype,n_rows,missing_count,missing_pct,n_unique,min,median,max,top_value
+age,float64,299,0,0.0,47,40.0,60.0,95.0,60.0
+anaemia,int64,299,0,0.0,2,0.0,0.0,1.0,0
+creatinine_phosphokinase,int64,299,0,0.0,208,23.0,250.0,7861.0,582
+diabetes,int64,299,0,0.0,2,0.0,0.0,1.0,0
+ejection_fraction,int64,299,0,0.0,17,14.0,38.0,80.0,35
+high_blood_pressure,int64,299,0,0.0,2,0.0,0.0,1.0,0
+platelets,float64,299,0,0.0,176,25100.0,262000.0,850000.0,263358.03
+serum_creatinine,float64,299,0,0.0,40,0.5,1.1,9.4,1.0
+serum_sodium,int64,299,0,0.0,27,113.0,137.0,148.0,136
+sex,int64,299,0,0.0,2,0.0,1.0,1.0,1
+smoking,int64,299,0,0.0,2,0.0,0.0,1.0,0
+time,int64,299,0,0.0,148,4.0,115.0,285.0,187
+target,int64,299,0,0.0,2,0.0,0.0,1.0,0
