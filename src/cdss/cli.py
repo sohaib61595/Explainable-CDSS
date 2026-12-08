@@ -87,9 +87,11 @@ def run_cli(argv: Optional[List[str]] = None) -> int:
         run_p5_training()
         return 0
     if args.command == "explain":
+        from cdss.explain.p7_runner import run_p7_explainability_suite
         from cdss.models.train import run_plug_in_audits
 
         run_plug_in_audits()
+        run_p7_explainability_suite()
         return 0
     if args.command == "evaluate":
         from cdss.eval.ablations import run_all_p6_ablations

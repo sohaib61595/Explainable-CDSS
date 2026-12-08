@@ -173,3 +173,52 @@ All four cohorts are **completely disjoint** (no shared patients across datasets
 3. **Native-NaN vs Median Imputation:** Native missingness handling improves GBDT discrimination and log-loss wherever missingness is structured/informative (`ed_triage` LGBM AUC `0.8202 -> 0.8384`, XGB `0.8213 -> 0.8402`; `ckd` LGBM log-loss `0.0271 -> 0.0149`).
 4. **Honest Subgroup Power Reporting (`reports/metrics/p6_subgroups.json`):** HF `age < 45` (`n=18, 1 positive`) is explicitly flagged `INSUFFICIENT_EVIDENCE` rather than claiming fairness parity; CKD `sex` & ED `sex/age` are absent in source exports (`INSUFFICIENT_EVIDENCE`).
 5. **Learning Curves (`reports/figures/p6_learning_curves.png`):** HF AUC climbs monotonically from `0.7278` (30% sample, `n=72`) to `0.7791` (100%, `n=239`), confirming larger prospective local recruitment is likely to improve HF mortality modeling.
+
+---
+
+## 8. Phase P7 Explainability Engine, Faithfulness, Surrogates, Latency & Worked Examples (`GATE G5`)
+
+> All values below come directly from stratified P7 benchmarks saved in [`reports/metrics/p7_explainability_summary.json`](../../reports/metrics/p7_explainability_summary.json), [`reports/metrics/p7_worked_examples.json`](../../reports/metrics/p7_worked_examples.json), and global plots `reports/figures/<dataset_key>_shap_{bar,beeswarm_p7,dependence}.png`. Pre-scaler transformations (`X_clean`) keep clinical units intact across surrogate rules, LIME perturbations, deletion baselines, and bounded physiologic stability audits.
+
+### A. Dual TreeSHAP Additivity, Correlation Clusters (`|rho| > 0.80`), Tri-Explainer Agreement & Expectation Concordance
+
+| Cohort (Runtime Model) | Path-Dep. Max Err | Interv. Max Err | Path vs Int Spearman | Collinearity Clusters (`\|rho\| > 0.80`) | LIME 20-Rep Std (Top-3 Jac) | SHAP–LIME (Jac / `rho` / `tau`) | SHAP–EBM (Jac / `rho` / `tau`) | Clinical Expectation Concordance (Flagged `REVIEW_NEEDED`) |
+| :--- | :---: | :---: | :---: | :--- | :---: | :---: | :---: | :--- |
+| **`heart_failure`** (`CatBoost`) | `4.44e-16` | `5.29e-09` | `0.9909` | None (`[]`) | `0.00803` (`1.00`) | `0.70 / 0.7500 / 0.6036` | `0.75 / 0.6754 / 0.5382` | **`100.0%` (`4/4`)** (`[]`) |
+| **`diabetes_early`** (`XGBoost`) | `1.52e-07` | `9.52e-08` | `0.9265` | None (`[]`) | `0.01291` (`1.00`) | `0.75 / 0.5459 / 0.4083` | `0.80 / 0.4815 / 0.3467` | **`66.67%` (`2/3`)** (**`['age']`**, observed `rho = -0.5147`) |
+| **`ckd`** (`LightGBM`) | `3.33e-16` | `9.46e-09` | `0.9986` | `['hemo', 'pcv']`, `['al/sg/su_missing_ind']`, `['pot/sod_missing_ind']`, `['hemo/pcv_missing_ind']` | `0.03584` (`0.4579`) | `0.37 / 0.1456 / 0.1114` | `0.41 / 0.6821 / 0.5553` | **`100.0%` (`4/4`)** (`[]`) |
+| **`ed_triage [SYNTHETIC]`** (`LightGBM`) | `5.55e-16` | `9.60e-03`* | `0.9701` | `['dbp', 'sbp']`, `['dbp_missing_ind', 'sbp_missing_ind']` | `0.01756` (`0.8421`) | `0.08 / 0.4501 / 0.3167` | `0.49 / 0.7845 / 0.6241` | **`66.67%` (`2/3`)** (**`['pain_score']`**, observed `rho = -0.8004`) |
+
+*\*Note on `ed_triage [SYNTHETIC]` Interventional SHAP Error (`9.60e-03`):* Production `tree_path_dependent` TreeSHAP achieves exact **`5.55e-16`** max error across all 120 stratified samples; under background-marginalized `interventional` comparison (`data=50` stratified rows), 119/120 rows fall within `<= 5.19e-08`, while 1 single row exhibits a float threshold-tie leaf boundary flip under SHAP's LightGBM interventional Cython kernel (`0.0096 < 0.01` internal SHAP bound). Flagged `REVIEW_NEEDED` clinical expectations are preserved without censoring for clinician inspection (`age` sampling confound in Sylhet controls; suppressed self-reported `pain_score` in unstable critical ESI-1/2 presentations).
+
+### B. Scoped Surrogate Verification (`depth <= 4`), Faithfulness, Perturbation Stability, Sparsity Index (`80%` Mass) & 1,000-Patient CPU Latency
+
+| Cohort | Surrogate Rules (Depth `<= 4`, Status) | Surrogate Acc / AUROC | Faithfulness Del AUC (SHAP vs Rand, Margin) | Ins. AUC / Top-3 Risk Drop | Stability (`rho` / `tau` / Top-3 Jac / Flip / `Δp`) | Sparsity `80%` Mass Mean / Med [Min–Max] (`% in 3–5`) | 1,000-Patient Latency (`p50` / `p95` / `p99`, `<= 50 ms`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`heart_failure`** | `7` rules (`VERIFIED`) | `0.8833` / `0.9007` | `0.0357` vs `0.1722` (**`+0.1365`**) | `0.2659` / `0.6005` | `0.8590 / 0.7566 / 0.7931 / 0.0375 / 0.0343` | `4.00` / `4.0` `[1–6]` (**`85.83%`**) | **`3.85 / 5.77 / 7.37 ms`** (`PASS`) |
+| **`diabetes_early`** | `12` rules (`VERIFIED`) | `0.9615` / `0.9923` | `0.1542` vs `0.5508` (**`+0.3966`**) | `0.8354` / `0.6369` | `0.9729 / 0.9440 / 0.9641 / 0.0219 / 0.0214` | `4.93` / `5.0` `[3–8]` (**`77.50%`**) | **`7.99 / 12.12 / 15.16 ms`** (`PASS`) |
+| **`ckd`** | `8` rules (`VERIFIED`) | `0.9625` / `0.9980` | `0.0259` vs `0.1726` (**`+0.1467`**) | `0.2020` / `0.2562` | `0.9975 / 0.9844 / 0.9141 / 0.0000 / 0.0039` | `3.92` / `4.0` `[3–5]` (**`100.0%`**) | **`14.77 / 19.82 / 24.81 ms`** (`PASS`) |
+| **`ed_triage [SYNTHETIC]`** | `14` rules (`VERIFIED`) | `0.8551` / `0.9054` | `0.0446` vs `0.1961` (**`+0.1514`**) | `0.2387` / `0.2885` | `0.9643 / 0.9308 / 0.8906 / 0.0375 / 0.0248` | `6.08` / `6.0` `[4–8]` (**`30.00%`**) | **`9.17 / 11.96 / 13.97 ms`** (`PASS`) |
+
+> **Formal Verification Scope Note:** Surrogate verification enforces domain completeness (`100%` probe coverage) and rule consistency (`0` conflicting leaf pairs) over bounded `depth <= 4` CART trees (`Khan 2024`). It is **not** full Coloured Petri Net (`CP-Net`) state-space verification (future work). Mean deterministic EN/UR narrative latency sits at `0.12–0.35 ms/patient` via cached YAML template loading (`@lru_cache`). On higher-dimensional cohorts (`ed_triage`: `19` features including clinical missingness indicators), reaching `80%` cumulative SHAP mass requires a median of `6` features (`30.0%` within `3–5` drivers) vs `3.92–4.93` on `ckd`/`heart_failure`/`diabetes_early`.
+
+### C. GATE G5 Worked Patient Examples (`12` Cases Across `4` Cohorts & `3` Role Views)
+
+Every worked case generates three distinct views (`clinician`: probability + top-k TreeSHAP table + EN/UR template narratives + surrogate rule; `patient`: plain privacy-reduced band summary in EN/UR suppressing all numeric biomarkers, probabilities & SHAP internals; `developer_auditor`: `v2.5.1` config/data SHA-256 hashes, leaf ID & additivity check). Complete multilingual payloads (including Urdu strings and cluster cautions) are exported in [`reports/metrics/p7_worked_examples.json`](../../reports/metrics/p7_worked_examples.json).
+
+| Cohort | Stratum (`sample_index`, `y`) | Prob (`Band`) | Top-2 Local TreeSHAP Drivers (`value unit`, `log-odds phi`) | Clinician Surrogate Rule Triggered |
+| :--- | :--- | :---: | :--- | :--- |
+| **`heart_failure`** | Low-Risk (`idx=284, y=0`) | `0.0742` (`Low Risk`) | `serum_creatinine 0.8 mg/dL (-0.4863)`, `ejection_fraction 40.0 % (-0.4108)` | `IF serum_creatinine <= 1.815 AND ejection_fraction > 22.5 AND age <= 79.5 AND ejection_fraction > 27.5 THEN Class=0 (p=0.01)` |
+| **`heart_failure`** | Borderline (`idx=165, y=1`) | `0.5028` (`High Risk`) | `age 80.0 years (+0.9163)`, `ejection_fraction 38.0 % (-0.2819)` | `IF serum_creatinine <= 1.815 AND ejection_fraction > 22.5 AND age > 79.5 THEN Class=1 (p=0.64)` |
+| **`heart_failure`** | High-Risk (`idx=0, y=1`) | `0.8548` (`Critical Risk`) | `ejection_fraction 20.0 % (+1.3571)`, `serum_creatinine 1.9 mg/dL (+0.8888)` | `IF serum_creatinine > 1.815 AND serum_creatinine <= 2.250 THEN Class=1 (p=0.94)` |
+| **`diabetes_early`** | Low-Risk (`idx=411, y=0`) | `0.0234` (`Low Risk`) | `polyuria 0.0 (-1.2804)`, `polydipsia 0.0 (-1.2482)` | `IF polyuria <= 0.5 AND gender > 0.5 AND polydipsia <= 0.5 AND irritability <= 0.5 THEN Class=0 (p=0.00)` |
+| **`diabetes_early`** | Borderline (`idx=431, y=1`) | `0.4928` (`Moderate Risk`) | `polyuria 0.0 (-1.2160)`, `irritability 1.0 (+1.1897)` | `IF polyuria <= 0.5 AND gender > 0.5 AND polydipsia <= 0.5 AND irritability > 0.5 THEN Class=0 (p=0.31)` |
+| **`diabetes_early`** | High-Risk (`idx=446, y=1`) | `0.9949` (`Critical Risk`) | `polydipsia 1.0 (+1.8471)`, `polyuria 1.0 (+1.4303)` | `IF polyuria > 0.5 AND age <= 66.5 AND polydipsia > 0.5 THEN Class=1 (p=1.00)` |
+| **`ckd`** | Low-Risk (`idx=353, y=0`) | `0.0037` (`Low Risk`) | `hemo 13.6 (-2.5520)`, `al 0.0 mg/g (-1.6554)` | `IF hemo > 13.05 AND sg > 1.017 AND sc <= 1.15 THEN Class=0 (p=0.00)` |
+| **`ckd`** | Moderate (`idx=324, y=0`) | `0.0991` (`Low Risk`) | `sc 0.7 mg/dL (-1.6483)`, `al 0.0 mg/g (-1.4597)` | `IF hemo <= 13.05 AND pcv <= 40.5 AND sc <= 1.15 AND hemo > 12.1 THEN Class=1 (p=0.70)` |
+| **`ckd`** | High-Risk (`idx=91, y=1`) | `0.9977` (`Critical Risk`) | `sg 1.015 (+2.8893)`, `al 4.0 mg/g (+1.4177)` | `IF hemo > 13.05 AND sg <= 1.017 THEN Class=1 (p=1.00)` |
+| **`ed_triage [SYNTHETIC]`** | Low-Risk (`idx=1052, y=0`) | `0.0937` (`Low Risk`) | `cc_abd_pain 1.0 (-1.0515)`, `pain_score 9.0 (-0.8568)` | `IF pain_score > 4.5 AND dbp > 56.5 AND cc_chest_pain <= 0.5 AND o2sat > 94.5 THEN Class=0 (p=0.15)` |
+| **`ed_triage [SYNTHETIC]`** | Borderline (`idx=3361, y=1`) | `0.4904` (`Moderate Risk`) | `heartrate 71.0 bpm (-0.6635)`, `pain_score 0.0 (+0.2244)` | `IF pain_score <= 4.5 AND heartrate <= 88.5 AND cc_trauma <= 0.5 AND cc_chest_pain <= 0.5 THEN Class=0 (p=0.33)` |
+| **`ed_triage [SYNTHETIC]`** | High-Risk (`idx=1049, y=1`) | `0.9746` (`Critical Risk`) | `resprate_missing_ind 1.0 (+0.6180)`, `sbp_missing_ind 1.0 (+0.4886)` | `IF pain_score <= 4.5 AND heartrate > 88.5 AND cc_trauma <= 0.5 AND cc_abd_pain <= 0.5 THEN Class=1 (p=0.96)` |
+
+*Note:* Notice in `ed_triage [SYNTHETIC] idx=1049`, correlated co-missing vital indicators (`resprate_missing_ind`, `sbp_missing_ind`, `o2sat_missing_ind`) drive ESI-1/2 priority because acute crashing patients bypass triage documentation—showing why correlation-cluster caveats (`Ortigossa 2024`) are emitted explicitly before clinical display.

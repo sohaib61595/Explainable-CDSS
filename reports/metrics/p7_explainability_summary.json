@@ -1,0 +1,1409 @@
+{
+  "heart_failure": {
+    "dataset_key": "heart_failure",
+    "synthetic_cohort": false,
+    "model_family_explained": "CatBoostClassifier",
+    "treeshap": {
+      "path_dependent_additivity_max_abs_err": 4.440892098500626e-16,
+      "interventional_additivity_max_abs_err": 5.293436800002382e-09,
+      "path_vs_interventional_global_spearman": 0.9909,
+      "correlation_clusters_gt_080": []
+    },
+    "lime_20_repeat_stability": {
+      "n_repeats": 20,
+      "num_samples": 1000,
+      "mean_weights": {
+        "age": 0.16298,
+        "anaemia": -0.0068,
+        "creatinine_phosphokinase": 0.01321,
+        "diabetes": -0.00576,
+        "ejection_fraction": 0.23449,
+        "high_blood_pressure": 0.0255,
+        "platelets": -0.02004,
+        "serum_creatinine": 0.25906,
+        "serum_sodium": 0.04973,
+        "sex": -0.01504,
+        "smoking": -0.00266
+      },
+      "std_weights_across_repeats": {
+        "age": 0.01247,
+        "anaemia": 0.00698,
+        "creatinine_phosphokinase": 0.00623,
+        "diabetes": 0.00564,
+        "ejection_fraction": 0.00937,
+        "high_blood_pressure": 0.00854,
+        "platelets": 0.00808,
+        "serum_creatinine": 0.00931,
+        "serum_sodium": 0.00678,
+        "sex": 0.00804,
+        "smoking": 0.00685
+      },
+      "mean_weight_std": 0.00803,
+      "max_weight_std": 0.01247,
+      "top3_repeat_jaccard_mean": 1.0
+    },
+    "tri_explainer_agreement": {
+      "shap_vs_lime": {
+        "mean_top3_jaccard": 0.7,
+        "mean_spearman_rho": 0.75,
+        "mean_kendall_tau": 0.6036
+      },
+      "shap_vs_ebm": {
+        "mean_top3_jaccard": 0.75,
+        "mean_spearman_rho": 0.6754,
+        "mean_kendall_tau": 0.5382
+      },
+      "lime_vs_ebm": {
+        "mean_top3_jaccard": 0.75,
+        "mean_spearman_rho": 0.6755,
+        "mean_kendall_tau": 0.5491
+      }
+    },
+    "clinical_expectation_concordance": {
+      "n_expectations_checked": 4,
+      "n_passed": 4,
+      "pass_rate": 1.0,
+      "checks": [
+        {
+          "feature": "ejection_fraction",
+          "expected": "higher_risk_when_lower",
+          "observed_spearman_x_vs_shap": -0.7809,
+          "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+          "rationale": "Lower LVEF signifies impaired systolic pumping efficiency (ESC 2021)."
+        },
+        {
+          "feature": "serum_creatinine",
+          "expected": "higher_risk_when_higher",
+          "observed_spearman_x_vs_shap": 0.9825,
+          "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+          "rationale": "Elevated serum creatinine captures cardiorenal congestion & poor prognosis."
+        },
+        {
+          "feature": "age",
+          "expected": "higher_risk_when_higher",
+          "observed_spearman_x_vs_shap": 0.9329,
+          "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+          "rationale": "Older HF patients carry higher mortality risk."
+        },
+        {
+          "feature": "serum_sodium",
+          "expected": "higher_risk_when_lower",
+          "observed_spearman_x_vs_shap": -0.8313,
+          "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+          "rationale": "Hyponatremia correlates with neurohormonal activation in advanced HF."
+        }
+      ],
+      "concordance_pct": 100.0,
+      "flagged_for_clinician_review": []
+    },
+    "surrogate_rule_verification": {
+      "n_rules": 7,
+      "max_depth": 4,
+      "completeness_coverage": 1.0,
+      "completeness_passed": true,
+      "unmatched_probe_points": 0,
+      "conflicting_rule_pairs": 0,
+      "multi_match_probe_points": 0,
+      "consistency_passed": true,
+      "teacher_fidelity_accuracy": 0.8833,
+      "teacher_fidelity_f1": 0.7586,
+      "teacher_cohen_kappa": 0.6818,
+      "formal_verification_status": "VERIFIED",
+      "rules_preview": [
+        "IF serum_creatinine <= 1.8150 AND ejection_fraction <= 22.5000 THEN RiskClass=1 (p=0.909)",
+        "IF serum_creatinine <= 1.8150 AND ejection_fraction > 22.5000 AND age <= 79.5000 AND ejection_fraction <= 27.5000 THEN RiskClass=0 (p=0.292)",
+        "IF serum_creatinine <= 1.8150 AND ejection_fraction > 22.5000 AND age <= 79.5000 AND ejection_fraction > 27.5000 THEN RiskClass=0 (p=0.006)",
+        "IF serum_creatinine <= 1.8150 AND ejection_fraction > 22.5000 AND age > 79.5000 THEN RiskClass=1 (p=0.636)",
+        "IF serum_creatinine > 1.8150 AND serum_creatinine <= 2.2500 THEN RiskClass=1 (p=0.941)",
+        "IF serum_creatinine > 1.8150 AND serum_creatinine > 2.2500 AND serum_sodium <= 134.5000 THEN RiskClass=1 (p=0.727)",
+        "IF serum_creatinine > 1.8150 AND serum_creatinine > 2.2500 AND serum_sodium > 134.5000 THEN RiskClass=0 (p=0.500)"
+      ],
+      "teacher_fidelity_auroc": 0.9007,
+      "leaf_coverages": [
+        {
+          "leaf_id": 2,
+          "eval_coverage_pct": 3.33,
+          "rule_text": "IF serum_creatinine <= 1.8150 AND ejection_fraction <= 22.5000 THEN RiskClass=1 (p=0.909)"
+        },
+        {
+          "leaf_id": 5,
+          "eval_coverage_pct": 6.67,
+          "rule_text": "IF serum_creatinine <= 1.8150 AND ejection_fraction > 22.5000 AND age <= 79.5000 AND ejection_fraction <= 27.5000 THEN RiskClass=0 (p=0.292)"
+        },
+        {
+          "leaf_id": 6,
+          "eval_coverage_pct": 66.67,
+          "rule_text": "IF serum_creatinine <= 1.8150 AND ejection_fraction > 22.5000 AND age <= 79.5000 AND ejection_fraction > 27.5000 THEN RiskClass=0 (p=0.006)"
+        },
+        {
+          "leaf_id": 7,
+          "eval_coverage_pct": 6.67,
+          "rule_text": "IF serum_creatinine <= 1.8150 AND ejection_fraction > 22.5000 AND age > 79.5000 THEN RiskClass=1 (p=0.636)"
+        },
+        {
+          "leaf_id": 9,
+          "eval_coverage_pct": 5.0,
+          "rule_text": "IF serum_creatinine > 1.8150 AND serum_creatinine <= 2.2500 THEN RiskClass=1 (p=0.941)"
+        },
+        {
+          "leaf_id": 11,
+          "eval_coverage_pct": 8.33,
+          "rule_text": "IF serum_creatinine > 1.8150 AND serum_creatinine > 2.2500 AND serum_sodium <= 134.5000 THEN RiskClass=1 (p=0.727)"
+        },
+        {
+          "leaf_id": 12,
+          "eval_coverage_pct": 3.33,
+          "rule_text": "IF serum_creatinine > 1.8150 AND serum_creatinine > 2.2500 AND serum_sodium > 134.5000 THEN RiskClass=0 (p=0.500)"
+        }
+      ],
+      "verification_scope_note": "Scoped Khan (2024) rule-set completeness & consistency verification; NOT Petri-net state-space analysis \u2014 full Coloured Petri Net (CP-Net) verification is future work."
+    },
+    "faithfulness": {
+      "n_samples_evaluated": 40,
+      "n_features": 11,
+      "shap_deletion_auc": 0.0357,
+      "random_deletion_auc": 0.1722,
+      "shap_insertion_auc": 0.2659,
+      "ablation_faithfulness_margin": 0.1365,
+      "shap_beats_random_deletion": true,
+      "mean_top3_positive_risk_drop": 0.6005,
+      "curve_fractions": [
+        0.0,
+        0.091,
+        0.182,
+        0.273,
+        0.364,
+        0.455,
+        0.545,
+        0.636,
+        0.727,
+        0.818,
+        0.909,
+        1.0
+      ],
+      "shap_deletion_curve": [
+        0.2996,
+        0.1117,
+        0.0439,
+        0.0284,
+        0.0181,
+        0.0131,
+        0.011,
+        0.0072,
+        0.0056,
+        0.0025,
+        0.001,
+        0.0
+      ],
+      "random_deletion_curve": [
+        0.2996,
+        0.2821,
+        0.2693,
+        0.2269,
+        0.2078,
+        0.1827,
+        0.1623,
+        0.1575,
+        0.1338,
+        0.0987,
+        0.0229,
+        0.0
+      ],
+      "shap_insertion_curve": [
+        0.0,
+        0.2175,
+        0.2542,
+        0.2653,
+        0.2752,
+        0.2871,
+        0.2911,
+        0.2937,
+        0.2943,
+        0.2975,
+        0.2991,
+        0.2996
+      ]
+    },
+    "perturbation_stability": {
+      "noise_sd_fraction": 0.05,
+      "binary_flip_prob": 0.02,
+      "n_repeats": 8,
+      "mean_attribution_spearman_rho": 0.859,
+      "mean_attribution_kendall_tau": 0.7566,
+      "mean_top3_jaccard_stability": 0.7931,
+      "mean_prediction_flip_rate": 0.0375,
+      "mean_abs_prob_delta": 0.0343
+    },
+    "sparsity_80pct": {
+      "mass_target": 0.8,
+      "n_patients": 120,
+      "mean_drivers_for_80pct": 4.0,
+      "median_drivers_for_80pct": 4.0,
+      "p25_drivers_for_80pct": 3.0,
+      "p75_drivers_for_80pct": 5.0,
+      "min_drivers": 1,
+      "max_drivers": 6,
+      "pct_within_target_3_to_5": 85.83,
+      "mean_top3_concentration": 0.7547
+    },
+    "cpu_latency_1000_patients": {
+      "n_patients_benchmarked": 1000,
+      "budget_ms": 50.0,
+      "p50_total_ms": 3.8477,
+      "p95_total_ms": 5.7672,
+      "p99_total_ms": 7.3746,
+      "mean_total_ms": 4.0752,
+      "breakdown_mean_ms": {
+        "preprocess_plus_predict": 1.774,
+        "treeshap_hot_path": 2.1777,
+        "deterministic_narrative": 0.1235
+      },
+      "p95_within_budget_50ms": true
+    }
+  },
+  "diabetes_early": {
+    "dataset_key": "diabetes_early",
+    "synthetic_cohort": false,
+    "model_family_explained": "XGBClassifier",
+    "treeshap": {
+      "path_dependent_additivity_max_abs_err": 1.520479657735052e-07,
+      "interventional_additivity_max_abs_err": 9.524136490579593e-08,
+      "path_vs_interventional_global_spearman": 0.9265,
+      "correlation_clusters_gt_080": []
+    },
+    "lime_20_repeat_stability": {
+      "n_repeats": 20,
+      "num_samples": 1000,
+      "mean_weights": {
+        "age": -0.01691,
+        "gender": -0.17529,
+        "polyuria": -0.38337,
+        "polydipsia": -0.26166,
+        "sudden_weight_loss": -0.01376,
+        "weakness": 0.01478,
+        "polyphagia": -0.01096,
+        "genital_thrush": -0.03524,
+        "visual_blurring": 0.01373,
+        "itching": 0.05262,
+        "irritability": -0.09387,
+        "delayed_healing": -0.0035,
+        "partial_paresis": 0.01335,
+        "muscle_stiffness": 0.02452,
+        "alopecia": -0.04323,
+        "obesity": 0.04327
+      },
+      "std_weights_across_repeats": {
+        "age": 0.01315,
+        "gender": 0.00968,
+        "polyuria": 0.01234,
+        "polydipsia": 0.00751,
+        "sudden_weight_loss": 0.01348,
+        "weakness": 0.01368,
+        "polyphagia": 0.01273,
+        "genital_thrush": 0.01602,
+        "visual_blurring": 0.01295,
+        "itching": 0.01006,
+        "irritability": 0.014,
+        "delayed_healing": 0.01134,
+        "partial_paresis": 0.01676,
+        "muscle_stiffness": 0.01215,
+        "alopecia": 0.01166,
+        "obesity": 0.01912
+      },
+      "mean_weight_std": 0.01291,
+      "max_weight_std": 0.01912,
+      "top3_repeat_jaccard_mean": 1.0
+    },
+    "tri_explainer_agreement": {
+      "shap_vs_lime": {
+        "mean_top3_jaccard": 0.75,
+        "mean_spearman_rho": 0.5459,
+        "mean_kendall_tau": 0.4083
+      },
+      "shap_vs_ebm": {
+        "mean_top3_jaccard": 0.8,
+        "mean_spearman_rho": 0.4815,
+        "mean_kendall_tau": 0.3467
+      },
+      "lime_vs_ebm": {
+        "mean_top3_jaccard": 0.9,
+        "mean_spearman_rho": 0.5127,
+        "mean_kendall_tau": 0.3683
+      }
+    },
+    "clinical_expectation_concordance": {
+      "n_expectations_checked": 3,
+      "n_passed": 2,
+      "pass_rate": 0.6667,
+      "checks": [
+        {
+          "feature": "polyuria",
+          "expected": "higher_risk_when_higher",
+          "observed_spearman_x_vs_shap": 0.8656,
+          "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+          "rationale": "Osmotic diuresis (polyuria) is a hallmark early indicator of hyperglycemia (ADA 2024)."
+        },
+        {
+          "feature": "polydipsia",
+          "expected": "higher_risk_when_higher",
+          "observed_spearman_x_vs_shap": 0.8651,
+          "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+          "rationale": "Excessive thirst (polydipsia) compensates for fluid loss from glucosuria."
+        },
+        {
+          "feature": "age",
+          "expected": "higher_risk_when_higher",
+          "observed_spearman_x_vs_shap": -0.4034,
+          "status": "REVIEW_NEEDED",
+          "rationale": "Advancing adult age increases insulin resistance risk in South Asian screening."
+        }
+      ],
+      "concordance_pct": 66.67,
+      "flagged_for_clinician_review": [
+        "age"
+      ]
+    },
+    "surrogate_rule_verification": {
+      "n_rules": 12,
+      "max_depth": 4,
+      "completeness_coverage": 1.0,
+      "completeness_passed": true,
+      "unmatched_probe_points": 0,
+      "conflicting_rule_pairs": 0,
+      "multi_match_probe_points": 0,
+      "consistency_passed": true,
+      "teacher_fidelity_accuracy": 0.9615,
+      "teacher_fidelity_f1": 0.9672,
+      "teacher_cohen_kappa": 0.9207,
+      "formal_verification_status": "VERIFIED",
+      "rules_preview": [
+        "IF polyuria <= 0.5000 AND gender <= 0.5000 AND alopecia <= 0.5000 AND age <= 35.5000 THEN RiskClass=1 (p=0.800)",
+        "IF polyuria <= 0.5000 AND gender <= 0.5000 AND alopecia <= 0.5000 AND age > 35.5000 THEN RiskClass=1 (p=1.000)",
+        "IF polyuria <= 0.5000 AND gender <= 0.5000 AND alopecia > 0.5000 THEN RiskClass=0 (p=0.167)",
+        "IF polyuria <= 0.5000 AND gender > 0.5000 AND polydipsia <= 0.5000 AND irritability <= 0.5000 THEN RiskClass=0 (p=0.000)",
+        "IF polyuria <= 0.5000 AND gender > 0.5000 AND polydipsia <= 0.5000 AND irritability > 0.5000 THEN RiskClass=0 (p=0.312)",
+        "IF polyuria <= 0.5000 AND gender > 0.5000 AND polydipsia > 0.5000 AND muscle_stiffness <= 0.5000 THEN RiskClass=1 (p=0.923)",
+        "IF polyuria <= 0.5000 AND gender > 0.5000 AND polydipsia > 0.5000 AND muscle_stiffness > 0.5000 THEN RiskClass=0 (p=0.400)",
+        "IF polyuria > 0.5000 AND age <= 66.5000 AND polydipsia <= 0.5000 AND obesity <= 0.5000 THEN RiskClass=1 (p=1.000)",
+        "IF polyuria > 0.5000 AND age <= 66.5000 AND polydipsia <= 0.5000 AND obesity > 0.5000 THEN RiskClass=1 (p=0.545)",
+        "IF polyuria > 0.5000 AND age <= 66.5000 AND polydipsia > 0.5000 THEN RiskClass=1 (p=1.000)",
+        "IF polyuria > 0.5000 AND age > 66.5000 AND age <= 69.5000 THEN RiskClass=1 (p=0.727)",
+        "IF polyuria > 0.5000 AND age > 66.5000 AND age > 69.5000 THEN RiskClass=0 (p=0.455)"
+      ],
+      "teacher_fidelity_auroc": 0.9923,
+      "leaf_coverages": [
+        {
+          "leaf_id": 4,
+          "eval_coverage_pct": 1.92,
+          "rule_text": "IF polyuria <= 0.5000 AND gender <= 0.5000 AND alopecia <= 0.5000 AND age <= 35.5000 THEN RiskClass=1 (p=0.800)"
+        },
+        {
+          "leaf_id": 5,
+          "eval_coverage_pct": 4.81,
+          "rule_text": "IF polyuria <= 0.5000 AND gender <= 0.5000 AND alopecia <= 0.5000 AND age > 35.5000 THEN RiskClass=1 (p=1.000)"
+        },
+        {
+          "leaf_id": 6,
+          "eval_coverage_pct": 3.85,
+          "rule_text": "IF polyuria <= 0.5000 AND gender <= 0.5000 AND alopecia > 0.5000 THEN RiskClass=0 (p=0.167)"
+        },
+        {
+          "leaf_id": 9,
+          "eval_coverage_pct": 32.69,
+          "rule_text": "IF polyuria <= 0.5000 AND gender > 0.5000 AND polydipsia <= 0.5000 AND irritability <= 0.5000 THEN RiskClass=0 (p=0.000)"
+        },
+        {
+          "leaf_id": 10,
+          "eval_coverage_pct": 1.92,
+          "rule_text": "IF polyuria <= 0.5000 AND gender > 0.5000 AND polydipsia <= 0.5000 AND irritability > 0.5000 THEN RiskClass=0 (p=0.312)"
+        },
+        {
+          "leaf_id": 12,
+          "eval_coverage_pct": 2.88,
+          "rule_text": "IF polyuria <= 0.5000 AND gender > 0.5000 AND polydipsia > 0.5000 AND muscle_stiffness <= 0.5000 THEN RiskClass=1 (p=0.923)"
+        },
+        {
+          "leaf_id": 13,
+          "eval_coverage_pct": 1.92,
+          "rule_text": "IF polyuria <= 0.5000 AND gender > 0.5000 AND polydipsia > 0.5000 AND muscle_stiffness > 0.5000 THEN RiskClass=0 (p=0.400)"
+        },
+        {
+          "leaf_id": 17,
+          "eval_coverage_pct": 7.69,
+          "rule_text": "IF polyuria > 0.5000 AND age <= 66.5000 AND polydipsia <= 0.5000 AND obesity <= 0.5000 THEN RiskClass=1 (p=1.000)"
+        },
+        {
+          "leaf_id": 18,
+          "eval_coverage_pct": 1.92,
+          "rule_text": "IF polyuria > 0.5000 AND age <= 66.5000 AND polydipsia <= 0.5000 AND obesity > 0.5000 THEN RiskClass=1 (p=0.545)"
+        },
+        {
+          "leaf_id": 19,
+          "eval_coverage_pct": 31.73,
+          "rule_text": "IF polyuria > 0.5000 AND age <= 66.5000 AND polydipsia > 0.5000 THEN RiskClass=1 (p=1.000)"
+        },
+        {
+          "leaf_id": 21,
+          "eval_coverage_pct": 6.73,
+          "rule_text": "IF polyuria > 0.5000 AND age > 66.5000 AND age <= 69.5000 THEN RiskClass=1 (p=0.727)"
+        },
+        {
+          "leaf_id": 22,
+          "eval_coverage_pct": 1.92,
+          "rule_text": "IF polyuria > 0.5000 AND age > 66.5000 AND age > 69.5000 THEN RiskClass=0 (p=0.455)"
+        }
+      ],
+      "verification_scope_note": "Scoped Khan (2024) rule-set completeness & consistency verification; NOT Petri-net state-space analysis \u2014 full Coloured Petri Net (CP-Net) verification is future work."
+    },
+    "faithfulness": {
+      "n_samples_evaluated": 40,
+      "n_features": 16,
+      "shap_deletion_auc": 0.1542,
+      "random_deletion_auc": 0.5508,
+      "shap_insertion_auc": 0.8354,
+      "ablation_faithfulness_margin": 0.3966,
+      "shap_beats_random_deletion": true,
+      "mean_top3_positive_risk_drop": 0.6369,
+      "curve_fractions": [
+        0.0,
+        0.062,
+        0.125,
+        0.188,
+        0.25,
+        0.312,
+        0.375,
+        0.438,
+        0.5,
+        0.562,
+        0.625,
+        0.688,
+        0.75,
+        0.812,
+        0.875,
+        0.938,
+        1.0
+      ],
+      "shap_deletion_curve": [
+        0.8821,
+        0.6017,
+        0.4736,
+        0.2199,
+        0.1789,
+        0.1271,
+        0.0999,
+        0.0865,
+        0.068,
+        0.0585,
+        0.0422,
+        0.031,
+        0.0175,
+        0.0095,
+        0.0073,
+        0.0052,
+        0.0
+      ],
+      "random_deletion_curve": [
+        0.8821,
+        0.8582,
+        0.8056,
+        0.764,
+        0.7566,
+        0.7632,
+        0.7509,
+        0.7416,
+        0.6478,
+        0.5586,
+        0.53,
+        0.4365,
+        0.3132,
+        0.2487,
+        0.1789,
+        0.0183,
+        0.0
+      ],
+      "shap_insertion_curve": [
+        0.0,
+        0.6963,
+        0.8152,
+        0.8489,
+        0.8539,
+        0.8608,
+        0.8828,
+        0.887,
+        0.8864,
+        0.8857,
+        0.8878,
+        0.8865,
+        0.8868,
+        0.8836,
+        0.8822,
+        0.8822,
+        0.8821
+      ]
+    },
+    "perturbation_stability": {
+      "noise_sd_fraction": 0.05,
+      "binary_flip_prob": 0.02,
+      "n_repeats": 8,
+      "mean_attribution_spearman_rho": 0.9729,
+      "mean_attribution_kendall_tau": 0.944,
+      "mean_top3_jaccard_stability": 0.9641,
+      "mean_prediction_flip_rate": 0.0219,
+      "mean_abs_prob_delta": 0.0214
+    },
+    "sparsity_80pct": {
+      "mass_target": 0.8,
+      "n_patients": 120,
+      "mean_drivers_for_80pct": 4.93,
+      "median_drivers_for_80pct": 5.0,
+      "p25_drivers_for_80pct": 4.0,
+      "p75_drivers_for_80pct": 5.0,
+      "min_drivers": 3,
+      "max_drivers": 8,
+      "pct_within_target_3_to_5": 77.5,
+      "mean_top3_concentration": 0.6946
+    },
+    "cpu_latency_1000_patients": {
+      "n_patients_benchmarked": 1000,
+      "budget_ms": 50.0,
+      "p50_total_ms": 7.9869,
+      "p95_total_ms": 12.1152,
+      "p99_total_ms": 15.1604,
+      "mean_total_ms": 8.4321,
+      "breakdown_mean_ms": {
+        "preprocess_plus_predict": 7.66,
+        "treeshap_hot_path": 0.652,
+        "deterministic_narrative": 0.1201
+      },
+      "p95_within_budget_50ms": true
+    }
+  },
+  "ckd": {
+    "dataset_key": "ckd",
+    "synthetic_cohort": false,
+    "model_family_explained": "LGBMClassifier",
+    "treeshap": {
+      "path_dependent_additivity_max_abs_err": 3.3306690738754696e-16,
+      "interventional_additivity_max_abs_err": 9.463677434588813e-09,
+      "path_vs_interventional_global_spearman": 0.9986,
+      "correlation_clusters_gt_080": [
+        [
+          "hemo",
+          "pcv"
+        ],
+        [
+          "al_missing_ind",
+          "sg_missing_ind",
+          "su_missing_ind"
+        ],
+        [
+          "pot_missing_ind",
+          "sod_missing_ind"
+        ],
+        [
+          "hemo_missing_ind",
+          "pcv_missing_ind"
+        ]
+      ]
+    },
+    "lime_20_repeat_stability": {
+      "n_repeats": 20,
+      "num_samples": 1000,
+      "mean_weights": {
+        "age": 0.00086,
+        "bp": 0.00319,
+        "sg": -0.14344,
+        "al": 0.10771,
+        "su": 0.00127,
+        "pc": 0.0,
+        "pcc": 0.00227,
+        "ba": -0.008,
+        "bgr": -0.00871,
+        "bu": 0.00172,
+        "sc": -0.08908,
+        "sod": -0.00103,
+        "pot": 0.00268,
+        "hemo": 0.16737,
+        "pcv": -0.00394,
+        "htn": -0.01833,
+        "dm": -0.02343,
+        "cad": -0.0004,
+        "appet": 0.0,
+        "pe": 0.00763,
+        "ane": -0.00065,
+        "age_missing_ind": 0.02139,
+        "bp_missing_ind": -0.00709,
+        "sg_missing_ind": 0.00309,
+        "al_missing_ind": 0.00193,
+        "su_missing_ind": -0.00312,
+        "pc_missing_ind": 0.00217,
+        "pcc_missing_ind": 0.0078,
+        "ba_missing_ind": 0.00325,
+        "bgr_missing_ind": -0.00635,
+        "bu_missing_ind": -0.00707,
+        "sc_missing_ind": 0.00061,
+        "sod_missing_ind": 0.01768,
+        "pot_missing_ind": 0.00144,
+        "hemo_missing_ind": 0.00446,
+        "pcv_missing_ind": -0.00096,
+        "htn_missing_ind": 0.0022,
+        "dm_missing_ind": -0.00227,
+        "cad_missing_ind": 0.01624,
+        "appet_missing_ind": 0.00242,
+        "pe_missing_ind": 0.01913,
+        "ane_missing_ind": 0.00167
+      },
+      "std_weights_across_repeats": {
+        "age": 0.01719,
+        "bp": 0.01962,
+        "sg": 0.01802,
+        "al": 0.01637,
+        "su": 0.02306,
+        "pc": 0.0,
+        "pcc": 0.01832,
+        "ba": 0.02675,
+        "bgr": 0.01459,
+        "bu": 0.01286,
+        "sc": 0.01865,
+        "sod": 0.0157,
+        "pot": 0.01222,
+        "hemo": 0.0118,
+        "pcv": 0.01686,
+        "htn": 0.01312,
+        "dm": 0.01445,
+        "cad": 0.02469,
+        "appet": 0.0,
+        "pe": 0.02091,
+        "ane": 0.02114,
+        "age_missing_ind": 0.05933,
+        "bp_missing_ind": 0.0422,
+        "sg_missing_ind": 0.03058,
+        "al_missing_ind": 0.0271,
+        "su_missing_ind": 0.02177,
+        "pc_missing_ind": 0.02073,
+        "pcc_missing_ind": 0.07826,
+        "ba_missing_ind": 0.09519,
+        "bgr_missing_ind": 0.02597,
+        "bu_missing_ind": 0.03348,
+        "sc_missing_ind": 0.03499,
+        "sod_missing_ind": 0.01858,
+        "pot_missing_ind": 0.01896,
+        "hemo_missing_ind": 0.0247,
+        "pcv_missing_ind": 0.0186,
+        "htn_missing_ind": 0.08112,
+        "dm_missing_ind": 0.08857,
+        "cad_missing_ind": 0.11707,
+        "appet_missing_ind": 0.10417,
+        "pe_missing_ind": 0.12509,
+        "ane_missing_ind": 0.10255
+      },
+      "mean_weight_std": 0.03584,
+      "max_weight_std": 0.12509,
+      "top3_repeat_jaccard_mean": 0.4579
+    },
+    "tri_explainer_agreement": {
+      "shap_vs_lime": {
+        "mean_top3_jaccard": 0.37,
+        "mean_spearman_rho": 0.1456,
+        "mean_kendall_tau": 0.1114
+      },
+      "shap_vs_ebm": {
+        "mean_top3_jaccard": 0.41,
+        "mean_spearman_rho": 0.6821,
+        "mean_kendall_tau": 0.5553
+      },
+      "lime_vs_ebm": {
+        "mean_top3_jaccard": 0.38,
+        "mean_spearman_rho": -0.0196,
+        "mean_kendall_tau": -0.0239
+      }
+    },
+    "clinical_expectation_concordance": {
+      "n_expectations_checked": 4,
+      "n_passed": 4,
+      "pass_rate": 1.0,
+      "checks": [
+        {
+          "feature": "sc",
+          "expected": "higher_risk_when_higher",
+          "observed_spearman_x_vs_shap": 0.8196,
+          "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+          "rationale": "Elevated serum creatinine reflects impaired glomerular filtration (KDIGO 2024)."
+        },
+        {
+          "feature": "hemo",
+          "expected": "higher_risk_when_lower",
+          "observed_spearman_x_vs_shap": -0.8567,
+          "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+          "rationale": "Lower hemoglobin associates with erythropoietin decline / renal anemia in CKD."
+        },
+        {
+          "feature": "al",
+          "expected": "higher_risk_when_higher",
+          "observed_spearman_x_vs_shap": 0.8011,
+          "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+          "rationale": "Higher urine albumin levels reflect glomerular capillary damage."
+        },
+        {
+          "feature": "sg",
+          "expected": "higher_risk_when_lower",
+          "observed_spearman_x_vs_shap": -0.8513,
+          "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+          "rationale": "Reduced urine specific gravity reflects impaired renal concentrating ability."
+        }
+      ],
+      "concordance_pct": 100.0,
+      "flagged_for_clinician_review": []
+    },
+    "surrogate_rule_verification": {
+      "n_rules": 8,
+      "max_depth": 4,
+      "completeness_coverage": 1.0,
+      "completeness_passed": true,
+      "unmatched_probe_points": 0,
+      "conflicting_rule_pairs": 0,
+      "multi_match_probe_points": 0,
+      "consistency_passed": true,
+      "teacher_fidelity_accuracy": 0.9625,
+      "teacher_fidelity_f1": 0.9697,
+      "teacher_cohen_kappa": 0.9205,
+      "formal_verification_status": "VERIFIED",
+      "rules_preview": [
+        "IF hemo <= 13.0500 AND pcv <= 40.5000 AND sc <= 1.1500 AND hemo <= 12.1000 THEN RiskClass=1 (p=1.000)",
+        "IF hemo <= 13.0500 AND pcv <= 40.5000 AND sc <= 1.1500 AND hemo > 12.1000 THEN RiskClass=1 (p=0.700)",
+        "IF hemo <= 13.0500 AND pcv <= 40.5000 AND sc > 1.1500 THEN RiskClass=1 (p=1.000)",
+        "IF hemo <= 13.0500 AND pcv > 40.5000 THEN RiskClass=0 (p=0.500)",
+        "IF hemo > 13.0500 AND sg <= 1.0175 THEN RiskClass=1 (p=1.000)",
+        "IF hemo > 13.0500 AND sg > 1.0175 AND sc <= 1.1500 THEN RiskClass=0 (p=0.000)",
+        "IF hemo > 13.0500 AND sg > 1.0175 AND sc > 1.1500 AND sod <= 138.5000 THEN RiskClass=0 (p=0.188)",
+        "IF hemo > 13.0500 AND sg > 1.0175 AND sc > 1.1500 AND sod > 138.5000 THEN RiskClass=0 (p=0.000)"
+      ],
+      "teacher_fidelity_auroc": 0.998,
+      "leaf_coverages": [
+        {
+          "leaf_id": 4,
+          "eval_coverage_pct": 0.0,
+          "rule_text": "IF hemo <= 13.0500 AND pcv <= 40.5000 AND sc <= 1.1500 AND hemo <= 12.1000 THEN RiskClass=1 (p=1.000)"
+        },
+        {
+          "leaf_id": 5,
+          "eval_coverage_pct": 3.75,
+          "rule_text": "IF hemo <= 13.0500 AND pcv <= 40.5000 AND sc <= 1.1500 AND hemo > 12.1000 THEN RiskClass=1 (p=0.700)"
+        },
+        {
+          "leaf_id": 6,
+          "eval_coverage_pct": 51.25,
+          "rule_text": "IF hemo <= 13.0500 AND pcv <= 40.5000 AND sc > 1.1500 THEN RiskClass=1 (p=1.000)"
+        },
+        {
+          "leaf_id": 7,
+          "eval_coverage_pct": 2.5,
+          "rule_text": "IF hemo <= 13.0500 AND pcv > 40.5000 THEN RiskClass=0 (p=0.500)"
+        },
+        {
+          "leaf_id": 9,
+          "eval_coverage_pct": 6.25,
+          "rule_text": "IF hemo > 13.0500 AND sg <= 1.0175 THEN RiskClass=1 (p=1.000)"
+        },
+        {
+          "leaf_id": 11,
+          "eval_coverage_pct": 32.5,
+          "rule_text": "IF hemo > 13.0500 AND sg > 1.0175 AND sc <= 1.1500 THEN RiskClass=0 (p=0.000)"
+        },
+        {
+          "leaf_id": 13,
+          "eval_coverage_pct": 1.25,
+          "rule_text": "IF hemo > 13.0500 AND sg > 1.0175 AND sc > 1.1500 AND sod <= 138.5000 THEN RiskClass=0 (p=0.188)"
+        },
+        {
+          "leaf_id": 14,
+          "eval_coverage_pct": 2.5,
+          "rule_text": "IF hemo > 13.0500 AND sg > 1.0175 AND sc > 1.1500 AND sod > 138.5000 THEN RiskClass=0 (p=0.000)"
+        }
+      ],
+      "verification_scope_note": "Scoped Khan (2024) rule-set completeness & consistency verification; NOT Petri-net state-space analysis \u2014 full Coloured Petri Net (CP-Net) verification is future work."
+    },
+    "faithfulness": {
+      "n_samples_evaluated": 40,
+      "n_features": 42,
+      "shap_deletion_auc": 0.0259,
+      "random_deletion_auc": 0.1726,
+      "shap_insertion_auc": 0.202,
+      "ablation_faithfulness_margin": 0.1467,
+      "shap_beats_random_deletion": true,
+      "mean_top3_positive_risk_drop": 0.2562,
+      "curve_fractions": [
+        0.0,
+        0.024,
+        0.048,
+        0.071,
+        0.095,
+        0.119,
+        0.143,
+        0.167,
+        0.19,
+        0.214,
+        0.238,
+        0.262,
+        0.286,
+        0.31,
+        0.333,
+        0.357,
+        0.381,
+        0.405,
+        0.429,
+        0.452,
+        0.476,
+        0.5,
+        0.524,
+        0.548,
+        0.571,
+        0.595,
+        0.619,
+        0.643,
+        0.667,
+        0.69,
+        0.714,
+        0.738,
+        0.762,
+        0.786,
+        0.81,
+        0.833,
+        0.857,
+        0.881,
+        0.905,
+        0.929,
+        0.952,
+        0.976,
+        1.0
+      ],
+      "shap_deletion_curve": [
+        0.205,
+        0.2136,
+        0.2523,
+        0.1672,
+        0.1248,
+        0.0842,
+        0.049,
+        0.0268,
+        0.0162,
+        0.0139,
+        0.0128,
+        0.0075,
+        0.0057,
+        0.0055,
+        0.0034,
+        0.0023,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "random_deletion_curve": [
+        0.205,
+        0.2038,
+        0.2034,
+        0.2021,
+        0.202,
+        0.202,
+        0.2019,
+        0.2011,
+        0.2011,
+        0.2009,
+        0.2004,
+        0.2019,
+        0.2017,
+        0.2015,
+        0.2014,
+        0.2008,
+        0.2008,
+        0.2004,
+        0.2005,
+        0.2005,
+        0.199,
+        0.2056,
+        0.2041,
+        0.2062,
+        0.2049,
+        0.1787,
+        0.1796,
+        0.1796,
+        0.1821,
+        0.1839,
+        0.1834,
+        0.1885,
+        0.1874,
+        0.1868,
+        0.1894,
+        0.1458,
+        0.1458,
+        0.0849,
+        0.0415,
+        0.0171,
+        0.0162,
+        0.0081,
+        0.0
+      ],
+      "shap_insertion_curve": [
+        0.0,
+        0.1862,
+        0.2035,
+        0.2032,
+        0.203,
+        0.2043,
+        0.205,
+        0.2051,
+        0.2051,
+        0.2051,
+        0.2051,
+        0.2051,
+        0.2051,
+        0.2051,
+        0.2051,
+        0.2051,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205,
+        0.205
+      ]
+    },
+    "perturbation_stability": {
+      "noise_sd_fraction": 0.05,
+      "binary_flip_prob": 0.02,
+      "n_repeats": 8,
+      "mean_attribution_spearman_rho": 0.9975,
+      "mean_attribution_kendall_tau": 0.9844,
+      "mean_top3_jaccard_stability": 0.9141,
+      "mean_prediction_flip_rate": 0.0,
+      "mean_abs_prob_delta": 0.0039
+    },
+    "sparsity_80pct": {
+      "mass_target": 0.8,
+      "n_patients": 120,
+      "mean_drivers_for_80pct": 3.92,
+      "median_drivers_for_80pct": 4.0,
+      "p25_drivers_for_80pct": 4.0,
+      "p75_drivers_for_80pct": 4.0,
+      "min_drivers": 3,
+      "max_drivers": 5,
+      "pct_within_target_3_to_5": 100.0,
+      "mean_top3_concentration": 0.7546
+    },
+    "cpu_latency_1000_patients": {
+      "n_patients_benchmarked": 1000,
+      "budget_ms": 50.0,
+      "p50_total_ms": 14.7692,
+      "p95_total_ms": 19.8208,
+      "p99_total_ms": 24.8149,
+      "mean_total_ms": 15.3341,
+      "breakdown_mean_ms": {
+        "preprocess_plus_predict": 11.3748,
+        "treeshap_hot_path": 3.611,
+        "deterministic_narrative": 0.3484
+      },
+      "p95_within_budget_50ms": true
+    }
+  },
+  "ed_triage": {
+    "dataset_key": "ed_triage",
+    "synthetic_cohort": true,
+    "model_family_explained": "LGBMClassifier",
+    "treeshap": {
+      "path_dependent_additivity_max_abs_err": 5.551115123125783e-16,
+      "interventional_additivity_max_abs_err": 0.009603657864771908,
+      "path_vs_interventional_global_spearman": 0.9701,
+      "correlation_clusters_gt_080": [
+        [
+          "dbp",
+          "sbp"
+        ],
+        [
+          "dbp_missing_ind",
+          "sbp_missing_ind"
+        ]
+      ]
+    },
+    "lime_20_repeat_stability": {
+      "n_repeats": 20,
+      "num_samples": 1000,
+      "mean_weights": {
+        "temperature": 0.02692,
+        "heartrate": -0.04525,
+        "resprate": -0.03139,
+        "o2sat": 0.14734,
+        "sbp": -0.03723,
+        "dbp": 0.10643,
+        "pain_score": 0.10005,
+        "cc_chest_pain": -0.26597,
+        "cc_dyspnea": -0.0209,
+        "cc_abd_pain": 0.16234,
+        "cc_altered_mental": -0.19503,
+        "cc_trauma": -0.09448,
+        "temperature_missing_ind": -0.00439,
+        "heartrate_missing_ind": -0.02507,
+        "resprate_missing_ind": -0.04475,
+        "o2sat_missing_ind": -0.04802,
+        "sbp_missing_ind": -0.06102,
+        "dbp_missing_ind": -0.01603,
+        "pain_score_missing_ind": -0.0459
+      },
+      "std_weights_across_repeats": {
+        "temperature": 0.01223,
+        "heartrate": 0.00892,
+        "resprate": 0.01001,
+        "o2sat": 0.01013,
+        "sbp": 0.01262,
+        "dbp": 0.01217,
+        "pain_score": 0.01019,
+        "cc_chest_pain": 0.02115,
+        "cc_dyspnea": 0.01659,
+        "cc_abd_pain": 0.01774,
+        "cc_altered_mental": 0.0247,
+        "cc_trauma": 0.02298,
+        "temperature_missing_ind": 0.0191,
+        "heartrate_missing_ind": 0.02055,
+        "resprate_missing_ind": 0.02089,
+        "o2sat_missing_ind": 0.02593,
+        "sbp_missing_ind": 0.02609,
+        "dbp_missing_ind": 0.02426,
+        "pain_score_missing_ind": 0.01731
+      },
+      "mean_weight_std": 0.01756,
+      "max_weight_std": 0.02609,
+      "top3_repeat_jaccard_mean": 0.8421
+    },
+    "tri_explainer_agreement": {
+      "shap_vs_lime": {
+        "mean_top3_jaccard": 0.08,
+        "mean_spearman_rho": 0.4501,
+        "mean_kendall_tau": 0.3167
+      },
+      "shap_vs_ebm": {
+        "mean_top3_jaccard": 0.49,
+        "mean_spearman_rho": 0.7845,
+        "mean_kendall_tau": 0.6241
+      },
+      "lime_vs_ebm": {
+        "mean_top3_jaccard": 0.1,
+        "mean_spearman_rho": 0.4695,
+        "mean_kendall_tau": 0.3415
+      }
+    },
+    "clinical_expectation_concordance": {
+      "n_expectations_checked": 3,
+      "n_passed": 2,
+      "pass_rate": 0.6667,
+      "checks": [
+        {
+          "feature": "o2sat",
+          "expected": "higher_risk_when_lower",
+          "observed_spearman_x_vs_shap": -0.8463,
+          "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+          "rationale": "Hypoxemia triggers emergent ESI acuity classification (ESI Handbook)."
+        },
+        {
+          "feature": "heartrate",
+          "expected": "higher_risk_when_higher",
+          "observed_spearman_x_vs_shap": 0.772,
+          "status": "PASS_MATCHES_CLINICAL_DIRECTION",
+          "rationale": "Marked tachycardia flags acute hemodynamic/systemic distress."
+        },
+        {
+          "feature": "pain_score",
+          "expected": "higher_risk_when_higher",
+          "observed_spearman_x_vs_shap": -0.7979,
+          "status": "REVIEW_NEEDED",
+          "rationale": "Severe pain scales (e.g. chest pain) elevate ESI level priority."
+        }
+      ],
+      "concordance_pct": 66.67,
+      "flagged_for_clinician_review": [
+        "pain_score"
+      ]
+    },
+    "surrogate_rule_verification": {
+      "n_rules": 14,
+      "max_depth": 4,
+      "completeness_coverage": 1.0,
+      "completeness_passed": true,
+      "unmatched_probe_points": 0,
+      "conflicting_rule_pairs": 0,
+      "multi_match_probe_points": 0,
+      "consistency_passed": true,
+      "teacher_fidelity_accuracy": 0.8551,
+      "teacher_fidelity_f1": 0.856,
+      "teacher_cohen_kappa": 0.7121,
+      "formal_verification_status": "VERIFIED",
+      "rules_preview": [
+        "IF pain_score <= 4.5000 AND heartrate <= 88.5000 AND cc_trauma <= 0.5000 AND cc_chest_pain <= 0.5000 THEN RiskClass=0 (p=0.334)",
+        "IF pain_score <= 4.5000 AND heartrate <= 88.5000 AND cc_trauma <= 0.5000 AND cc_chest_pain > 0.5000 THEN RiskClass=1 (p=0.962)",
+        "IF pain_score <= 4.5000 AND heartrate <= 88.5000 AND cc_trauma > 0.5000 THEN RiskClass=1 (p=1.000)",
+        "IF pain_score <= 4.5000 AND heartrate > 88.5000 AND cc_trauma <= 0.5000 AND cc_abd_pain <= 0.5000 THEN RiskClass=1 (p=0.956)",
+        "IF pain_score <= 4.5000 AND heartrate > 88.5000 AND cc_trauma <= 0.5000 AND cc_abd_pain > 0.5000 THEN RiskClass=1 (p=0.520)",
+        "IF pain_score <= 4.5000 AND heartrate > 88.5000 AND cc_trauma > 0.5000 AND resprate <= 17.5000 THEN RiskClass=0 (p=0.294)",
+        "IF pain_score <= 4.5000 AND heartrate > 88.5000 AND cc_trauma > 0.5000 AND resprate > 17.5000 THEN RiskClass=1 (p=1.000)",
+        "IF pain_score > 4.5000 AND dbp <= 56.5000 AND heartrate <= 102.5000 AND dbp <= 54.5000 THEN RiskClass=1 (p=0.982)",
+        "IF pain_score > 4.5000 AND dbp <= 56.5000 AND heartrate <= 102.5000 AND dbp > 54.5000 THEN RiskClass=1 (p=0.810)",
+        "IF pain_score > 4.5000 AND dbp <= 56.5000 AND heartrate > 102.5000 THEN RiskClass=0 (p=0.417)",
+        "IF pain_score > 4.5000 AND dbp > 56.5000 AND cc_chest_pain <= 0.5000 AND o2sat <= 94.5000 THEN RiskClass=1 (p=0.844)",
+        "IF pain_score > 4.5000 AND dbp > 56.5000 AND cc_chest_pain <= 0.5000 AND o2sat > 94.5000 THEN RiskClass=0 (p=0.147)",
+        "IF pain_score > 4.5000 AND dbp > 56.5000 AND cc_chest_pain > 0.5000 AND dbp <= 68.5000 THEN RiskClass=0 (p=0.400)",
+        "IF pain_score > 4.5000 AND dbp > 56.5000 AND cc_chest_pain > 0.5000 AND dbp > 68.5000 THEN RiskClass=1 (p=0.980)"
+      ],
+      "teacher_fidelity_auroc": 0.9054,
+      "leaf_coverages": [
+        {
+          "leaf_id": 4,
+          "eval_coverage_pct": 19.84,
+          "rule_text": "IF pain_score <= 4.5000 AND heartrate <= 88.5000 AND cc_trauma <= 0.5000 AND cc_chest_pain <= 0.5000 THEN RiskClass=0 (p=0.334)"
+        },
+        {
+          "leaf_id": 5,
+          "eval_coverage_pct": 1.31,
+          "rule_text": "IF pain_score <= 4.5000 AND heartrate <= 88.5000 AND cc_trauma <= 0.5000 AND cc_chest_pain > 0.5000 THEN RiskClass=1 (p=0.962)"
+        },
+        {
+          "leaf_id": 6,
+          "eval_coverage_pct": 1.83,
+          "rule_text": "IF pain_score <= 4.5000 AND heartrate <= 88.5000 AND cc_trauma > 0.5000 THEN RiskClass=1 (p=1.000)"
+        },
+        {
+          "leaf_id": 9,
+          "eval_coverage_pct": 32.25,
+          "rule_text": "IF pain_score <= 4.5000 AND heartrate > 88.5000 AND cc_trauma <= 0.5000 AND cc_abd_pain <= 0.5000 THEN RiskClass=1 (p=0.956)"
+        },
+        {
+          "leaf_id": 10,
+          "eval_coverage_pct": 1.31,
+          "rule_text": "IF pain_score <= 4.5000 AND heartrate > 88.5000 AND cc_trauma <= 0.5000 AND cc_abd_pain > 0.5000 THEN RiskClass=1 (p=0.520)"
+        },
+        {
+          "leaf_id": 12,
+          "eval_coverage_pct": 0.78,
+          "rule_text": "IF pain_score <= 4.5000 AND heartrate > 88.5000 AND cc_trauma > 0.5000 AND resprate <= 17.5000 THEN RiskClass=0 (p=0.294)"
+        },
+        {
+          "leaf_id": 13,
+          "eval_coverage_pct": 0.39,
+          "rule_text": "IF pain_score <= 4.5000 AND heartrate > 88.5000 AND cc_trauma > 0.5000 AND resprate > 17.5000 THEN RiskClass=1 (p=1.000)"
+        },
+        {
+          "leaf_id": 17,
+          "eval_coverage_pct": 3.92,
+          "rule_text": "IF pain_score > 4.5000 AND dbp <= 56.5000 AND heartrate <= 102.5000 AND dbp <= 54.5000 THEN RiskClass=1 (p=0.982)"
+        },
+        {
+          "leaf_id": 18,
+          "eval_coverage_pct": 0.52,
+          "rule_text": "IF pain_score > 4.5000 AND dbp <= 56.5000 AND heartrate <= 102.5000 AND dbp > 54.5000 THEN RiskClass=1 (p=0.810)"
+        },
+        {
+          "leaf_id": 19,
+          "eval_coverage_pct": 0.39,
+          "rule_text": "IF pain_score > 4.5000 AND dbp <= 56.5000 AND heartrate > 102.5000 THEN RiskClass=0 (p=0.417)"
+        },
+        {
+          "leaf_id": 22,
+          "eval_coverage_pct": 2.87,
+          "rule_text": "IF pain_score > 4.5000 AND dbp > 56.5000 AND cc_chest_pain <= 0.5000 AND o2sat <= 94.5000 THEN RiskClass=1 (p=0.844)"
+        },
+        {
+          "leaf_id": 23,
+          "eval_coverage_pct": 31.59,
+          "rule_text": "IF pain_score > 4.5000 AND dbp > 56.5000 AND cc_chest_pain <= 0.5000 AND o2sat > 94.5000 THEN RiskClass=0 (p=0.147)"
+        },
+        {
+          "leaf_id": 25,
+          "eval_coverage_pct": 1.17,
+          "rule_text": "IF pain_score > 4.5000 AND dbp > 56.5000 AND cc_chest_pain > 0.5000 AND dbp <= 68.5000 THEN RiskClass=0 (p=0.400)"
+        },
+        {
+          "leaf_id": 26,
+          "eval_coverage_pct": 1.83,
+          "rule_text": "IF pain_score > 4.5000 AND dbp > 56.5000 AND cc_chest_pain > 0.5000 AND dbp > 68.5000 THEN RiskClass=1 (p=0.980)"
+        }
+      ],
+      "verification_scope_note": "Scoped Khan (2024) rule-set completeness & consistency verification; NOT Petri-net state-space analysis \u2014 full Coloured Petri Net (CP-Net) verification is future work."
+    },
+    "faithfulness": {
+      "n_samples_evaluated": 40,
+      "n_features": 19,
+      "shap_deletion_auc": 0.0446,
+      "random_deletion_auc": 0.1961,
+      "shap_insertion_auc": 0.2387,
+      "ablation_faithfulness_margin": 0.1514,
+      "shap_beats_random_deletion": true,
+      "mean_top3_positive_risk_drop": 0.2885,
+      "curve_fractions": [
+        0.0,
+        0.053,
+        0.105,
+        0.158,
+        0.211,
+        0.263,
+        0.316,
+        0.368,
+        0.421,
+        0.474,
+        0.526,
+        0.579,
+        0.632,
+        0.684,
+        0.737,
+        0.789,
+        0.842,
+        0.895,
+        0.947,
+        1.0
+      ],
+      "shap_deletion_curve": [
+        0.253,
+        0.1983,
+        0.1382,
+        0.1085,
+        0.0679,
+        0.0664,
+        0.0468,
+        0.0384,
+        0.0255,
+        0.0087,
+        0.0063,
+        0.0058,
+        0.0043,
+        0.0025,
+        0.0021,
+        0.0017,
+        0.0004,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "random_deletion_curve": [
+        0.253,
+        0.2555,
+        0.2481,
+        0.2532,
+        0.2371,
+        0.2422,
+        0.2426,
+        0.228,
+        0.2226,
+        0.2173,
+        0.215,
+        0.2098,
+        0.1871,
+        0.1863,
+        0.1638,
+        0.151,
+        0.128,
+        0.1218,
+        0.0893,
+        0.0
+      ],
+      "shap_insertion_curve": [
+        0.0,
+        0.1799,
+        0.2146,
+        0.2387,
+        0.2443,
+        0.2482,
+        0.2512,
+        0.2537,
+        0.2486,
+        0.2529,
+        0.2536,
+        0.2535,
+        0.2521,
+        0.2535,
+        0.2535,
+        0.2525,
+        0.253,
+        0.253,
+        0.253,
+        0.253
+      ]
+    },
+    "perturbation_stability": {
+      "noise_sd_fraction": 0.05,
+      "binary_flip_prob": 0.02,
+      "n_repeats": 8,
+      "mean_attribution_spearman_rho": 0.9643,
+      "mean_attribution_kendall_tau": 0.9308,
+      "mean_top3_jaccard_stability": 0.8906,
+      "mean_prediction_flip_rate": 0.0375,
+      "mean_abs_prob_delta": 0.0248
+    },
+    "sparsity_80pct": {
+      "mass_target": 0.8,
+      "n_patients": 120,
+      "mean_drivers_for_80pct": 6.08,
+      "median_drivers_for_80pct": 6.0,
+      "p25_drivers_for_80pct": 5.0,
+      "p75_drivers_for_80pct": 7.0,
+      "min_drivers": 4,
+      "max_drivers": 8,
+      "pct_within_target_3_to_5": 30.0,
+      "mean_top3_concentration": 0.5963
+    },
+    "cpu_latency_1000_patients": {
+      "n_patients_benchmarked": 1000,
+      "budget_ms": 50.0,
+      "p50_total_ms": 9.1732,
+      "p95_total_ms": 11.9562,
+      "p99_total_ms": 13.9712,
+      "mean_total_ms": 9.4676,
+      "breakdown_mean_ms": {
+        "preprocess_plus_predict": 6.0536,
+        "treeshap_hot_path": 3.2092,
+        "deterministic_narrative": 0.2048
+      },
+      "p95_within_budget_50ms": true
+    }
+  }
+}

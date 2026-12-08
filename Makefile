@@ -19,6 +19,7 @@ train:
 
 explain:
 	$(PYTHON) -m src.models.plug_in_audits
+	$(PYTHON) -c "import sys; sys.path.insert(0, 'src'); from cdss.explain.p7_runner import run_p7_explainability_suite; run_p7_explainability_suite()"
 
 evaluate:
 	$(PYTHON) -m src.models.section3_ablations
@@ -33,7 +34,7 @@ test:
 
 check:
 	$(PYTHON) -m ruff check src tests ml_pipeline scripts tools
-	$(PYTHON) -m black --check src/cdss tests/test_cdss_package.py tests/test_p0_p3_gates.py tests/test_p4_to_p6_gates.py
+	$(PYTHON) -m black --check src/cdss tests/test_cdss_package.py tests/test_p0_p3_gates.py tests/test_p4_to_p6_gates.py tests/test_p7_explainability.py
 	$(PYTHON) -m mypy src --ignore-missing-imports
 	$(PYTHON) -m pytest tests/ --cov=src/cdss --cov-fail-under=85 --cov-report=term-missing
 	$(PYTHON) scripts/make_pipeline.py check-only

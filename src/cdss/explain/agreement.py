@@ -1,40 +1,18 @@
-"""Inter-explainer rank and top-k overlap agreement (`cdss.explain.agreement`, L2, §4).
+"""Inter-explainer rank and top-k overlap agreement (`cdss.explain.agreement`, L2, §4, P7).
 
 Purpose:
-    Computes Top-`k` Jaccard similarity and Spearman rank correlation between attribution vectors.
-Why:
-    Supports deterministic cross-checking across TreeSHAP, LIME, and EBM (`Ortigossa 2024`).
+    Computes Top-`k` Jaccard similarity, Spearman rank correlation, and Kendall tau-b across
+    TreeSHAP, LIME, and EBM per instance and aggregated over cohorts (Ortigossa 2024).
 """
 
-from typing import Dict
+from typing import Any, Dict, List
 
 import numpy as np
-from scipy.stats import spearmanr
+from scipy.stats import kendalltau, spearmanr
 
 
 def compute_explainer_agreement(attr_a: np.ndarray, attr_b: np.ndarray, top_k: int = 3) -> Dict[str, float]:
-    """Compare two feature attribution vectors using Top-`k` Jaccard overlap and Spearman rank correlation.
-
-    Purpose:
-        Quantifies multi-explainer consistency on shared prediction instances.
-    Why:
-        Implements L2 quantitative cross-check metrics.
-
-    Args:
-        attr_a: First attribution vector `(n_features,)`.
-        attr_b: Second attribution vector `(n_features,)`.
-        top_k: Number of top `|attribution|` features used for Jaccard overlap.
-
-    Returns:
-        Dictionary `{"top_k_jaccard": float, "spearman_rank_corr": float}`.
-
-    Raises:
-        ValueError: If vector lengths mismatch.
-
-    Example:
-        >>> compute_explainer_agreement(np.array([1.0, 0.2, 0.0]), np.array([0.9, 0.3, 0.1]), top_k=2)
-        {'top_k_jaccard': 1.0, 'spearman_rank_corr': 1.0}
-    """
+    """Compare two attribution vectors via Top-`k` Jaccard overlap, Spearman rho, and Kendall tau."""
     va = np.abs(np.asarray(attr_a, dtype=float).ravel())
     vb = np.abs(np.asarray(attr_b, dtype=float).ravel())
     if len(va) != len(vb):
@@ -44,5 +22,38 @@ def compute_explainer_agreement(attr_a: np.ndarray, attr_b: np.ndarray, top_k: i
     set_b = set(np.argsort(vb)[::-1][:k_eff].tolist())
     jaccard = len(set_a.intersection(set_b)) / max(1, len(set_a.union(set_b)))
     rho, _ = spearmanr(va, vb)
+    tau, _ = kendalltau(va, vb)
     rho_val = 0.0 if np.isnan(rho) else float(rho)
-    return {"top_k_jaccard": round(jaccard, 4), "spearman_rank_corr": round(rho_val, 4)}
+    tau_val = 0.0 if np.isnan(tau) else float(tau)
+    return {
+        "top_k_jaccard": round(jaccard, 4),
+        "spearman_rank_corr": round(rho_val, 4),
+        "kendall_tau": round(tau_val, 4),
+    }
+
+
+def _aggregate_pair(mat_a: np.ndarray, mat_b: np.ndarray, top_k: int) -> Dict[str, Any]:
+    per_patient: List[Dict[str, float]] = [
+        compute_explainer_agreement(mat_a[i], mat_b[i], top_k=top_k) for i in range(len(mat_a))
+    ]
+    return {
+        "mean_top3_jaccard": round(float(np.mean([p["top_k_jaccard"] for p in per_patient])), 4),
+        "mean_spearman_rho": round(float(np.mean([p["spearman_rank_corr"] for p in per_patient])), 4),
+        "mean_kendall_tau": round(float(np.mean([p["kendall_tau"] for p in per_patient])), 4),
+        "per_patient": per_patient,
+    }
+
+
+def compute_tri_explainer_agreement(
+    shap_mat: np.ndarray, lime_mat: np.ndarray, ebm_mat: np.ndarray, top_k: int = 3
+) -> Dict[str, Any]:
+    """Compute per-patient and aggregated Spearman/Kendall/Top-3 overlap across SHAP, LIME, and EBM."""
+    return {
+        "n_instances": int(len(shap_mat)),
+        "shap_vs_lime": _aggregate_pair(shap_mat, lime_mat, top_k=top_k),
+        "shap_vs_ebm": _aggregate_pair(shap_mat, ebm_mat, top_k=top_k),
+        "lime_vs_ebm": _aggregate_pair(lime_mat, ebm_mat, top_k=top_k),
+    }
+
+
+__all__ = ["compute_explainer_agreement", "compute_tri_explainer_agreement"]

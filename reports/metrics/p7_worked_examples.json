@@ -1,0 +1,1242 @@
+{
+  "heart_failure": {
+    "dataset_key": "heart_failure",
+    "synthetic_cohort": false,
+    "worked_examples": [
+      {
+        "example_stratum": "Low-Risk Example",
+        "sample_index": 284,
+        "true_label": 0,
+        "predicted_probability": 0.0742,
+        "role_views": {
+          "clinician": {
+            "role": "clinician",
+            "probability_pct": 7.42,
+            "risk_band": "Low Risk (< 0.25)",
+            "top_k_shap_drivers": [
+              {
+                "feature": "serum_creatinine",
+                "value": 0.8,
+                "unit": "mg/dL",
+                "direction": "protective",
+                "log_odds_phi": -0.4863,
+                "prob_delta": -0.0633,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "ejection_fraction",
+                "value": 40.0,
+                "unit": "%",
+                "direction": "protective",
+                "log_odds_phi": -0.4108,
+                "prob_delta": -0.0535,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "age",
+                "value": 50.0,
+                "unit": "years",
+                "direction": "protective",
+                "log_odds_phi": -0.2913,
+                "prob_delta": -0.0379,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "creatinine_phosphokinase",
+                "value": 54.0,
+                "unit": "unitless",
+                "direction": "protective",
+                "log_odds_phi": -0.176,
+                "prob_delta": -0.0229,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "serum_sodium",
+                "value": 141.0,
+                "unit": "mEq/L",
+                "direction": "protective",
+                "log_odds_phi": -0.0934,
+                "prob_delta": -0.0122,
+                "correlated_cluster_id": null
+              }
+            ],
+            "surrogate_rule_triggered": "IF serum_creatinine (0.80) <= 1.815 AND ejection_fraction (40.00) > 22.500 AND age (50.00) <= 79.500 AND ejection_fraction (40.00) > 27.500 THEN Class=0 (Surrogate p=0.01)",
+            "clinical_expectation_concordance_pct": 100.0,
+            "narrative_en": "Estimated risk is lower mainly because: Serum Creatinine 0.8 mg/dL (low/protective level); Echo Left Ventricular EF (LVEF) 40.0 % (low/protective level); Patient Age 50.0 years (low/protective level).",
+            "narrative_ur": "تخمینہ شدہ خطرہ بنیادی طور پر اس وجہ سے کم ہے: سیرم کریٹینائن 0.8 mg/dL (کم / حفاظتی سطح)، ای سی او ایل وی ای ایف 40.0 % (کم / حفاظتی سطح)، مریض کی عمر 50.0 years (کم / حفاظتی سطح)۔",
+            "correlated_cluster_warnings": []
+          },
+          "patient": {
+            "role": "patient",
+            "risk_band_key": "low",
+            "risk_band_plain": "Low Risk",
+            "summary_en": "Your health check places this screening profile in the low band. Please review these general observations directly with your treating doctor.",
+            "summary_ur": "آپ کی اسکریننگ کی مجموعی کیفیت 'low' درجے میں ہے۔ براہِ کرم حتمی تشخیص اور اگلے مرحلے کے لیے اپنے معالج سے مشورہ کریں۔",
+            "show_technical_shap": false,
+            "show_numeric_biomarkers": false,
+            "show_surrogate_rules": false
+          },
+          "developer_auditor": {
+            "role": "developer_auditor",
+            "model_version": "v2.5.1",
+            "model_family": "CatBoostClassifier",
+            "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+            "data_sha256": "335c390332bfe6714816da530aa08718cac8be4e1444f3988864fe67c9a3a3c6",
+            "shap_additivity_max_abs_err": 4.440892098500626e-16,
+            "shap_additivity_within_1e6": true,
+            "surrogate_leaf_id": 6
+          }
+        },
+        "correlated_clusters_grouped": []
+      },
+      {
+        "example_stratum": "Borderline/Moderate Example",
+        "sample_index": 165,
+        "true_label": 1,
+        "predicted_probability": 0.5028,
+        "role_views": {
+          "clinician": {
+            "role": "clinician",
+            "probability_pct": 50.28,
+            "risk_band": "High Risk (>= 0.50)",
+            "top_k_shap_drivers": [
+              {
+                "feature": "age",
+                "value": 80.0,
+                "unit": "years",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.9163,
+                "prob_delta": 0.2135,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "ejection_fraction",
+                "value": 38.0,
+                "unit": "%",
+                "direction": "protective",
+                "log_odds_phi": -0.2819,
+                "prob_delta": -0.0657,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "platelets",
+                "value": 192000.0,
+                "unit": "×10³/µL",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.1208,
+                "prob_delta": 0.0282,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "high_blood_pressure",
+                "value": 1.0,
+                "unit": "mmHg",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.1194,
+                "prob_delta": 0.0278,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "sex",
+                "value": 0.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.0622,
+                "prob_delta": 0.0145,
+                "correlated_cluster_id": null
+              }
+            ],
+            "surrogate_rule_triggered": "IF serum_creatinine (1.30) <= 1.815 AND ejection_fraction (38.00) > 22.500 AND age (80.00) > 79.500 THEN Class=1 (Surrogate p=0.64)",
+            "clinical_expectation_concordance_pct": 100.0,
+            "narrative_en": "Estimated risk is higher mainly because: Patient Age 80.0 years (elevated contribution); Platelet Count 192000.0 ×10³/µL (elevated contribution); Systolic Blood Pressure 1.0 mmHg (elevated contribution).",
+            "narrative_ur": "تخمینہ شدہ خطرہ بنیادی طور پر اس وجہ سے زیادہ ہے: مریض کی عمر 80.0 years (زیادہ اثر)، پلیٹ لیٹس 192000.0 ×10³/µL (زیادہ اثر)، سسٹولک بلڈ پریشر 1.0 mmHg (زیادہ اثر)۔",
+            "correlated_cluster_warnings": []
+          },
+          "patient": {
+            "role": "patient",
+            "risk_band_key": "high",
+            "risk_band_plain": "High Risk",
+            "summary_en": "Your health check places this screening profile in the high band. Please review these general observations directly with your treating doctor.",
+            "summary_ur": "آپ کی اسکریننگ کی مجموعی کیفیت 'high' درجے میں ہے۔ براہِ کرم حتمی تشخیص اور اگلے مرحلے کے لیے اپنے معالج سے مشورہ کریں۔",
+            "show_technical_shap": false,
+            "show_numeric_biomarkers": false,
+            "show_surrogate_rules": false
+          },
+          "developer_auditor": {
+            "role": "developer_auditor",
+            "model_version": "v2.5.1",
+            "model_family": "CatBoostClassifier",
+            "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+            "data_sha256": "335c390332bfe6714816da530aa08718cac8be4e1444f3988864fe67c9a3a3c6",
+            "shap_additivity_max_abs_err": 4.440892098500626e-16,
+            "shap_additivity_within_1e6": true,
+            "surrogate_leaf_id": 7
+          }
+        },
+        "correlated_clusters_grouped": []
+      },
+      {
+        "example_stratum": "High-Risk Example",
+        "sample_index": 0,
+        "true_label": 1,
+        "predicted_probability": 0.8548,
+        "role_views": {
+          "clinician": {
+            "role": "clinician",
+            "probability_pct": 85.48,
+            "risk_band": "Critical Risk (>= 0.70)",
+            "top_k_shap_drivers": [
+              {
+                "feature": "ejection_fraction",
+                "value": 20.0,
+                "unit": "%",
+                "direction": "risk_elevating",
+                "log_odds_phi": 1.3571,
+                "prob_delta": 0.2871,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "serum_creatinine",
+                "value": 1.9,
+                "unit": "mg/dL",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.8888,
+                "prob_delta": 0.188,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "age",
+                "value": 75.0,
+                "unit": "years",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.2675,
+                "prob_delta": 0.0566,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "serum_sodium",
+                "value": 130.0,
+                "unit": "mEq/L",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.1548,
+                "prob_delta": 0.0327,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "high_blood_pressure",
+                "value": 1.0,
+                "unit": "mmHg",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.0854,
+                "prob_delta": 0.0181,
+                "correlated_cluster_id": null
+              }
+            ],
+            "surrogate_rule_triggered": "IF serum_creatinine (1.90) > 1.815 AND serum_creatinine (1.90) <= 2.250 THEN Class=1 (Surrogate p=0.94)",
+            "clinical_expectation_concordance_pct": 100.0,
+            "narrative_en": "Estimated risk is higher mainly because: Echo Left Ventricular EF (LVEF) 20.0 % (elevated contribution); Serum Creatinine 1.9 mg/dL (elevated contribution); Patient Age 75.0 years (elevated contribution).",
+            "narrative_ur": "تخمینہ شدہ خطرہ بنیادی طور پر اس وجہ سے زیادہ ہے: ای سی او ایل وی ای ایف 20.0 % (زیادہ اثر)، سیرم کریٹینائن 1.9 mg/dL (زیادہ اثر)، مریض کی عمر 75.0 years (زیادہ اثر)۔",
+            "correlated_cluster_warnings": []
+          },
+          "patient": {
+            "role": "patient",
+            "risk_band_key": "critical",
+            "risk_band_plain": "Critical Risk",
+            "summary_en": "Your health check places this screening profile in the critical band. Please review these general observations directly with your treating doctor.",
+            "summary_ur": "آپ کی اسکریننگ کی مجموعی کیفیت 'critical' درجے میں ہے۔ براہِ کرم حتمی تشخیص اور اگلے مرحلے کے لیے اپنے معالج سے مشورہ کریں۔",
+            "show_technical_shap": false,
+            "show_numeric_biomarkers": false,
+            "show_surrogate_rules": false
+          },
+          "developer_auditor": {
+            "role": "developer_auditor",
+            "model_version": "v2.5.1",
+            "model_family": "CatBoostClassifier",
+            "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+            "data_sha256": "335c390332bfe6714816da530aa08718cac8be4e1444f3988864fe67c9a3a3c6",
+            "shap_additivity_max_abs_err": 4.440892098500626e-16,
+            "shap_additivity_within_1e6": true,
+            "surrogate_leaf_id": 9
+          }
+        },
+        "correlated_clusters_grouped": []
+      }
+    ]
+  },
+  "diabetes_early": {
+    "dataset_key": "diabetes_early",
+    "synthetic_cohort": false,
+    "worked_examples": [
+      {
+        "example_stratum": "Low-Risk Example",
+        "sample_index": 411,
+        "true_label": 0,
+        "predicted_probability": 0.0234,
+        "role_views": {
+          "clinician": {
+            "role": "clinician",
+            "probability_pct": 2.34,
+            "risk_band": "Low Risk (< 0.25)",
+            "top_k_shap_drivers": [
+              {
+                "feature": "polyuria",
+                "value": 0.0,
+                "unit": "bool",
+                "direction": "protective",
+                "log_odds_phi": -1.2804,
+                "prob_delta": -0.18,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "polydipsia",
+                "value": 0.0,
+                "unit": "unitless",
+                "direction": "protective",
+                "log_odds_phi": -1.2482,
+                "prob_delta": -0.1755,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "itching",
+                "value": 1.0,
+                "unit": "unitless",
+                "direction": "protective",
+                "log_odds_phi": -0.5934,
+                "prob_delta": -0.0834,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "gender",
+                "value": 1.0,
+                "unit": "class",
+                "direction": "protective",
+                "log_odds_phi": -0.3606,
+                "prob_delta": -0.0507,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "age",
+                "value": 46.0,
+                "unit": "years",
+                "direction": "protective",
+                "log_odds_phi": -0.3461,
+                "prob_delta": -0.0486,
+                "correlated_cluster_id": null
+              }
+            ],
+            "surrogate_rule_triggered": "IF polyuria (0.00) <= 0.500 AND gender (1.00) > 0.500 AND polydipsia (0.00) <= 0.500 AND irritability (0.00) <= 0.500 THEN Class=0 (Surrogate p=0.00)",
+            "clinical_expectation_concordance_pct": 66.67,
+            "narrative_en": "Estimated risk is lower mainly because: Polyuria (Excessive Urination) 0.0 (low/protective level); Polydipsia 0.0 (low/protective level); Itching 1.0 (low/protective level).",
+            "narrative_ur": "تخمینہ شدہ خطرہ بنیادی طور پر اس وجہ سے کم ہے: پیشاب کی زیادتی 0.0 (کم / حفاظتی سطح)، 0.0 (کم / حفاظتی سطح)، 1.0 (کم / حفاظتی سطح)۔",
+            "correlated_cluster_warnings": []
+          },
+          "patient": {
+            "role": "patient",
+            "risk_band_key": "low",
+            "risk_band_plain": "Low Risk",
+            "summary_en": "Your health check places this screening profile in the low band. Please review these general observations directly with your treating doctor.",
+            "summary_ur": "آپ کی اسکریننگ کی مجموعی کیفیت 'low' درجے میں ہے۔ براہِ کرم حتمی تشخیص اور اگلے مرحلے کے لیے اپنے معالج سے مشورہ کریں۔",
+            "show_technical_shap": false,
+            "show_numeric_biomarkers": false,
+            "show_surrogate_rules": false
+          },
+          "developer_auditor": {
+            "role": "developer_auditor",
+            "model_version": "v2.5.1",
+            "model_family": "XGBClassifier",
+            "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+            "data_sha256": "cbc2011de394ce74e33711b23174d4918dcb4e514829f68638fb3e2bf3bc55c0",
+            "shap_additivity_max_abs_err": 1.520479657735052e-07,
+            "shap_additivity_within_1e6": true,
+            "surrogate_leaf_id": 9
+          }
+        },
+        "correlated_clusters_grouped": []
+      },
+      {
+        "example_stratum": "Borderline/Moderate Example",
+        "sample_index": 431,
+        "true_label": 1,
+        "predicted_probability": 0.4928,
+        "role_views": {
+          "clinician": {
+            "role": "clinician",
+            "probability_pct": 49.28,
+            "risk_band": "Moderate Risk (>= 0.25)",
+            "top_k_shap_drivers": [
+              {
+                "feature": "polyuria",
+                "value": 0.0,
+                "unit": "bool",
+                "direction": "protective",
+                "log_odds_phi": -1.216,
+                "prob_delta": -0.2991,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "irritability",
+                "value": 1.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 1.1897,
+                "prob_delta": 0.2926,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "polydipsia",
+                "value": 0.0,
+                "unit": "unitless",
+                "direction": "protective",
+                "log_odds_phi": -0.8139,
+                "prob_delta": -0.2002,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "gender",
+                "value": 1.0,
+                "unit": "class",
+                "direction": "protective",
+                "log_odds_phi": -0.546,
+                "prob_delta": -0.1343,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "muscle_stiffness",
+                "value": 1.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.4593,
+                "prob_delta": 0.113,
+                "correlated_cluster_id": null
+              }
+            ],
+            "surrogate_rule_triggered": "IF polyuria (0.00) <= 0.500 AND gender (1.00) > 0.500 AND polydipsia (0.00) <= 0.500 AND irritability (1.00) > 0.500 THEN Class=0 (Surrogate p=0.31)",
+            "clinical_expectation_concordance_pct": 66.67,
+            "narrative_en": "Estimated risk is lower mainly because: Polyuria (Excessive Urination) 0.0 (low/protective level); Polydipsia 0.0 (low/protective level); Biological Sex 1.0 class (low/protective level).",
+            "narrative_ur": "تخمینہ شدہ خطرہ بنیادی طور پر اس وجہ سے کم ہے: پیشاب کی زیادتی 0.0 (کم / حفاظتی سطح)، 0.0 (کم / حفاظتی سطح)، جنس 1.0 class (کم / حفاظتی سطح)۔",
+            "correlated_cluster_warnings": []
+          },
+          "patient": {
+            "role": "patient",
+            "risk_band_key": "moderate",
+            "risk_band_plain": "Moderate Risk",
+            "summary_en": "Your health check places this screening profile in the moderate band. Please review these general observations directly with your treating doctor.",
+            "summary_ur": "آپ کی اسکریننگ کی مجموعی کیفیت 'moderate' درجے میں ہے۔ براہِ کرم حتمی تشخیص اور اگلے مرحلے کے لیے اپنے معالج سے مشورہ کریں۔",
+            "show_technical_shap": false,
+            "show_numeric_biomarkers": false,
+            "show_surrogate_rules": false
+          },
+          "developer_auditor": {
+            "role": "developer_auditor",
+            "model_version": "v2.5.1",
+            "model_family": "XGBClassifier",
+            "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+            "data_sha256": "cbc2011de394ce74e33711b23174d4918dcb4e514829f68638fb3e2bf3bc55c0",
+            "shap_additivity_max_abs_err": 1.520479657735052e-07,
+            "shap_additivity_within_1e6": true,
+            "surrogate_leaf_id": 10
+          }
+        },
+        "correlated_clusters_grouped": []
+      },
+      {
+        "example_stratum": "High-Risk Example",
+        "sample_index": 446,
+        "true_label": 1,
+        "predicted_probability": 0.9949,
+        "role_views": {
+          "clinician": {
+            "role": "clinician",
+            "probability_pct": 99.49,
+            "risk_band": "Critical Risk (>= 0.70)",
+            "top_k_shap_drivers": [
+              {
+                "feature": "polydipsia",
+                "value": 1.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 1.8471,
+                "prob_delta": 0.1464,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "polyuria",
+                "value": 1.0,
+                "unit": "bool",
+                "direction": "risk_elevating",
+                "log_odds_phi": 1.4303,
+                "prob_delta": 0.1134,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "gender",
+                "value": 0.0,
+                "unit": "class",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.6448,
+                "prob_delta": 0.0511,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "itching",
+                "value": 0.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.2224,
+                "prob_delta": 0.0176,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "alopecia",
+                "value": 0.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.2103,
+                "prob_delta": 0.0167,
+                "correlated_cluster_id": null
+              }
+            ],
+            "surrogate_rule_triggered": "IF polyuria (1.00) > 0.500 AND age (50.00) <= 66.500 AND polydipsia (1.00) > 0.500 THEN Class=1 (Surrogate p=1.00)",
+            "clinical_expectation_concordance_pct": 66.67,
+            "narrative_en": "Estimated risk is higher mainly because: Polydipsia 1.0 (elevated contribution); Polyuria (Excessive Urination) 1.0 (elevated contribution); Biological Sex 0.0 class (elevated contribution).",
+            "narrative_ur": "تخمینہ شدہ خطرہ بنیادی طور پر اس وجہ سے زیادہ ہے: 1.0 (زیادہ اثر)، پیشاب کی زیادتی 1.0 (زیادہ اثر)، جنس 0.0 class (زیادہ اثر)۔",
+            "correlated_cluster_warnings": []
+          },
+          "patient": {
+            "role": "patient",
+            "risk_band_key": "critical",
+            "risk_band_plain": "Critical Risk",
+            "summary_en": "Your health check places this screening profile in the critical band. Please review these general observations directly with your treating doctor.",
+            "summary_ur": "آپ کی اسکریننگ کی مجموعی کیفیت 'critical' درجے میں ہے۔ براہِ کرم حتمی تشخیص اور اگلے مرحلے کے لیے اپنے معالج سے مشورہ کریں۔",
+            "show_technical_shap": false,
+            "show_numeric_biomarkers": false,
+            "show_surrogate_rules": false
+          },
+          "developer_auditor": {
+            "role": "developer_auditor",
+            "model_version": "v2.5.1",
+            "model_family": "XGBClassifier",
+            "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+            "data_sha256": "cbc2011de394ce74e33711b23174d4918dcb4e514829f68638fb3e2bf3bc55c0",
+            "shap_additivity_max_abs_err": 1.520479657735052e-07,
+            "shap_additivity_within_1e6": true,
+            "surrogate_leaf_id": 19
+          }
+        },
+        "correlated_clusters_grouped": []
+      }
+    ]
+  },
+  "ckd": {
+    "dataset_key": "ckd",
+    "synthetic_cohort": false,
+    "worked_examples": [
+      {
+        "example_stratum": "Low-Risk Example",
+        "sample_index": 353,
+        "true_label": 0,
+        "predicted_probability": 0.0037,
+        "role_views": {
+          "clinician": {
+            "role": "clinician",
+            "probability_pct": 0.37,
+            "risk_band": "Low Risk (< 0.25)",
+            "top_k_shap_drivers": [
+              {
+                "feature": "hemo",
+                "value": 13.6,
+                "unit": "unitless",
+                "direction": "protective",
+                "log_odds_phi": -2.552,
+                "prob_delta": -0.2938,
+                "correlated_cluster_id": 0
+              },
+              {
+                "feature": "al",
+                "value": 0.0,
+                "unit": "mg/g",
+                "direction": "protective",
+                "log_odds_phi": -1.6554,
+                "prob_delta": -0.1906,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "sc",
+                "value": 0.6,
+                "unit": "mg/dL",
+                "direction": "protective",
+                "log_odds_phi": -1.3246,
+                "prob_delta": -0.1525,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "sg",
+                "value": 1.02,
+                "unit": "unitless",
+                "direction": "protective",
+                "log_odds_phi": -0.9943,
+                "prob_delta": -0.1145,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "dm",
+                "value": 0.0,
+                "unit": "unitless",
+                "direction": "protective",
+                "log_odds_phi": -0.1679,
+                "prob_delta": -0.0193,
+                "correlated_cluster_id": null
+              }
+            ],
+            "surrogate_rule_triggered": "IF hemo (13.60) > 13.050 AND sg (1.02) > 1.017 AND sc (0.60) <= 1.150 THEN Class=0 (Surrogate p=0.00)",
+            "clinical_expectation_concordance_pct": 100.0,
+            "narrative_en": "Estimated risk is lower mainly because: Hemo 13.6 (low/protective level); Urine Albumin-to-Creatinine (uACR) 0.0 mg/g (low/protective level); Serum Creatinine (SC) 0.6 mg/dL (low/protective level).",
+            "narrative_ur": "تخمینہ شدہ خطرہ بنیادی طور پر اس وجہ سے کم ہے: 13.6 (کم / حفاظتی سطح)، پیشاب میں البیومن 0.0 mg/g (کم / حفاظتی سطح)، سیرم کریٹینائن 0.6 mg/dL (کم / حفاظتی سطح)۔",
+            "correlated_cluster_warnings": [
+              "Independence caveat (Ortigossa 2024): 'hemo' belongs to correlated cluster [hemo, pcv] (|rho| > 0.80); interpret group impact jointly."
+            ]
+          },
+          "patient": {
+            "role": "patient",
+            "risk_band_key": "low",
+            "risk_band_plain": "Low Risk",
+            "summary_en": "Your health check places this screening profile in the low band. Please review these general observations directly with your treating doctor.",
+            "summary_ur": "آپ کی اسکریننگ کی مجموعی کیفیت 'low' درجے میں ہے۔ براہِ کرم حتمی تشخیص اور اگلے مرحلے کے لیے اپنے معالج سے مشورہ کریں۔",
+            "show_technical_shap": false,
+            "show_numeric_biomarkers": false,
+            "show_surrogate_rules": false
+          },
+          "developer_auditor": {
+            "role": "developer_auditor",
+            "model_version": "v2.5.1",
+            "model_family": "LGBMClassifier",
+            "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+            "data_sha256": "cd558eff8dc13265517706e71500810a9839a5bc99c4a3be780eb879b4a2e232",
+            "shap_additivity_max_abs_err": 3.3306690738754696e-16,
+            "shap_additivity_within_1e6": true,
+            "surrogate_leaf_id": 11
+          }
+        },
+        "correlated_clusters_grouped": [
+          {
+            "cluster_id": 0,
+            "members": [
+              "hemo",
+              "pcv"
+            ],
+            "cluster_signed_shap": -2.5334,
+            "cluster_abs_shap": 2.5707
+          },
+          {
+            "cluster_id": 2,
+            "members": [
+              "pot_missing_ind",
+              "sod_missing_ind"
+            ],
+            "cluster_signed_shap": -0.0788,
+            "cluster_abs_shap": 0.0788
+          },
+          {
+            "cluster_id": 3,
+            "members": [
+              "hemo_missing_ind",
+              "pcv_missing_ind"
+            ],
+            "cluster_signed_shap": 0.0284,
+            "cluster_abs_shap": 0.0284
+          },
+          {
+            "cluster_id": 1,
+            "members": [
+              "al_missing_ind",
+              "sg_missing_ind",
+              "su_missing_ind"
+            ],
+            "cluster_signed_shap": -0.0,
+            "cluster_abs_shap": 0.0
+          }
+        ]
+      },
+      {
+        "example_stratum": "Borderline/Moderate Example",
+        "sample_index": 324,
+        "true_label": 0,
+        "predicted_probability": 0.0991,
+        "role_views": {
+          "clinician": {
+            "role": "clinician",
+            "probability_pct": 9.91,
+            "risk_band": "Low Risk (< 0.25)",
+            "top_k_shap_drivers": [
+              {
+                "feature": "sc",
+                "value": 0.7,
+                "unit": "mg/dL",
+                "direction": "protective",
+                "log_odds_phi": -1.6483,
+                "prob_delta": -0.3177,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "al",
+                "value": 0.0,
+                "unit": "mg/g",
+                "direction": "protective",
+                "log_odds_phi": -1.4597,
+                "prob_delta": -0.2813,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "hemo",
+                "value": 12.65,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 1.0138,
+                "prob_delta": 0.1954,
+                "correlated_cluster_id": 0
+              },
+              {
+                "feature": "sg",
+                "value": 1.02,
+                "unit": "unitless",
+                "direction": "protective",
+                "log_odds_phi": -0.7742,
+                "prob_delta": -0.1492,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "hemo_missing_ind",
+                "value": 1.0,
+                "unit": "unitless",
+                "direction": "protective",
+                "log_odds_phi": -0.312,
+                "prob_delta": -0.0601,
+                "correlated_cluster_id": 3
+              }
+            ],
+            "surrogate_rule_triggered": "IF hemo (12.65) <= 13.050 AND pcv (40.00) <= 40.500 AND sc (0.70) <= 1.150 AND hemo (12.65) > 12.100 THEN Class=1 (Surrogate p=0.70)",
+            "clinical_expectation_concordance_pct": 100.0,
+            "narrative_en": "Estimated risk is lower mainly because: Serum Creatinine (SC) 0.7 mg/dL (low/protective level); Urine Albumin-to-Creatinine (uACR) 0.0 mg/g (low/protective level); Sg 1.02 (low/protective level).",
+            "narrative_ur": "تخمینہ شدہ خطرہ بنیادی طور پر اس وجہ سے کم ہے: سیرم کریٹینائن 0.7 mg/dL (کم / حفاظتی سطح)، پیشاب میں البیومن 0.0 mg/g (کم / حفاظتی سطح)، 1.02 (کم / حفاظتی سطح)۔",
+            "correlated_cluster_warnings": [
+              "Independence caveat (Ortigossa 2024): 'hemo' belongs to correlated cluster [hemo, pcv] (|rho| > 0.80); interpret group impact jointly.",
+              "Independence caveat (Ortigossa 2024): 'hemo_missing_ind' belongs to correlated cluster [hemo_missing_ind, pcv_missing_ind] (|rho| > 0.80); interpret group impact jointly."
+            ]
+          },
+          "patient": {
+            "role": "patient",
+            "risk_band_key": "low",
+            "risk_band_plain": "Low Risk",
+            "summary_en": "Your health check places this screening profile in the low band. Please review these general observations directly with your treating doctor.",
+            "summary_ur": "آپ کی اسکریننگ کی مجموعی کیفیت 'low' درجے میں ہے۔ براہِ کرم حتمی تشخیص اور اگلے مرحلے کے لیے اپنے معالج سے مشورہ کریں۔",
+            "show_technical_shap": false,
+            "show_numeric_biomarkers": false,
+            "show_surrogate_rules": false
+          },
+          "developer_auditor": {
+            "role": "developer_auditor",
+            "model_version": "v2.5.1",
+            "model_family": "LGBMClassifier",
+            "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+            "data_sha256": "cd558eff8dc13265517706e71500810a9839a5bc99c4a3be780eb879b4a2e232",
+            "shap_additivity_max_abs_err": 3.3306690738754696e-16,
+            "shap_additivity_within_1e6": true,
+            "surrogate_leaf_id": 5
+          }
+        },
+        "correlated_clusters_grouped": [
+          {
+            "cluster_id": 0,
+            "members": [
+              "hemo",
+              "pcv"
+            ],
+            "cluster_signed_shap": 1.0793,
+            "cluster_abs_shap": 1.0793
+          },
+          {
+            "cluster_id": 3,
+            "members": [
+              "hemo_missing_ind",
+              "pcv_missing_ind"
+            ],
+            "cluster_signed_shap": -0.3118,
+            "cluster_abs_shap": 0.3121
+          },
+          {
+            "cluster_id": 2,
+            "members": [
+              "pot_missing_ind",
+              "sod_missing_ind"
+            ],
+            "cluster_signed_shap": -0.0668,
+            "cluster_abs_shap": 0.0668
+          },
+          {
+            "cluster_id": 1,
+            "members": [
+              "al_missing_ind",
+              "sg_missing_ind",
+              "su_missing_ind"
+            ],
+            "cluster_signed_shap": -0.0,
+            "cluster_abs_shap": 0.0
+          }
+        ]
+      },
+      {
+        "example_stratum": "High-Risk Example",
+        "sample_index": 91,
+        "true_label": 1,
+        "predicted_probability": 0.9977,
+        "role_views": {
+          "clinician": {
+            "role": "clinician",
+            "probability_pct": 99.77,
+            "risk_band": "Critical Risk (>= 0.70)",
+            "top_k_shap_drivers": [
+              {
+                "feature": "sg",
+                "value": 1.015,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 2.8893,
+                "prob_delta": 0.1078,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "al",
+                "value": 4.0,
+                "unit": "mg/g",
+                "direction": "risk_elevating",
+                "log_odds_phi": 1.4177,
+                "prob_delta": 0.0529,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "hemo",
+                "value": 16.1,
+                "unit": "unitless",
+                "direction": "protective",
+                "log_odds_phi": -1.191,
+                "prob_delta": -0.0445,
+                "correlated_cluster_id": 0
+              },
+              {
+                "feature": "sc",
+                "value": 1.7,
+                "unit": "mg/dL",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.9192,
+                "prob_delta": 0.0343,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "pcv",
+                "value": 52.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.271,
+                "prob_delta": 0.0101,
+                "correlated_cluster_id": 0
+              }
+            ],
+            "surrogate_rule_triggered": "IF hemo (16.10) > 13.050 AND sg (1.01) <= 1.017 THEN Class=1 (Surrogate p=1.00)",
+            "clinical_expectation_concordance_pct": 100.0,
+            "narrative_en": "Estimated risk is higher mainly because: Sg 1.015 (elevated contribution); Urine Albumin-to-Creatinine (uACR) 4.0 mg/g (elevated contribution); Serum Creatinine (SC) 1.7 mg/dL (elevated contribution).",
+            "narrative_ur": "تخمینہ شدہ خطرہ بنیادی طور پر اس وجہ سے زیادہ ہے: 1.015 (زیادہ اثر)، پیشاب میں البیومن 4.0 mg/g (زیادہ اثر)، سیرم کریٹینائن 1.7 mg/dL (زیادہ اثر)۔",
+            "correlated_cluster_warnings": [
+              "Independence caveat (Ortigossa 2024): 'hemo' belongs to correlated cluster [hemo, pcv] (|rho| > 0.80); interpret group impact jointly."
+            ]
+          },
+          "patient": {
+            "role": "patient",
+            "risk_band_key": "critical",
+            "risk_band_plain": "Critical Risk",
+            "summary_en": "Your health check places this screening profile in the critical band. Please review these general observations directly with your treating doctor.",
+            "summary_ur": "آپ کی اسکریننگ کی مجموعی کیفیت 'critical' درجے میں ہے۔ براہِ کرم حتمی تشخیص اور اگلے مرحلے کے لیے اپنے معالج سے مشورہ کریں۔",
+            "show_technical_shap": false,
+            "show_numeric_biomarkers": false,
+            "show_surrogate_rules": false
+          },
+          "developer_auditor": {
+            "role": "developer_auditor",
+            "model_version": "v2.5.1",
+            "model_family": "LGBMClassifier",
+            "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+            "data_sha256": "cd558eff8dc13265517706e71500810a9839a5bc99c4a3be780eb879b4a2e232",
+            "shap_additivity_max_abs_err": 3.3306690738754696e-16,
+            "shap_additivity_within_1e6": true,
+            "surrogate_leaf_id": 9
+          }
+        },
+        "correlated_clusters_grouped": [
+          {
+            "cluster_id": 0,
+            "members": [
+              "hemo",
+              "pcv"
+            ],
+            "cluster_signed_shap": -0.92,
+            "cluster_abs_shap": 1.462
+          },
+          {
+            "cluster_id": 2,
+            "members": [
+              "pot_missing_ind",
+              "sod_missing_ind"
+            ],
+            "cluster_signed_shap": -0.0267,
+            "cluster_abs_shap": 0.0267
+          },
+          {
+            "cluster_id": 3,
+            "members": [
+              "hemo_missing_ind",
+              "pcv_missing_ind"
+            ],
+            "cluster_signed_shap": 0.0126,
+            "cluster_abs_shap": 0.0129
+          },
+          {
+            "cluster_id": 1,
+            "members": [
+              "al_missing_ind",
+              "sg_missing_ind",
+              "su_missing_ind"
+            ],
+            "cluster_signed_shap": -0.0,
+            "cluster_abs_shap": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "ed_triage": {
+    "dataset_key": "ed_triage",
+    "synthetic_cohort": true,
+    "worked_examples": [
+      {
+        "example_stratum": "Low-Risk Example",
+        "sample_index": 1052,
+        "true_label": 0,
+        "predicted_probability": 0.0937,
+        "role_views": {
+          "clinician": {
+            "role": "clinician",
+            "probability_pct": 9.37,
+            "risk_band": "Low Risk (< 0.25)",
+            "top_k_shap_drivers": [
+              {
+                "feature": "cc_abd_pain",
+                "value": 1.0,
+                "unit": "unitless",
+                "direction": "protective",
+                "log_odds_phi": -1.0515,
+                "prob_delta": -0.199,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "pain_score",
+                "value": 9.0,
+                "unit": "unitless",
+                "direction": "protective",
+                "log_odds_phi": -0.8568,
+                "prob_delta": -0.1621,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "dbp",
+                "value": 69.0,
+                "unit": "unitless",
+                "direction": "protective",
+                "log_odds_phi": -0.2608,
+                "prob_delta": -0.0494,
+                "correlated_cluster_id": 0
+              },
+              {
+                "feature": "resprate",
+                "value": 17.0,
+                "unit": "/min",
+                "direction": "protective",
+                "log_odds_phi": -0.2105,
+                "prob_delta": -0.0398,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "cc_chest_pain",
+                "value": 0.0,
+                "unit": "bool",
+                "direction": "protective",
+                "log_odds_phi": -0.1632,
+                "prob_delta": -0.0309,
+                "correlated_cluster_id": null
+              }
+            ],
+            "surrogate_rule_triggered": "IF pain_score (9.00) > 4.500 AND dbp (69.00) > 56.500 AND cc_chest_pain (0.00) <= 0.500 AND o2sat (98.00) > 94.500 THEN Class=0 (Surrogate p=0.15)",
+            "clinical_expectation_concordance_pct": 66.67,
+            "narrative_en": "Estimated risk is lower mainly because: Cc Abd Pain 1.0 (low/protective level); Pain Score 9.0 (low/protective level); Dbp 69.0 (low/protective level).",
+            "narrative_ur": "تخمینہ شدہ خطرہ بنیادی طور پر اس وجہ سے کم ہے: 1.0 (کم / حفاظتی سطح)، 9.0 (کم / حفاظتی سطح)، 69.0 (کم / حفاظتی سطح)۔",
+            "correlated_cluster_warnings": [
+              "Independence caveat (Ortigossa 2024): 'dbp' belongs to correlated cluster [dbp, sbp] (|rho| > 0.80); interpret group impact jointly."
+            ]
+          },
+          "patient": {
+            "role": "patient",
+            "risk_band_key": "low",
+            "risk_band_plain": "Low Risk",
+            "summary_en": "Your health check places this screening profile in the low band. Please review these general observations directly with your treating doctor.",
+            "summary_ur": "آپ کی اسکریننگ کی مجموعی کیفیت 'low' درجے میں ہے۔ براہِ کرم حتمی تشخیص اور اگلے مرحلے کے لیے اپنے معالج سے مشورہ کریں۔",
+            "show_technical_shap": false,
+            "show_numeric_biomarkers": false,
+            "show_surrogate_rules": false
+          },
+          "developer_auditor": {
+            "role": "developer_auditor",
+            "model_version": "v2.5.1",
+            "model_family": "LGBMClassifier",
+            "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+            "data_sha256": "da358b6e12d06d0a96c2d806bacc616d0013648e47d9dd171d8b26f02eecce9c",
+            "shap_additivity_max_abs_err": 5.551115123125783e-16,
+            "shap_additivity_within_1e6": true,
+            "surrogate_leaf_id": 23
+          }
+        },
+        "correlated_clusters_grouped": [
+          {
+            "cluster_id": 0,
+            "members": [
+              "dbp",
+              "sbp"
+            ],
+            "cluster_signed_shap": -0.1634,
+            "cluster_abs_shap": 0.3583
+          },
+          {
+            "cluster_id": 1,
+            "members": [
+              "dbp_missing_ind",
+              "sbp_missing_ind"
+            ],
+            "cluster_signed_shap": -0.0323,
+            "cluster_abs_shap": 0.0323
+          }
+        ]
+      },
+      {
+        "example_stratum": "Borderline/Moderate Example",
+        "sample_index": 3361,
+        "true_label": 1,
+        "predicted_probability": 0.4904,
+        "role_views": {
+          "clinician": {
+            "role": "clinician",
+            "probability_pct": 49.04,
+            "risk_band": "Moderate Risk (>= 0.25)",
+            "top_k_shap_drivers": [
+              {
+                "feature": "heartrate",
+                "value": 71.0,
+                "unit": "bpm",
+                "direction": "protective",
+                "log_odds_phi": -0.6635,
+                "prob_delta": -0.1639,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "pain_score",
+                "value": 0.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.2244,
+                "prob_delta": 0.0554,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "dbp",
+                "value": 63.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.1601,
+                "prob_delta": 0.0396,
+                "correlated_cluster_id": 0
+              },
+              {
+                "feature": "o2sat",
+                "value": 96.0,
+                "unit": "%",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.1493,
+                "prob_delta": 0.0369,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "cc_abd_pain",
+                "value": 0.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.0958,
+                "prob_delta": 0.0237,
+                "correlated_cluster_id": null
+              }
+            ],
+            "surrogate_rule_triggered": "IF pain_score (0.00) <= 4.500 AND heartrate (71.00) <= 88.500 AND cc_trauma (0.00) <= 0.500 AND cc_chest_pain (0.00) <= 0.500 THEN Class=0 (Surrogate p=0.33)",
+            "clinical_expectation_concordance_pct": 66.67,
+            "narrative_en": "Estimated risk is lower mainly because: Heart Rate 71.0 bpm (low/protective level).",
+            "narrative_ur": "تخمینہ شدہ خطرہ بنیادی طور پر اس وجہ سے کم ہے: دل کی دھڑکن 71.0 bpm (کم / حفاظتی سطح)۔",
+            "correlated_cluster_warnings": [
+              "Independence caveat (Ortigossa 2024): 'dbp' belongs to correlated cluster [dbp, sbp] (|rho| > 0.80); interpret group impact jointly."
+            ]
+          },
+          "patient": {
+            "role": "patient",
+            "risk_band_key": "moderate",
+            "risk_band_plain": "Moderate Risk",
+            "summary_en": "Your health check places this screening profile in the moderate band. Please review these general observations directly with your treating doctor.",
+            "summary_ur": "آپ کی اسکریننگ کی مجموعی کیفیت 'moderate' درجے میں ہے۔ براہِ کرم حتمی تشخیص اور اگلے مرحلے کے لیے اپنے معالج سے مشورہ کریں۔",
+            "show_technical_shap": false,
+            "show_numeric_biomarkers": false,
+            "show_surrogate_rules": false
+          },
+          "developer_auditor": {
+            "role": "developer_auditor",
+            "model_version": "v2.5.1",
+            "model_family": "LGBMClassifier",
+            "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+            "data_sha256": "da358b6e12d06d0a96c2d806bacc616d0013648e47d9dd171d8b26f02eecce9c",
+            "shap_additivity_max_abs_err": 5.551115123125783e-16,
+            "shap_additivity_within_1e6": true,
+            "surrogate_leaf_id": 4
+          }
+        },
+        "correlated_clusters_grouped": [
+          {
+            "cluster_id": 0,
+            "members": [
+              "dbp",
+              "sbp"
+            ],
+            "cluster_signed_shap": 0.0849,
+            "cluster_abs_shap": 0.2354
+          },
+          {
+            "cluster_id": 1,
+            "members": [
+              "dbp_missing_ind",
+              "sbp_missing_ind"
+            ],
+            "cluster_signed_shap": -0.0233,
+            "cluster_abs_shap": 0.0233
+          }
+        ]
+      },
+      {
+        "example_stratum": "High-Risk Example",
+        "sample_index": 1049,
+        "true_label": 1,
+        "predicted_probability": 0.9746,
+        "role_views": {
+          "clinician": {
+            "role": "clinician",
+            "probability_pct": 97.46,
+            "risk_band": "Critical Risk (>= 0.70)",
+            "top_k_shap_drivers": [
+              {
+                "feature": "resprate_missing_ind",
+                "value": 1.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.618,
+                "prob_delta": 0.0715,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "sbp_missing_ind",
+                "value": 1.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.4886,
+                "prob_delta": 0.0565,
+                "correlated_cluster_id": 1
+              },
+              {
+                "feature": "o2sat_missing_ind",
+                "value": 1.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.4376,
+                "prob_delta": 0.0506,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "heartrate",
+                "value": 91.0,
+                "unit": "bpm",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.4263,
+                "prob_delta": 0.0493,
+                "correlated_cluster_id": null
+              },
+              {
+                "feature": "pain_score",
+                "value": 4.0,
+                "unit": "unitless",
+                "direction": "risk_elevating",
+                "log_odds_phi": 0.3626,
+                "prob_delta": 0.042,
+                "correlated_cluster_id": null
+              }
+            ],
+            "surrogate_rule_triggered": "IF pain_score (4.00) <= 4.500 AND heartrate (91.00) > 88.500 AND cc_trauma (0.00) <= 0.500 AND cc_abd_pain (0.00) <= 0.500 THEN Class=1 (Surrogate p=0.96)",
+            "clinical_expectation_concordance_pct": 66.67,
+            "narrative_en": "Estimated risk is higher mainly because: resprate missing ind 1.0 (elevated contribution); sbp missing ind 1.0 (elevated contribution); o2sat missing ind 1.0 (elevated contribution).",
+            "narrative_ur": "تخمینہ شدہ خطرہ بنیادی طور پر اس وجہ سے زیادہ ہے: resprate missing ind 1.0 (زیادہ اثر)، sbp missing ind 1.0 (زیادہ اثر)، o2sat missing ind 1.0 (زیادہ اثر)۔",
+            "correlated_cluster_warnings": [
+              "Independence caveat (Ortigossa 2024): 'sbp_missing_ind' belongs to correlated cluster [dbp_missing_ind, sbp_missing_ind] (|rho| > 0.80); interpret group impact jointly."
+            ]
+          },
+          "patient": {
+            "role": "patient",
+            "risk_band_key": "critical",
+            "risk_band_plain": "Critical Risk",
+            "summary_en": "Your health check places this screening profile in the critical band. Please review these general observations directly with your treating doctor.",
+            "summary_ur": "آپ کی اسکریننگ کی مجموعی کیفیت 'critical' درجے میں ہے۔ براہِ کرم حتمی تشخیص اور اگلے مرحلے کے لیے اپنے معالج سے مشورہ کریں۔",
+            "show_technical_shap": false,
+            "show_numeric_biomarkers": false,
+            "show_surrogate_rules": false
+          },
+          "developer_auditor": {
+            "role": "developer_auditor",
+            "model_version": "v2.5.1",
+            "model_family": "LGBMClassifier",
+            "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+            "data_sha256": "da358b6e12d06d0a96c2d806bacc616d0013648e47d9dd171d8b26f02eecce9c",
+            "shap_additivity_max_abs_err": 5.551115123125783e-16,
+            "shap_additivity_within_1e6": true,
+            "surrogate_leaf_id": 9
+          }
+        },
+        "correlated_clusters_grouped": [
+          {
+            "cluster_id": 1,
+            "members": [
+              "dbp_missing_ind",
+              "sbp_missing_ind"
+            ],
+            "cluster_signed_shap": 0.4886,
+            "cluster_abs_shap": 0.4886
+          },
+          {
+            "cluster_id": 0,
+            "members": [
+              "dbp",
+              "sbp"
+            ],
+            "cluster_signed_shap": -0.0631,
+            "cluster_abs_shap": 0.0855
+          }
+        ]
+      }
+    ]
+  }
+}

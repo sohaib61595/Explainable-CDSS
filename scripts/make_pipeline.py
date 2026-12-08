@@ -41,6 +41,8 @@ REQUIRED_METRICS = [
     "p6_subgroups.json",
     "p6_learning_curves.json",
     "p6_model_comparisons.json",
+    "p7_explainability_summary.json",
+    "p7_worked_examples.json",
 ]
 
 REQUIRED_DOCS = [
@@ -118,6 +120,7 @@ def main():
                 "tests/test_cdss_package.py",
                 "tests/test_p0_p3_gates.py",
                 "tests/test_p4_to_p6_gates.py",
+                "tests/test_p7_explainability.py",
             ],
             cwd=BASE_DIR,
         )
