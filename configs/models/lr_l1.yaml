@@ -1,5 +1,5 @@
 family: LogisticRegression_L1
-penalty: l1
+l1_ratio: 1.0
 solver: saga
 C: 1.0
 max_iter: 1000

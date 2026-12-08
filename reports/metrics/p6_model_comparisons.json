@@ -1,0 +1,58 @@
+{
+  "heart_failure": {
+    "comparison": "catboost_vs_mlp (negative mean_diff = tree lower log-loss)",
+    "result": {
+      "n_folds": 25,
+      "n_train": 240,
+      "n_test": 59,
+      "mean_diff": -0.111763,
+      "corrected_se": 0.028605,
+      "t_statistic": -3.9071,
+      "df": 24,
+      "p_value": 0.000666,
+      "significant_alpha_005": true
+    }
+  },
+  "diabetes_early": {
+    "comparison": "catboost_vs_mlp (negative mean_diff = tree lower log-loss)",
+    "result": {
+      "n_folds": 25,
+      "n_train": 416,
+      "n_test": 104,
+      "mean_diff": -0.14177,
+      "corrected_se": 0.070677,
+      "t_statistic": -2.0059,
+      "df": 24,
+      "p_value": 0.056265,
+      "significant_alpha_005": false
+    }
+  },
+  "ckd": {
+    "comparison": "xgb_vs_mlp (negative mean_diff = tree lower log-loss)",
+    "result": {
+      "n_folds": 25,
+      "n_train": 320,
+      "n_test": 80,
+      "mean_diff": -0.324081,
+      "corrected_se": 0.243366,
+      "t_statistic": -1.3317,
+      "df": 24,
+      "p_value": 0.195482,
+      "significant_alpha_005": false
+    }
+  },
+  "ed_triage": {
+    "comparison": "xgb_vs_mlp (negative mean_diff = tree lower log-loss)",
+    "result": {
+      "n_folds": 25,
+      "n_train": 3049,
+      "n_test": 778,
+      "mean_diff": -0.055758,
+      "corrected_se": 0.022758,
+      "t_statistic": -2.45,
+      "df": 24,
+      "p_value": 0.021956,
+      "significant_alpha_005": true
+    }
+  }
+}

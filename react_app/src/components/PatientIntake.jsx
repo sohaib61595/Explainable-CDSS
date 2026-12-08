@@ -120,14 +120,14 @@ export default function PatientIntake({
     if (field.field_type === "category") {
       return (
         <div key={field.key}>
-          <label className="font-semibold text-on-surface block mb-1">
+          <label className="font-semibold text-on-surface block mb-1.5">
             {field.label_en}
             {field.label_ur ? <span className="text-outline font-normal ml-1">({field.label_ur})</span> : null}
           </label>
           <select
             value={val || field.default_value || "Male"}
             onChange={(e) => handleChange(field.key, e.target.value)}
-            className="w-full px-3 py-2 rounded bg-surface-container-low border border-outline-variant text-sm"
+            className="cdss-input"
           >
             {(field.category_options || ["Male", "Female"]).map((opt) => (
               <option key={opt} value={opt}>
@@ -141,7 +141,7 @@ export default function PatientIntake({
 
     return (
       <div key={field.key}>
-        <label className="font-semibold text-on-surface block mb-1">
+        <label className="font-semibold text-on-surface block mb-1.5">
           <span>{field.label_en}</span>
           {field.unit ? <span className="text-outline font-normal ml-1">({field.unit})</span> : null}
         </label>
@@ -150,11 +150,10 @@ export default function PatientIntake({
           step={field.field_type === "int" ? "1" : "0.1"}
           value={val}
           onChange={(e) => handleChange(field.key, e.target.value)}
-          className={`w-full px-3 py-2 rounded bg-surface-container-low border font-mono text-sm ${
-            outOfRange ? "border-rose-500 ring-1 ring-rose-300" : "border-outline-variant"
-          }`}
+          className={`cdss-input font-mono ${outOfRange ? "border-rose-500 ring-1 ring-rose-300" : ""
+            }`}
         />
-        <div className="flex items-center justify-between text-[10px] mt-0.5">
+        <div className="flex items-center justify-between text-[10px] mt-1">
           <span className="text-outline">{field.label_ur || ""}</span>
           <span className={outOfRange ? "text-rose-700 font-bold" : "text-outline"}>
             {outOfRange ? `Out of bounds ${rangeLabel}` : rangeLabel}
@@ -167,7 +166,7 @@ export default function PatientIntake({
   return (
     <div className="flex flex-col gap-6 w-full">
       {/* Step Header & Preset Selector */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
+      <div className="cdss-page-header">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xs px-2 py-0.5 rounded bg-primary text-white font-bold uppercase tracking-wider">
@@ -189,11 +188,10 @@ export default function PatientIntake({
             <button
               key={preset.id}
               onClick={() => onSelectPreset(preset)}
-              className={`px-2.5 py-1.5 rounded border text-xs font-semibold transition-all ${
-                patient.id === preset.id
-                  ? "bg-primary text-white border-primary shadow-xs"
+              className={`h-8 px-3 rounded-md border text-xs font-semibold transition-all ${patient.id === preset.id
+                  ? "bg-primary text-white border-primary shadow-sm"
                   : "bg-surface-container-low text-on-surface hover:bg-surface-container border-outline-variant"
-              }`}
+                }`}
             >
               {preset.name} ({preset.sex[0]}, {preset.age})
             </button>
@@ -202,9 +200,9 @@ export default function PatientIntake({
       </div>
 
       {/* Patient Info Banner */}
-      <div className="bg-surface-container-low p-4 rounded-lg border border-outline-variant flex flex-wrap items-center justify-between gap-4 text-xs">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-secondary text-sm">
+      <div className="bg-surface-container-low p-5 rounded-lg border border-outline-variant flex flex-wrap items-center justify-between gap-4 text-xs">
+        <div className="flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-secondary text-sm shrink-0">
             {patient.sex === "Female" ? "F" : "M"}
           </div>
           <div>
@@ -212,7 +210,7 @@ export default function PatientIntake({
               <span>{patient.name}</span>
               {patient.nameUrdu && <span className="font-urdu text-xs">({patient.nameUrdu})</span>}
             </div>
-            <div className="text-on-surface-variant font-mono">
+            <div className="text-on-surface-variant font-mono mt-0.5">
               ID: {patient.id} • CNIC: {patient.cnic || "Unrecorded"} • {patient.sex}, {patient.age} yrs
             </div>
           </div>
@@ -221,7 +219,7 @@ export default function PatientIntake({
         <div className="flex items-center gap-4">
           <div className="text-right">
             <div className="text-[10px] uppercase font-bold text-outline">Decision Readiness</div>
-            <div className="flex items-center gap-1.5 mt-0.5">
+            <div className="flex items-center gap-2 mt-1">
               <div className="w-24 bg-surface-container-high rounded-full h-2 overflow-hidden">
                 <div
                   className="bg-primary h-full transition-all duration-300"
@@ -234,7 +232,7 @@ export default function PatientIntake({
 
           <button
             onClick={onRunCDSS}
-            className="flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-primary-container text-white text-xs font-bold rounded shadow-xs transition-colors"
+            className="cdss-btn-primary px-4 font-bold"
           >
             <span>Run CDSS Inference</span>
             <ArrowRight className="w-4 h-4" />
@@ -243,15 +241,15 @@ export default function PatientIntake({
       </div>
 
       {/* Disjoint Cohort & Plug-in Adapter Disclosure (§2.1 #4, §2.2) */}
-      <div className="bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-        <div className="flex items-start gap-2 text-on-surface-variant">
+      <div className="bg-surface-container-low border border-outline-variant rounded-lg px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div className="flex items-start gap-2.5 text-on-surface-variant">
           <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
           <span>
             <strong className="text-on-surface">Plug-in Schema-Driven Intake (§2.2):</strong>{" "}
             {adaptersMeta.disjoint_cohorts_disclosure}
           </span>
         </div>
-        <div className="flex flex-wrap gap-1 shrink-0">
+        <div className="flex flex-wrap gap-1.5 shrink-0">
           {(adaptersMeta.diseases || []).map((d) => (
             <span
               key={d.disease_id}
@@ -268,8 +266,8 @@ export default function PatientIntake({
         {/* Left Column (8 cols): Adapter-Generated Vitals + Symptoms + Labs */}
         <div className="lg:col-span-8 flex flex-col gap-6">
           {/* Section 1: Demographics, Anthropometrics & Resting Vitals */}
-          <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
-            <div className="flex items-center justify-between gap-2 mb-4 pb-2 border-b border-outline-variant">
+          <div className="cdss-card">
+            <div className="cdss-section-header">
               <div className="flex items-center gap-2">
                 <Activity className="w-4 h-4 text-primary" />
                 <h2 className="text-sm font-bold text-on-surface uppercase tracking-wider">
@@ -281,24 +279,24 @@ export default function PatientIntake({
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
               <div>
-                <label className="font-semibold text-on-surface block mb-1">Height (cm)</label>
+                <label className="font-semibold text-on-surface block mb-1.5">Height (cm)</label>
                 <input
                   type="number"
                   value={patient.height || ""}
                   onChange={(e) => handleChange("height", e.target.value)}
-                  className="w-full px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-mono text-sm"
+                  className="cdss-input font-mono"
                 />
               </div>
               <div>
-                <label className="font-semibold text-on-surface block mb-1">Weight (kg)</label>
+                <label className="font-semibold text-on-surface block mb-1.5">Weight (kg)</label>
                 <input
                   type="number"
                   value={patient.weight || ""}
                   onChange={(e) => handleChange("weight", e.target.value)}
-                  className="w-full px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-mono text-sm"
+                  className="cdss-input font-mono"
                 />
               </div>
-              <div className="col-span-2 p-2.5 rounded bg-surface-container border border-outline-variant flex flex-col justify-center">
+              <div className="col-span-2 p-3 rounded-md bg-surface-container border border-outline-variant flex flex-col justify-center">
                 <div className="text-[10px] uppercase font-bold text-outline">Calculated BMI</div>
                 <div className="flex items-center justify-between mt-1">
                   <span className="text-lg font-mono font-bold text-on-surface">{bmi} kg/m²</span>
@@ -314,8 +312,8 @@ export default function PatientIntake({
           </div>
 
           {/* Section 2: Clinical Symptoms Checklist (Adapter-Driven) */}
-          <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
-            <div className="flex items-center justify-between gap-2 mb-4 pb-2 border-b border-outline-variant">
+          <div className="cdss-card">
+            <div className="cdss-section-header">
               <div className="flex items-center gap-2">
                 <Heart className="w-4 h-4 text-tertiary" />
                 <h2 className="text-sm font-bold text-on-surface uppercase tracking-wider">
@@ -325,11 +323,11 @@ export default function PatientIntake({
               <span className="text-[10px] font-mono text-outline">Bilingual EN / UR</span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
               {symptomsFields.map((field) => (
                 <label
                   key={field.key}
-                  className="flex items-start gap-3 p-3 rounded bg-surface-container-low border border-outline-variant cursor-pointer hover:bg-surface-container transition-colors"
+                  className="flex items-start gap-3 p-3.5 rounded-md bg-surface-container-low border border-outline-variant cursor-pointer hover:bg-surface-container transition-colors"
                 >
                   <input
                     type="checkbox"
@@ -351,8 +349,8 @@ export default function PatientIntake({
           </div>
 
           {/* Section 3: Laboratory Biomarkers (Adapter-Driven) */}
-          <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
-            <div className="flex items-center justify-between gap-2 mb-4 pb-2 border-b border-outline-variant">
+          <div className="cdss-card">
+            <div className="cdss-section-header">
               <div className="flex items-center gap-2">
                 <Droplet className="w-4 h-4 text-secondary" />
                 <h2 className="text-sm font-bold text-on-surface uppercase tracking-wider">
@@ -368,26 +366,26 @@ export default function PatientIntake({
           </div>
 
           {/* Section 4: Prior-Shift Community Prevalence Calibration (§3.2a) */}
-          <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-outline-variant">
+          <div className="cdss-card">
+            <div className="cdss-section-header">
               <div className="flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-primary" />
                 <h2 className="text-sm font-bold text-on-surface uppercase tracking-wider">
                   4. Prior-Shift Calibration Control — Diabetes Screening (§3.2a)
                 </h2>
               </div>
-              <div className="flex items-center gap-1.5 text-[10px]">
+              <div className="flex items-center gap-2 text-[10px]">
                 <button
                   type="button"
                   onClick={() => handleChange("expectedDiabetesPrevalence", 0.6154)}
-                  className="px-2 py-0.5 rounded bg-surface-container border border-outline-variant font-mono hover:bg-surface-container-high"
+                  className="h-7 px-2.5 rounded bg-surface-container border border-outline-variant font-mono hover:bg-surface-container-high"
                 >
                   61.5% Sylhet Raw
                 </button>
                 <button
                   type="button"
                   onClick={() => handleChange("expectedDiabetesPrevalence", 0.12)}
-                  className="px-2 py-0.5 rounded bg-primary/10 border border-primary/30 text-primary font-mono font-bold hover:bg-primary/20"
+                  className="h-7 px-2.5 rounded bg-primary/10 border border-primary/30 text-primary font-mono font-bold hover:bg-primary/20"
                 >
                   12% Community BHU
                 </button>
@@ -435,11 +433,11 @@ export default function PatientIntake({
         {/* Right Column (4 cols): Live Calculated Renal & Protocol Card */}
         <div className="lg:col-span-4 flex flex-col gap-6">
           {/* Live CKD-EPI Staging Card */}
-          <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-outline mb-3">
+          <div className="cdss-card">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-outline pb-3 mb-4 border-b border-outline-variant">
               Automated Renal Function (CKD-EPI 2021)
             </h3>
-            <div className="p-4 rounded bg-surface-container-low border border-outline-variant mb-4">
+            <div className="cdss-tile mb-4">
               <div className="text-[11px] text-on-surface-variant">Estimated GFR</div>
               <div className="text-2xl font-mono font-bold text-primary mt-1">
                 {egfr} <span className="text-xs font-normal">mL/min/1.73m²</span>
@@ -459,29 +457,29 @@ export default function PatientIntake({
               </div>
             </div>
 
-            <div className="text-[11px] text-on-surface-variant leading-relaxed p-3 bg-surface-container rounded border border-outline-variant">
+            <div className="text-[11px] text-on-surface-variant leading-relaxed p-3.5 bg-surface-container rounded-md border border-outline-variant">
               <strong>KDIGO 2024 Rule:</strong> Computed live from entered intake Age ({patient.age}) &amp; Sex ({patient.sex}). Note (§3.3): the Apollo CKD training CSV lacks a sex column, so CKD-EPI eGFR is never fabricated during dataset training.
             </div>
           </div>
 
           {/* Action triggers */}
-          <div className="bg-white p-5 rounded-lg border border-primary/30 shadow-xs flex flex-col gap-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-primary">
+          <div className="bg-white p-5 rounded-lg border border-primary/30 shadow-sm flex flex-col gap-3.5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-primary pb-2.5 border-b border-outline-variant">
               Ready for Decision Support
             </h3>
-            <p className="text-xs text-on-surface-variant">
+            <p className="text-xs text-on-surface-variant leading-relaxed">
               Pass collected telemetry through the verified CPU-only ensemble pipelines to compute calibrated probabilities and SHAP feature attributions.
             </p>
             <button
               onClick={onRunCDSS}
-              className="w-full py-2.5 bg-primary hover:bg-primary-container text-white text-xs font-bold rounded shadow-xs flex items-center justify-center gap-2 transition-colors"
+              className="cdss-btn-primary w-full font-bold"
             >
               <Zap className="w-4 h-4" />
               <span>Execute Model Evaluation</span>
             </button>
             <button
               onClick={onBackToDirectory}
-              className="w-full py-2 bg-surface-container-low hover:bg-surface-container text-on-surface text-xs font-semibold rounded border border-outline-variant"
+              className="cdss-btn-secondary w-full"
             >
               Back to Patient Directory
             </button>

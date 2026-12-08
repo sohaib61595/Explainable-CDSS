@@ -45,6 +45,30 @@
   line-height: 1.6;
 }
 
+@layer components {
+  .cdss-card {
+    @apply bg-white p-5 rounded-lg border border-outline-variant shadow-sm;
+  }
+  .cdss-page-header {
+    @apply bg-white p-5 rounded-lg border border-outline-variant shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4;
+  }
+  .cdss-section-header {
+    @apply flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-outline-variant;
+  }
+  .cdss-tile {
+    @apply p-3.5 rounded-md bg-surface-container-low border border-outline-variant;
+  }
+  .cdss-input {
+    @apply w-full h-9 px-3 py-1.5 rounded-md bg-surface-container-low border border-outline-variant text-sm focus:outline-none focus:border-primary focus:bg-white transition-colors;
+  }
+  .cdss-btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-md bg-primary hover:bg-primary-container text-white text-xs font-semibold transition-colors shadow-sm;
+  }
+  .cdss-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-md bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant text-xs font-semibold transition-colors;
+  }
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
@@ -67,6 +91,10 @@
   }
   aside, header, .no-print {
     display: none !important;
+  }
+  .cdss-main-shell {
+    padding-left: 0 !important;
+    padding-top: 0 !important;
   }
   main {
     padding: 0 !important;

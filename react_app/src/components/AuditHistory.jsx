@@ -23,7 +23,7 @@ export default function AuditHistory() {
   return (
     <div className="flex flex-col gap-6 w-full">
       {/* Header */}
-      <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="cdss-page-header">
         <div>
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-primary" />
@@ -39,7 +39,7 @@ export default function AuditHistory() {
         <button
           onClick={loadAudit}
           disabled={loading}
-          className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-container text-white rounded text-xs font-bold transition-all shadow-xs"
+          className="cdss-btn-primary px-4 font-bold shrink-0"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
           <span>{loading ? "Verifying..." : "Verify SHA-256 Integrity"}</span>
@@ -48,11 +48,10 @@ export default function AuditHistory() {
 
       {/* Integrity Banner */}
       <div
-        className={`p-4 rounded-lg border flex items-center justify-between gap-4 text-xs ${
-          integrity.valid
+        className={`p-5 rounded-lg border flex flex-wrap items-center justify-between gap-4 text-xs ${integrity.valid
             ? "bg-emerald-50 border-emerald-300 text-emerald-900"
             : "bg-rose-50 border-rose-400 text-rose-900"
-        }`}
+          }`}
       >
         <div className="flex items-center gap-3">
           {integrity.valid ? (
@@ -66,7 +65,7 @@ export default function AuditHistory() {
                 ? "SHA-256 Audit Chain Verified — Intact & Zero Tampering"
                 : `AUDIT CHAIN INTEGRITY VIOLATION: ${integrity.error || "Tampering detected"}`}
             </div>
-            <div className="text-[11px] opacity-90">
+            <div className="text-[11px] opacity-90 mt-0.5">
               {auditData
                 ? "Verified live against local backend reports/audit_chain.jsonl."
                 : "Backend audit endpoint offline — execute inference with local server active to view persisted blocks."}
@@ -74,14 +73,14 @@ export default function AuditHistory() {
           </div>
         </div>
 
-        <div className="font-mono font-bold text-xs px-2.5 py-1 rounded bg-white/70 border border-current">
+        <div className="font-mono font-bold text-xs px-3 py-1.5 rounded-md bg-white/80 border border-current shrink-0">
           {integrity.total_blocks ?? entries.length} BLOCKS RECORDED
         </div>
       </div>
 
       {/* Blocks Ledger */}
-      <div className="bg-white rounded-lg border border-outline-variant shadow-xs overflow-hidden">
-        <div className="p-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center text-xs">
+      <div className="bg-white rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-outline-variant bg-surface-container-low flex flex-wrap justify-between items-center gap-2 text-xs">
           <span className="font-bold uppercase tracking-wider text-outline">
             Non-Identifying Telemetry Blocks (Newest First)
           </span>
@@ -97,7 +96,7 @@ export default function AuditHistory() {
         ) : (
           <div className="divide-y divide-outline-variant">
             {entries.map((entry) => (
-              <div key={entry.entry_id} className="p-4 flex flex-col gap-2 text-xs hover:bg-surface-container-low transition-colors">
+              <div key={entry.entry_id} className="p-5 flex flex-col gap-2.5 text-xs hover:bg-surface-container-low transition-colors">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="font-mono font-bold bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded text-[11px]">

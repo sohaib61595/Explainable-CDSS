@@ -26,15 +26,15 @@ export default function Sidebar({ activeView, setActiveView, offlineCount = 3, k
   ];
 
   return (
-    <aside className="fixed left-0 top-[5.25rem] bottom-0 w-64 bg-surface-container-lowest border-r border-outline-variant z-40 flex flex-col justify-between overflow-y-auto no-print">
-      <div className="py-4">
-        <div className="px-4 mb-2">
+    <aside className="fixed left-0 top-24 bottom-0 w-64 bg-surface-container-lowest border-r border-outline-variant z-40 flex flex-col justify-between overflow-y-auto no-print">
+      <div className="px-3 py-5">
+        <div className="px-3 mb-2">
           <span className="text-[11px] uppercase tracking-wider text-outline font-bold">
             Clinical Workflow
           </span>
         </div>
 
-        <nav className="flex flex-col gap-1 px-2">
+        <nav className="flex flex-col gap-1">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeView === item.id;
@@ -42,21 +42,20 @@ export default function Sidebar({ activeView, setActiveView, offlineCount = 3, k
               <button
                 key={item.id}
                 onClick={() => setActiveView(item.id)}
-                className={`flex items-center gap-3 px-3 py-2 rounded text-sm text-left transition-colors ${
-                  isActive
-                    ? "bg-surface-container-high text-primary font-bold border-l-4 border-primary shadow-xs"
-                    : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-medium"
-                }`}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-left transition-colors border-l-4 ${isActive
+                    ? "bg-surface-container-high text-primary font-bold border-primary shadow-sm"
+                    : "border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-medium"
+                  }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? "text-primary" : "text-outline"}`} />
+                <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-primary" : "text-outline"}`} />
                 <span>{item.label}</span>
               </button>
             );
           })}
 
-          <div className="my-2 border-t border-outline-variant"></div>
+          <div className="my-3 border-t border-outline-variant"></div>
 
-          <div className="px-2 mb-1">
+          <div className="px-3 mb-2">
             <span className="text-[10px] uppercase tracking-wider text-outline font-bold">
               Governance, Evidence &amp; Safety
             </span>
@@ -69,13 +68,12 @@ export default function Sidebar({ activeView, setActiveView, offlineCount = 3, k
               <button
                 key={item.id}
                 onClick={() => setActiveView(item.id)}
-                className={`flex items-center gap-3 px-3 py-2 rounded text-sm text-left transition-colors ${
-                  isActive
-                    ? "bg-surface-container-high text-primary font-bold border-l-4 border-primary shadow-xs"
-                    : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-medium"
-                }`}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-left transition-colors border-l-4 ${isActive
+                    ? "bg-surface-container-high text-primary font-bold border-primary shadow-sm"
+                    : "border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-medium"
+                  }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? "text-primary" : "text-outline"}`} />
+                <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-primary" : "text-outline"}`} />
                 <span>{item.label}</span>
               </button>
             );
@@ -88,14 +86,12 @@ export default function Sidebar({ activeView, setActiveView, offlineCount = 3, k
         <div className="flex items-center gap-2 mb-1.5">
           <span className="relative flex h-2.5 w-2.5">
             <span
-              className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                killSwitchActive ? "bg-rose-600" : "bg-primary"
-              }`}
+              className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${killSwitchActive ? "bg-rose-600" : "bg-primary"
+                }`}
             ></span>
             <span
-              className={`relative inline-flex rounded-full h-2.5 w-2.5 ${
-                killSwitchActive ? "bg-rose-600" : "bg-primary"
-              }`}
+              className={`relative inline-flex rounded-full h-2.5 w-2.5 ${killSwitchActive ? "bg-rose-600" : "bg-primary"
+                }`}
             ></span>
           </span>
           <span className="text-xs font-bold text-on-surface">

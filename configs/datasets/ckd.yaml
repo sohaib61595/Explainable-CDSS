@@ -28,6 +28,16 @@ preprocessing:
   filter_high_missing: true
   max_missing_fraction: 0.25
   add_missing_indicator: true
+  winsorize_iqr_k: 1.5
+  winsor_disabled_columns:
+    - "sc"   # Severe uremia / ESRD spikes carry primary diagnostic signal
+    - "bgr"  # Hyperglycemic extremes clinically meaningful
+  clinical_derived_enabled: false  # Sex column absent -> CKD-EPI eGFR & WHO anaemia forbidden
+
+dca_clinical_range:
+  min_threshold: 0.10
+  max_threshold: 0.60
+  rationale: "Confirmatory renal panel / albuminuria screening range prior to nephrology co-management."
 
 model_spec:
   selected_family: "LightGBM"

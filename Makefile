@@ -8,12 +8,14 @@ setup:
 
 data:
 	$(PYTHON) -m src.data.profiling
+	$(PYTHON) -c "import sys; sys.path.insert(0, 'src'); from cdss.data.leakage_audit import run_all_leakage_audits; run_all_leakage_audits()"
 	$(PYTHON) -m src.models.section3_ablations
 	$(PYTHON) -m src.models.ed_triage_audit
 
 train:
 	$(PYTHON) -m src.models.train
 	$(PYTHON) -m src.models.plug_in_audits
+	$(PYTHON) -c "import sys; sys.path.insert(0, 'src'); from cdss.models.train import run_p5_training; run_p5_training()"
 
 explain:
 	$(PYTHON) -m src.models.plug_in_audits
@@ -21,6 +23,7 @@ explain:
 evaluate:
 	$(PYTHON) -m src.models.section3_ablations
 	$(PYTHON) -m src.models.ed_triage_audit
+	$(PYTHON) -c "import sys; sys.path.insert(0, 'src'); from cdss.eval.ablations import run_all_p6_ablations; from cdss.eval.reporting import export_all_p5_p6_tables_and_figures; run_all_p6_ablations(); export_all_p5_p6_tables_and_figures()"
 
 app:
 	uvicorn ml_pipeline.server:app --host 127.0.0.1 --port 8000
@@ -30,7 +33,7 @@ test:
 
 check:
 	$(PYTHON) -m ruff check src tests ml_pipeline scripts tools
-	$(PYTHON) -m black --check src/cdss tests/test_cdss_package.py
+	$(PYTHON) -m black --check src/cdss tests/test_cdss_package.py tests/test_p0_p3_gates.py tests/test_p4_to_p6_gates.py
 	$(PYTHON) -m mypy src --ignore-missing-imports
 	$(PYTHON) -m pytest tests/ --cov=src/cdss --cov-fail-under=85 --cov-report=term-missing
 	$(PYTHON) scripts/make_pipeline.py check-only

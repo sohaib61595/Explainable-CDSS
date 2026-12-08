@@ -1,0 +1,191 @@
+{
+  "run_id": "heart_failure_mlp_run",
+  "dataset_key": "heart_failure",
+  "synthetic_cohort": false,
+  "model_key": "mlp",
+  "simplicity_rank": 7,
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "n_folds_total": 25,
+  "n_train_per_fold_ref": 240,
+  "n_test_per_fold_ref": 59,
+  "tuning": {
+    "model_key": "mlp",
+    "sampler": "TPESampler",
+    "pruner": "MedianPruner",
+    "objective": "log_loss",
+    "n_trials_requested": 40,
+    "n_trials_completed": 30,
+    "n_trials_pruned": 10,
+    "best_params": {
+      "h1": 59,
+      "alpha": 0.017146401275018538
+    },
+    "best_inner_cv_log_loss": 0.6006,
+    "best_inner_cv_roc_auc": 0.7353
+  },
+  "calibration_method": "sigmoid_oof",
+  "nested_cv_log_loss_mean": 0.6143,
+  "nested_cv_log_loss_se": 0.0077,
+  "nested_cv_roc_auc_mean": 0.5907,
+  "pooled_metrics": {
+    "n_samples": 299,
+    "prevalence": 0.3211,
+    "roc_auc": 0.6931,
+    "auprc": 0.5206,
+    "auprc_baseline": 0.3211,
+    "log_loss": 0.6026,
+    "brier_score": 0.2071,
+    "ece": 0.0603,
+    "ece_num_bins": 10,
+    "calibration_slope": 3.7292,
+    "calibration_intercept": 2.1261,
+    "accuracy": 0.3612,
+    "operating_point": {
+      "threshold": 0.24,
+      "sensitivity": 1.0,
+      "specificity": 0.0591,
+      "ppv": 0.3345,
+      "npv": 1.0,
+      "f2_score": 0.7154,
+      "confusion_matrix": {
+        "tn": 12,
+        "fp": 191,
+        "fn": 0,
+        "tp": 96
+      }
+    }
+  },
+  "bootstrap_95ci": {
+    "n_boot": 2000,
+    "roc_auc": [
+      0.6299,
+      0.7549
+    ],
+    "log_loss": [
+      0.5631,
+      0.6423
+    ]
+  },
+  "operating_thresholds": {
+    "f2_optimal": {
+      "threshold": 0.24,
+      "sensitivity": 1.0,
+      "specificity": 0.0591,
+      "ppv": 0.3345,
+      "npv": 1.0,
+      "f2_score": 0.7154,
+      "confusion_matrix": {
+        "tn": 12,
+        "fp": 191,
+        "fn": 0,
+        "tp": 96
+      }
+    },
+    "fixed_sensitivity_90": {
+      "threshold": 0.28,
+      "sensitivity": 0.9062,
+      "specificity": 0.2315,
+      "ppv": 0.358,
+      "npv": 0.8393,
+      "f2_score": 0.6938,
+      "confusion_matrix": {
+        "tn": 47,
+        "fp": 156,
+        "fn": 9,
+        "tp": 87
+      },
+      "target_sensitivity_met": true
+    },
+    "dca_optimal_range": {
+      "threshold": 0.24,
+      "sensitivity": 1.0,
+      "specificity": 0.0591,
+      "ppv": 0.3345,
+      "npv": 1.0,
+      "f2_score": 0.7154,
+      "confusion_matrix": {
+        "tn": 12,
+        "fp": 191,
+        "fn": 0,
+        "tp": 96
+      },
+      "optimal_range_min": 0.2,
+      "optimal_range_max": 0.5,
+      "superior_threshold_count": 0
+    }
+  },
+  "per_seed_log_losses": [
+    0.6523,
+    0.6098,
+    0.6018,
+    0.5989,
+    0.6087
+  ],
+  "per_seed_roc_aucs": [
+    0.5147,
+    0.6086,
+    0.6415,
+    0.6585,
+    0.6488
+  ],
+  "per_fold_log_losses": [
+    0.611605,
+    0.613491,
+    0.754038,
+    0.644577,
+    0.637395,
+    0.637203,
+    0.616624,
+    0.593734,
+    0.581429,
+    0.62026,
+    0.620086,
+    0.61604,
+    0.62742,
+    0.57346,
+    0.571378,
+    0.619537,
+    0.601277,
+    0.625388,
+    0.543593,
+    0.604646,
+    0.640822,
+    0.623888,
+    0.574221,
+    0.590158,
+    0.614455
+  ],
+  "per_fold_roc_aucs": [
+    0.6975,
+    0.616175,
+    0.396662,
+    0.238768,
+    0.322368,
+    0.525,
+    0.563543,
+    0.672657,
+    0.712452,
+    0.556579,
+    0.63125,
+    0.587933,
+    0.327343,
+    0.721438,
+    0.751316,
+    0.635,
+    0.668806,
+    0.508344,
+    0.833119,
+    0.636842,
+    0.50125,
+    0.522465,
+    0.756098,
+    0.709884,
+    0.673684
+  ]
+}

@@ -124,7 +124,7 @@ export default function PrimaryRiskSummary({
   return (
     <div className="flex flex-col gap-6 w-full">
       {/* Header Banner */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
+      <div className="cdss-page-header">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs px-2 py-0.5 rounded bg-secondary text-white font-bold uppercase tracking-wider">
@@ -134,11 +134,10 @@ export default function PrimaryRiskSummary({
               Role: {viewerRole.toUpperCase()}
             </span>
             <span
-              className={`text-[11px] px-2 py-0.5 rounded font-bold flex items-center gap-1 ${
-                compliance.status === "COMPLIANT"
+              className={`text-[11px] px-2 py-0.5 rounded font-bold flex items-center gap-1 ${compliance.status === "COMPLIANT"
                   ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
                   : "bg-amber-50 text-amber-800 border border-amber-200"
-              }`}
+                }`}
             >
               <ShieldCheck className="w-3 h-3" />
               Gate: {compliance.status}
@@ -147,29 +146,29 @@ export default function PrimaryRiskSummary({
           <h1 className="text-xl font-bold text-on-surface mt-1.5">
             Interpretable Primary Risk Summary &amp; Explainability
           </h1>
-          <p className="text-xs text-on-surface-variant">
+          <p className="text-xs text-on-surface-variant mt-1">
             Deterministic TreeSHAP explanations, formally verified surrogate rule path, and offline guideline evidence pointers.
           </p>
         </div>
 
-        <div className="flex items-center flex-wrap gap-2 text-xs">
+        <div className="flex items-center flex-wrap gap-2.5 text-xs shrink-0">
           <button
             onClick={onBackToIntake}
-            className="flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant font-semibold"
+            className="cdss-btn-secondary"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Intake</span>
           </button>
           <button
             onClick={onExportFHIR}
-            className="flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container-low hover:bg-surface-container text-primary border border-outline-variant font-semibold"
+            className="cdss-btn-secondary text-primary"
           >
             <Download className="w-4 h-4" />
             <span>Export FHIR R4</span>
           </button>
           <button
             onClick={onNavigateToAllDiseases}
-            className="flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-primary-container text-white rounded font-bold shadow-xs"
+            className="cdss-btn-primary px-4 font-bold"
           >
             <span>Step 3: Multi-Disease Panel</span>
             <ArrowRight className="w-4 h-4" />
@@ -178,7 +177,7 @@ export default function PrimaryRiskSummary({
       </div>
 
       {/* Hero Primary Risk Card */}
-      <div className="bg-white p-6 rounded-lg border-2 border-primary/40 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div className="bg-white p-6 rounded-lg border-2 border-primary/40 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6">
         <div className="flex-1">
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className="text-[11px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded bg-error-container text-on-error-container">
@@ -293,8 +292,8 @@ export default function PrimaryRiskSummary({
         <>
           {/* L6 Verified Shallow Surrogate Rule Tree Path */}
           {surrogateRule && (
-            <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
-              <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="cdss-card">
+              <div className="cdss-section-header">
                 <div className="flex items-center gap-2">
                   <GitBranch className="w-4 h-4 text-primary" />
                   <h3 className="text-xs font-bold uppercase tracking-wider text-on-surface">
@@ -305,35 +304,33 @@ export default function PrimaryRiskSummary({
                   COMPLETENESS &amp; CONSISTENCY VERIFIED (0 CONFLICTS)
                 </span>
               </div>
-              <div className="p-3 rounded bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface">
+              <div className="p-3.5 rounded-md bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface">
                 {surrogateRule.rule_triggered}
               </div>
             </div>
           )}
 
           {/* L11 Local TreeSHAP Waterfall vs Global Beeswarm Switcher */}
-          <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-outline-variant">
+          <div className="cdss-card">
+            <div className="cdss-section-header">
               <div className="flex items-center gap-2">
                 <BarChart2 className="w-4 h-4 text-primary" />
                 <h3 className="text-sm font-bold text-on-surface">
                   TreeSHAP Explanations (Local Waterfall &amp; Global Beeswarm — L2/L11)
                 </h3>
               </div>
-              <div className="flex bg-surface-container-low p-0.5 rounded border border-outline-variant text-xs">
+              <div className="inline-flex h-8 bg-surface-container-low p-0.5 rounded-md border border-outline-variant text-xs">
                 <button
                   onClick={() => setXaiTab("waterfall")}
-                  className={`px-3 py-1 rounded font-semibold ${
-                    xaiTab === "waterfall" ? "bg-white text-primary shadow-xs" : "text-outline"
-                  }`}
+                  className={`h-full px-3 rounded font-semibold transition-colors ${xaiTab === "waterfall" ? "bg-white text-primary shadow-sm" : "text-outline"
+                    }`}
                 >
                   Local Waterfall Trajectory
                 </button>
                 <button
                   onClick={() => setXaiTab("beeswarm")}
-                  className={`px-3 py-1 rounded font-semibold ${
-                    xaiTab === "beeswarm" ? "bg-white text-primary shadow-xs" : "text-outline"
-                  }`}
+                  className={`h-full px-3 rounded font-semibold transition-colors ${xaiTab === "beeswarm" ? "bg-white text-primary shadow-sm" : "text-outline"
+                    }`}
                 >
                   Global Cohort Beeswarm
                 </button>
@@ -386,16 +383,18 @@ export default function PrimaryRiskSummary({
           </div>
 
           {/* L5 Offline Guideline Evidence Retriever Cards */}
-          <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
-            <div className="flex items-center gap-2 pb-3 mb-4 border-b border-outline-variant">
-              <BookOpen className="w-4 h-4 text-primary" />
-              <h3 className="text-sm font-bold text-on-surface">
-                Offline Evidence Retriever Cards Linked to Top SHAP Drivers (L5 — Non-Prescriptive)
-              </h3>
+          <div className="cdss-card">
+            <div className="cdss-section-header">
+              <div className="flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-primary" />
+                <h3 className="text-sm font-bold text-on-surface">
+                  Offline Evidence Retriever Cards Linked to Top SHAP Drivers (L5 — Non-Prescriptive)
+                </h3>
+              </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
               {evidenceCards.map((card) => (
-                <div key={card.card_id} className="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-2">
+                <div key={card.card_id} className="p-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-3">
                   <div>
                     <div className="flex items-center justify-between gap-1 mb-1">
                       <span className="font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">
@@ -427,8 +426,8 @@ export default function PrimaryRiskSummary({
       )}
 
       {/* Shared Decision Support Verbatim Bilingual Script (§9 Safe Communication) */}
-      <div className="bg-white p-6 rounded-lg border border-outline-variant shadow-xs flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant">
+      <div className="cdss-card flex flex-col gap-4">
+        <div className="cdss-section-header mb-0">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-primary" />
             <h3 className="text-sm font-bold text-on-surface">
@@ -436,28 +435,26 @@ export default function PrimaryRiskSummary({
             </h3>
           </div>
 
-          <div className="flex items-center gap-2 text-xs">
-            <div className="flex bg-surface-container-low p-0.5 rounded border border-outline-variant">
+          <div className="flex items-center gap-2.5 text-xs">
+            <div className="inline-flex h-8 bg-surface-container-low p-0.5 rounded-md border border-outline-variant">
               <button
                 onClick={() => setSpeechLang("ur")}
-                className={`px-2.5 py-1 rounded font-urdu font-bold ${
-                  speechLang === "ur" ? "bg-white text-primary shadow-xs" : "text-outline"
-                }`}
+                className={`h-full px-3 rounded font-urdu font-bold ${speechLang === "ur" ? "bg-white text-primary shadow-sm" : "text-outline"
+                  }`}
               >
                 اردو
               </button>
               <button
                 onClick={() => setSpeechLang("en")}
-                className={`px-2.5 py-1 rounded font-bold ${
-                  speechLang === "en" ? "bg-white text-primary shadow-xs" : "text-outline"
-                }`}
+                className={`h-full px-3 rounded font-bold ${speechLang === "en" ? "bg-white text-primary shadow-sm" : "text-outline"
+                  }`}
               >
                 English
               </button>
             </div>
             <button
               onClick={handleSpeak}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold border bg-surface-container-low text-primary border-outline-variant hover:bg-surface-container"
+              className="cdss-btn-secondary h-8 text-primary"
             >
               {isPlayingAudio ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
               <span>{isPlayingAudio ? "Stop Audio" : "Play Audio"}</span>

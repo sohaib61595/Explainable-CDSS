@@ -1,0 +1,170 @@
+{
+  "heart_failure": [
+    {
+      "dataset_key": "heart_failure",
+      "train_fraction": 0.3,
+      "mean_train_samples": 72,
+      "mean_val_roc_auc": 0.7278,
+      "std_val_roc_auc": 0.0481,
+      "mean_val_log_loss": 0.5792
+    },
+    {
+      "dataset_key": "heart_failure",
+      "train_fraction": 0.5,
+      "mean_train_samples": 119,
+      "mean_val_roc_auc": 0.7513,
+      "std_val_roc_auc": 0.1065,
+      "mean_val_log_loss": 0.5839
+    },
+    {
+      "dataset_key": "heart_failure",
+      "train_fraction": 0.7,
+      "mean_train_samples": 167,
+      "mean_val_roc_auc": 0.7563,
+      "std_val_roc_auc": 0.056,
+      "mean_val_log_loss": 0.5645
+    },
+    {
+      "dataset_key": "heart_failure",
+      "train_fraction": 0.85,
+      "mean_train_samples": 203,
+      "mean_val_roc_auc": 0.7607,
+      "std_val_roc_auc": 0.0815,
+      "mean_val_log_loss": 0.5544
+    },
+    {
+      "dataset_key": "heart_failure",
+      "train_fraction": 1.0,
+      "mean_train_samples": 239,
+      "mean_val_roc_auc": 0.7791,
+      "std_val_roc_auc": 0.0598,
+      "mean_val_log_loss": 0.5343
+    }
+  ],
+  "diabetes_early": [
+    {
+      "dataset_key": "diabetes_early",
+      "train_fraction": 0.3,
+      "mean_train_samples": 125,
+      "mean_val_roc_auc": 0.9514,
+      "std_val_roc_auc": 0.0355,
+      "mean_val_log_loss": 0.2881
+    },
+    {
+      "dataset_key": "diabetes_early",
+      "train_fraction": 0.5,
+      "mean_train_samples": 208,
+      "mean_val_roc_auc": 0.9559,
+      "std_val_roc_auc": 0.0292,
+      "mean_val_log_loss": 0.2775
+    },
+    {
+      "dataset_key": "diabetes_early",
+      "train_fraction": 0.7,
+      "mean_train_samples": 291,
+      "mean_val_roc_auc": 0.9608,
+      "std_val_roc_auc": 0.0282,
+      "mean_val_log_loss": 0.2453
+    },
+    {
+      "dataset_key": "diabetes_early",
+      "train_fraction": 0.85,
+      "mean_train_samples": 354,
+      "mean_val_roc_auc": 0.963,
+      "std_val_roc_auc": 0.0295,
+      "mean_val_log_loss": 0.238
+    },
+    {
+      "dataset_key": "diabetes_early",
+      "train_fraction": 1.0,
+      "mean_train_samples": 416,
+      "mean_val_roc_auc": 0.97,
+      "std_val_roc_auc": 0.0234,
+      "mean_val_log_loss": 0.2245
+    }
+  ],
+  "ckd": [
+    {
+      "dataset_key": "ckd",
+      "train_fraction": 0.3,
+      "mean_train_samples": 96,
+      "mean_val_roc_auc": 0.9989,
+      "std_val_roc_auc": 0.0015,
+      "mean_val_log_loss": 0.0602
+    },
+    {
+      "dataset_key": "ckd",
+      "train_fraction": 0.5,
+      "mean_train_samples": 160,
+      "mean_val_roc_auc": 1.0,
+      "std_val_roc_auc": 0.0,
+      "mean_val_log_loss": 0.0286
+    },
+    {
+      "dataset_key": "ckd",
+      "train_fraction": 0.7,
+      "mean_train_samples": 224,
+      "mean_val_roc_auc": 0.9989,
+      "std_val_roc_auc": 0.0021,
+      "mean_val_log_loss": 0.0323
+    },
+    {
+      "dataset_key": "ckd",
+      "train_fraction": 0.85,
+      "mean_train_samples": 272,
+      "mean_val_roc_auc": 0.9995,
+      "std_val_roc_auc": 0.0011,
+      "mean_val_log_loss": 0.0237
+    },
+    {
+      "dataset_key": "ckd",
+      "train_fraction": 1.0,
+      "mean_train_samples": 320,
+      "mean_val_roc_auc": 0.9995,
+      "std_val_roc_auc": 0.0011,
+      "mean_val_log_loss": 0.0232
+    }
+  ],
+  "ed_triage": [
+    {
+      "dataset_key": "ed_triage",
+      "train_fraction": 0.3,
+      "mean_train_samples": 918,
+      "mean_val_roc_auc": 0.7722,
+      "std_val_roc_auc": 0.0365,
+      "mean_val_log_loss": 0.5678
+    },
+    {
+      "dataset_key": "ed_triage",
+      "train_fraction": 0.5,
+      "mean_train_samples": 1531,
+      "mean_val_roc_auc": 0.821,
+      "std_val_roc_auc": 0.0224,
+      "mean_val_log_loss": 0.5198
+    },
+    {
+      "dataset_key": "ed_triage",
+      "train_fraction": 0.7,
+      "mean_train_samples": 2143,
+      "mean_val_roc_auc": 0.8228,
+      "std_val_roc_auc": 0.0142,
+      "mean_val_log_loss": 0.5205
+    },
+    {
+      "dataset_key": "ed_triage",
+      "train_fraction": 0.85,
+      "mean_train_samples": 2602,
+      "mean_val_roc_auc": 0.8223,
+      "std_val_roc_auc": 0.0091,
+      "mean_val_log_loss": 0.5198
+    },
+    {
+      "dataset_key": "ed_triage",
+      "train_fraction": 1.0,
+      "mean_train_samples": 3062,
+      "mean_val_roc_auc": 0.8231,
+      "std_val_roc_auc": 0.0084,
+      "mean_val_log_loss": 0.5212
+    }
+  ]
+}

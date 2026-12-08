@@ -1,0 +1,5 @@
+dataset_key,comparison,n_folds,n_train,n_test,mean_diff,corrected_se,t_statistic,df,p_value,significant_alpha_005
+heart_failure,catboost_vs_mlp (negative mean_diff = tree lower log-loss),25,240,59,-0.111763,0.028605,-3.9071,24,0.000666,True
+diabetes_early,catboost_vs_mlp (negative mean_diff = tree lower log-loss),25,416,104,-0.14177,0.070677,-2.0059,24,0.056265,False
+ckd,xgb_vs_mlp (negative mean_diff = tree lower log-loss),25,320,80,-0.324081,0.243366,-1.3317,24,0.195482,False
+ed_triage,xgb_vs_mlp (negative mean_diff = tree lower log-loss),25,3049,778,-0.055758,0.022758,-2.45,24,0.021956,True

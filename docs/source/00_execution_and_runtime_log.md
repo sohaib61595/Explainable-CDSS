@@ -119,3 +119,30 @@ This living log tracks every chronological step performed, architectural changes
   - `mypy src --ignore-missing-imports` -> **`Success: no issues found in 104 source files`**
   - `pytest tests/ --cov=src/cdss --cov-fail-under=85` -> **`44 passed` in `128.06s` (`0` failed, `0` skipped) — `src/cdss` coverage `94.95%` (`658/693` statements)**
   - `docs-check` & `check-only` -> **`DOCS CHECK PASSED CLEANLY`** (`Governance ER Proxy: 0.9659 | SR Proxy: 1.0`).
+
+
+---
+
+## Log Entry [2026-12-08 11:27–12:15] — Repo Cleanup, Uniform React UI Polish & §6 P4–P6 Execution (`GATE G3` & `GATE G4`)
+- **Step 1 (Repository Cleanup & React UI Spacing Uniformity Without Layout Change):**
+  - Removed unreferenced legacy artifacts (`ui/`, `stitch_interpretable_cdss_ui_design/`, root `index.html`, root dummy `package.json`, `inspect_datasets.py`, superseded `ml_pipeline/preprocess.py` & `ml_pipeline/train_models.py`, legacy `models/*_model.joblib`, `models/evaluation_report.json`, and transient caches `catboost_info/`, `cachedir/`, `build/`).
+  - Normalized `react_app/src/` shell (`App.jsx`, `Header.jsx`, `Sidebar.jsx`, `index.css`) and all 8 views (`PatientDirectory`, `PatientIntake`, `PrimaryRiskSummary`, `AllDiseasesOverview`, `AboutModel`, `ClinicalGuidelines`, `PatientCounselling`, `AuditHistory`) onto unified tokens (`.cdss-card`, `.cdss-page-header`, `.cdss-section-header`, `.cdss-tile`, `.cdss-input`, `.cdss-btn-primary`, `.cdss-btn-secondary`), deterministic 96px (`top-24` / `pt-24`) header clearance, `border-l-4 border-transparent` inactive nav alignment, print gutter reset, and `desktop/main_desktop.py` title `Interpretable-CDSS v2.5-RESEARCH`.
+  - Built updated React SPA cleanly via `cd react_app; npm run build` (`vite build` succeeded in `5.30s`).
+- **Step 2 (P4 Feature Pipeline & P4.5 `GATE G3` Leakage Audits):**
+  - Implemented `FoldMissingnessIndicator`, `LiLowMissingnessFilter`, per-column `IQRWinsorizer` (excluding `creatinine_phosphokinase`, `serum_creatinine`, `sc`, `bgr`, `pain_score`), guarded `ClinicalDerivedTransformer` (HF adds `egfr_ckd_epi_2021`, ED adds `shock_index`, `pulse_pressure`, `mean_arterial_pressure`, CKD adds `[]` without fabricating sex or inferring `bu` as BUN), `FilterFeatureSelector`, and `build_feature_pipeline`.
+  - Executed `cdss.data.leakage_audit.run_all_leakage_audits()` -> `reports/audit/leakage_{heart_failure,diabetes_early,ckd,ed_triage}.json` all `PASS` (`mean_permuted_auc`: `0.4923`, `0.4964`, `0.4903`, `0.5018`; zero group straddling; isolated transformer state).
+- **Step 3 (P5 Multi-Seed Modelling, 1-SE Selection & P6 Evaluation `GATE G4`):**
+  - Ran `run_p5_training()` (`37` `<dataset>_<model>_run.json` reports, 5 seeds `[42, 101, 202, 303, 404]`, TPE Optuna log-loss tuning, OOF Platt calibration, 2,000-bootstrap CIs, 3 operating thresholds, `models/<key>/v2.5.1/` bundles). Pre-registered 1-SE winners: HF=`rf` (`loss=0.5043, AUC=0.7973`), Diabetes=`catboost` (`0.2214, 0.9708`), CKD=`lr_l1` (`0.0058, 1.0000`), ED `[SYNTHETIC]`=`xgb` (`0.4233, 0.8913`).
+  - Ran `run_all_p6_ablations()` + `export_all_p5_p6_tables_and_figures()`: confirmed SMOTE calibration degradation (`HF lr_l1` ECE `0.0584 -> 0.1240`, `log_loss 0.5363 -> 0.5932`), small-n isotonic overfitting (`CKD` `0.0838` vs `sigmoid` `0.0452`), native-NaN tree advantage (`ed_triage` LGBM AUC `0.8384` vs `0.8202`), Nadeau–Bengio tree superiority over MLP (`HF p=0.000666`, `ED p=0.021956`), learning curves, and honest `INSUFFICIENT_EVIDENCE` subgroup power guards.
+- **Failures & Fixes Recorded:**
+  - *Failure (`run_fit_contamination_probe` on `ckd`):* `ValueError: operands could not be broadcast together with shapes (31,) (30,)` when training subset size changed indicator column selection. *Fix:* Compare `means_a.shape != means_b.shape` before `np.allclose` in `leakage_audit.py`.
+  - *Failure (`TypeError: got multiple values for keyword argument 'random_state'` in `baselines.py`):* Python ternary skipped `cfg.pop('random_state')` when `seed_override` was supplied. *Fix:* Always pop `random_state` first.
+  - *Failure (`sklearn 1.8 UserWarning` on `lr_l1`):* `penalty='l1'` defaulted to `l1_ratio=0.0`. *Fix:* Updated `configs/models/lr_l1.yaml` to `l1_ratio: 1.0`.
+  - *Failure (`EBM` slow runtime `>7m` on `p5_trainer.py` & `ed_triage` missing SHA-256 hash path):* Adjusted `ebm.yaml` (`outer_bags=3, max_rounds=1200`), set `interactions=0` on `n>1000`, added Optuna per-study timeouts, and fixed `raw_map['ed_triage']` to `data/raw/triage_acuity/triage.csv` (`sha256=da358b6e12d0...`).
+  - *Failure (`mypy` 18 errors in `ablations.py` & `outliers.py`):* Typed `loaded` explicitly as `Dict[str, Tuple[pd.DataFrame, np.ndarray, Optional[np.ndarray]]]` and narrowed `isinstance(X, pd.DataFrame)` -> `0` mypy errors across `108` files.
+- **Final Verified Run (`python tools/build_docx.py` & `python scripts/make_pipeline.py check`, `exit 0`):**
+  - `ruff check src tests ml_pipeline scripts tools` -> **`All checks passed!`**
+  - `black --check src/cdss tests/test_cdss_package.py tests/test_p0_p3_gates.py tests/test_p4_to_p6_gates.py` -> **`79 files would be left unchanged.`**
+  - `mypy src --ignore-missing-imports` -> **`Success: no issues found in 108 source files`**
+  - `pytest tests/ --cov=src/cdss --cov-fail-under=85` -> **`50 passed` in `169.14s` (`0` failed, `0` skipped) — `src/cdss` coverage `93.31%` (`1,896 / 2,032` statements)**
+  - `verify_artifacts()` & `docs-check` -> **`ALL CHECKS PASSED CLEANLY`** (`Governance ER Proxy: 0.9659 | SR Proxy: 1.0`; `docs/CDSS_Project_Documentation.docx` built cleanly at `79,573`+ bytes).

@@ -62,7 +62,7 @@ def main():
     
     target_url = f"http://127.0.0.1:{port}"
     window = webview.create_window(
-        title="Interpretable-CDSS v2.4-CLINICAL | Decision Support System",
+        title="Interpretable-CDSS v2.5-RESEARCH | Decision Support System",
         url=target_url,
         width=1440,
         height=900,

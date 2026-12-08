@@ -14,9 +14,12 @@ data/processed/
 models/*.joblib
 models/bundles/*.joblib
 models/*/*/model.joblib
+models/*/*/shap_background.npy
 !models/*/*/card.json
 !models/*/*/metrics.json
 !models/*/*/data_hash.txt
+!models/*/*/thresholds.json
+!models/*/*/feature_specs.json
 
 # Generated runtime/build/library caches
 catboost_info/

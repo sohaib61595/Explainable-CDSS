@@ -10,8 +10,29 @@ cross_validation:
   n_splits: 5
   n_repeats: 3
   test_size: 0.20
-  bootstrap_iterations: 1000
+  bootstrap_iterations: 2000
   confidence_interval: 0.95
+
+features:
+  missingness_indicator_threshold: 0.05
+  high_missingness_drop_threshold: 0.25
+  winsor_iqr_k: 1.5
+  smote_default: false
+  encoder_mode: "compact"
+
+tuning:
+  enabled: true
+  sampler: "TPESampler"
+  pruner: "MedianPruner"
+  n_trials: 40
+  inner_splits: 3
+  objective: "log_loss"
+
+training:
+  seeds: [42, 101, 202, 303, 404]
+  one_se_rule: true
+  smote_ablation_enabled: true
+  small_sample_calibration_limit: 1000
 
 hardware:
   cpu_only: true

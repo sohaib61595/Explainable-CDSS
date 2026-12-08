@@ -85,7 +85,7 @@ export default function ClinicalGuidelines() {
 
   return (
     <div className="flex flex-col gap-6 w-full">
-      <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="cdss-page-header">
         <div>
           <div className="flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-primary" />
@@ -98,14 +98,14 @@ export default function ClinicalGuidelines() {
           </p>
         </div>
 
-        <div className="relative w-full md:w-72">
+        <div className="relative w-full lg:w-72 shrink-0">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-outline" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search verified references..."
-            className="w-full pl-9 pr-3 py-2 rounded bg-surface-container-low border border-outline-variant text-xs focus:outline-none focus:border-primary"
+            className="cdss-input pl-9 text-xs"
           />
         </div>
       </div>
@@ -114,7 +114,7 @@ export default function ClinicalGuidelines() {
         {filtered.map((g) => (
           <div
             key={g.id}
-            className="bg-white rounded-lg border border-outline-variant p-5 shadow-xs flex flex-col justify-between"
+            className="cdss-card flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">

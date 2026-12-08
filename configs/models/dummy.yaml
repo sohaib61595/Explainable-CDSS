@@ -1,0 +1,3 @@
+family: DummyClassifier
+strategy: prior
+cpu_only: true

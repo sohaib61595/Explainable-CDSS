@@ -142,3 +142,34 @@ All four cohorts are **completely disjoint** (no shared patients across datasets
   - **Real-data sanity check (`n = 207` original rows `0..221` only):** ROC-AUC **`0.6621`** (`[0.5888–0.7392]`, `Brier 0.2321`).
 - **ED-A (`disposition == ADMITTED`):** Marked `BLOCKED_MISSING_EDSTAYS_CSV` (awaiting `edstays.csv`).
 - **§3.5–§3.6 Integration:** Implemented `MimicDemoRelationalAdapter` (with ODbL non-redistribution guard; zero headline models trained) and `configs/canonical_schema.yaml` (`null` unverified LOINC/SNOMED codes).
+
+---
+
+## 7. P4.5–P6 Multi-Seed Pre-Registered Selection, Operating Points & Ablation Matrix (`GATE G3–G4`)
+
+> All metrics below are taken directly from executed JSON/CSV artifacts: `reports/audit/leakage_*.json`, `reports/metrics/p5_model_selection.json`, `reports/metrics/p6_ablations.json`, `reports/metrics/p6_model_comparisons.json`, `reports/metrics/p6_subgroups.json`, and `reports/tables/p*.csv`.
+
+### A. P4.5 Automated Leakage Audits (`GATE G3`, `reports/audit/leakage_<key>.json`)
+| Dataset Key | Overall Status | Permuted Null AUC (5 perms) | Univariate Scan `> 0.95` | Clinical Derived Columns Added (`ClinicalDerivedTransformer`) | Group Straddle Folds |
+| :--- | :---: | :---: | :--- | :--- | :---: |
+| **`heart_failure`** | **PASS** | `0.4923` | None (`[]`) | `['egfr_ckd_epi_2021']` *(age, sex, serum_creatinine verified)* | `0` |
+| **`diabetes_early`** | **PASS** | `0.4964` | None (`[]`) | `[]` | `0` *(GroupKFold)* |
+| **`ckd`** | **PASS** | `0.4903` | `['hemo', 'pcv']` | `[]` *(`sex` absent; `bu` skipped as `TODO-VERIFY`)* | `0` |
+| **`ed_triage [SYNTHETIC]`** | **PASS** | `0.5018` | None (`[]`) | `['shock_index', 'pulse_pressure', 'mean_arterial_pressure']` | `0` *(207-stay groups)* |
+
+### B. P5 5-Seed Nested/Group CV, Pre-Registered 1-SE Winners & Operating Points (`v2.5.1`)
+*(5 seeds `[42, 101, 202, 303, 404]`, Optuna `TPESampler` log-loss inner CV, Platt sigmoid OOF calibration, 2,000-bootstrap percentile CIs)*
+
+| Dataset | Best Raw Log-Loss Model | Pre-Registered 1-SE Winner | Log-Loss (± SE) | ROC-AUC [95% CI] | AUPRC | Brier / ECE | `F2` Thr (`F2`) | `Sens>=0.90` Thr (`Spec`) | Selected Tree vs MLP (`Nadeau–Bengio t, p`) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`heart_failure`** | `catboost` (`0.5025`) | **`rf`** | `0.5043` (`±0.0103`) | `0.7973` `[0.7356–0.8473]` | `0.6612` | `0.1639` / `0.0794` | `0.27` (`0.7596`) | `0.15` (`0.3941`) | `catboost` vs `mlp`: `t = -3.9071, p = 0.000666` *(sig.)* |
+| **`diabetes_early`** | `catboost` (`0.2214`) | **`catboost`** | `0.2214` (`±0.0169`) | `0.9708` `[0.9590–0.9823]` | `0.9841` | `0.0640` / `0.0596` | `0.25` (`0.9544`) | `0.67` (`0.9550`) | `catboost` vs `mlp`: `t = -2.0059, p = 0.056265` |
+| **`ckd`** | `lr_l1` (`0.0058`) | **`lr_l1`** | `0.0058` (`±0.0023`) | `1.0000` `[1.0000–1.0000]` | `1.0000` | `0.0010` / `0.0036` | `0.13` (`1.0000`) | `0.95` (`1.0000`) | `xgb` vs `mlp`: `t = -1.3317, p = 0.195482` |
+| **`ed_triage [SYNTHETIC]`** | `xgb` (`0.4233`) | **`xgb`** | `0.4233` (`±0.0087`) | `0.8913` `[0.8915–0.9097]` | `0.9235` | `0.1293` / `0.0581` | `0.23` (`0.8949`) | `0.43` (`0.7128`) | `xgb` vs `mlp`: `t = -2.4500, p = 0.021956` *(sig.)* |
+
+### C. Key P6 Empirical Ablation & Subgroup Findings (`reports/tables/p6_*.csv`, `reports/figures/p6_*.png`)
+1. **Oversampling (SMOTE / Borderline-SMOTE inside CV folds) Hurts Calibration (`Gencer 2026`):** On `heart_failure` (`lr_l1`), SMOTE shifts intercept (`-0.1223 -> -0.6554`), more than doubles ECE (`0.0584 -> 0.1240`), raises log-loss (`0.5363 -> 0.5932`), and lowers ROC-AUC (`0.7622 -> 0.7536`). Similar ECE increases occur on `diabetes_early` (`lgbm`: `0.0291 -> 0.0436`) and `ed_triage` (`lgbm`: `0.0451 -> 0.0634`).
+2. **Small-N Calibration (`n < 1000`):** Platt `sigmoid` (`log_loss 0.5243, ECE 0.0555`) outperforms unguarded `isotonic` (`0.5522, ECE 0.0696`) on HF (`n=299`) and on CKD (`0.0452` vs `0.0838` log-loss, isotonic slope overfitting down to `0.5722`).
+3. **Native-NaN vs Median Imputation:** Native missingness handling improves GBDT discrimination and log-loss wherever missingness is structured/informative (`ed_triage` LGBM AUC `0.8202 -> 0.8384`, XGB `0.8213 -> 0.8402`; `ckd` LGBM log-loss `0.0271 -> 0.0149`).
+4. **Honest Subgroup Power Reporting (`reports/metrics/p6_subgroups.json`):** HF `age < 45` (`n=18, 1 positive`) is explicitly flagged `INSUFFICIENT_EVIDENCE` rather than claiming fairness parity; CKD `sex` & ED `sex/age` are absent in source exports (`INSUFFICIENT_EVIDENCE`).
+5. **Learning Curves (`reports/figures/p6_learning_curves.png`):** HF AUC climbs monotonically from `0.7278` (30% sample, `n=72`) to `0.7791` (100%, `n=239`), confirming larger prospective local recruitment is likely to improve HF mortality modeling.

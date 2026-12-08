@@ -75,7 +75,7 @@ export default function AllDiseasesOverview({
   return (
     <div className="flex flex-col gap-6 w-full">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
+      <div className="cdss-page-header">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xs px-2 py-0.5 rounded bg-primary text-white font-bold uppercase tracking-wider">
@@ -90,24 +90,24 @@ export default function AllDiseasesOverview({
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs">
+        <div className="flex items-center flex-wrap gap-2.5 text-xs shrink-0">
           <button
             onClick={onBackToRisk}
-            className="flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant font-semibold"
+            className="cdss-btn-secondary"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Step 2</span>
           </button>
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant font-semibold"
+            className="cdss-btn-secondary"
           >
             <Printer className="w-4 h-4" />
             <span>Print Report</span>
           </button>
           <button
             onClick={onExportFHIR}
-            className="flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-primary-container text-white rounded font-bold shadow-xs"
+            className="cdss-btn-primary px-4 font-bold"
           >
             <Download className="w-4 h-4" />
             <span>Export FHIR R4</span>
@@ -116,21 +116,21 @@ export default function AllDiseasesOverview({
       </div>
 
       {/* Explicit Disjoint-Cohort Panel Disclosure (§2.1 #4) & Provenance Caveat (§3) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-        <div className="bg-primary/5 border border-primary/30 rounded-lg p-4 flex items-start gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
+        <div className="bg-primary/5 border border-primary/30 rounded-lg p-5 flex items-start gap-3">
           <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" />
           <div className="text-on-surface-variant leading-relaxed">
-            <strong className="text-primary block mb-0.5 uppercase tracking-wide text-[11px]">
+            <strong className="text-primary block mb-1 uppercase tracking-wide text-[11px]">
               Architecture Disclosure — Independent Per-Disease Cohorts (§2.1 #4)
             </strong>
             {modelsInfo?.disjoint_cohorts_disclosure ||
               "Each condition below is scored by an independent, leak-free pipeline trained on its own disjoint clinical cohort (no patient overlaps between CKD, Diabetes, Heart Failure, and ED Triage). Scores are aligned side-by-side behind one panel rather than via a joint multi-label model."}
           </div>
         </div>
-        <div className="bg-amber-50 border border-amber-300 rounded-lg p-4 flex items-start gap-3">
+        <div className="bg-amber-50 border border-amber-300 rounded-lg p-5 flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
           <div className="text-amber-950 leading-relaxed">
-            <strong className="text-amber-900 block mb-0.5 uppercase tracking-wide text-[11px]">
+            <strong className="text-amber-900 block mb-1 uppercase tracking-wide text-[11px]">
               Geographic Provenance Caveat (§3)
             </strong>
             {modelsInfo?.provenance_caveat ||
@@ -140,9 +140,9 @@ export default function AllDiseasesOverview({
       </div>
 
       {/* Filter and Sort Toolbar */}
-      <div className="bg-white p-4 rounded-lg border border-outline-variant shadow-xs flex flex-wrap items-center justify-between gap-4 text-xs">
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-          <span className="text-outline font-semibold mr-1">System:</span>
+      <div className="bg-white p-4 px-5 rounded-lg border border-outline-variant shadow-sm flex flex-wrap items-center justify-between gap-4 text-xs">
+        <div className="flex items-center gap-2 overflow-x-auto">
+          <span className="text-outline font-semibold mr-1 shrink-0">System:</span>
           {[
             ["all", `All Models (${rawDiseases.length})`],
             ["cardio", "Cardiovascular"],
@@ -153,11 +153,10 @@ export default function AllDiseasesOverview({
             <button
               key={key}
               onClick={() => setFilterOrgan(key)}
-              className={`px-3 py-1 rounded font-semibold transition-all ${
-                filterOrgan === key
-                  ? "bg-primary text-white shadow-xs"
+              className={`h-8 px-3 rounded-md whitespace-nowrap font-semibold transition-all ${filterOrgan === key
+                  ? "bg-primary text-white shadow-sm"
                   : "bg-surface-container-low text-on-surface hover:bg-surface-container"
-              }`}
+                }`}
             >
               {lbl}
             </button>
@@ -166,7 +165,7 @@ export default function AllDiseasesOverview({
 
         <button
           onClick={() => setSortBy(sortBy === "prob" ? "acuity" : "prob")}
-          className="flex items-center gap-1.5 px-3 py-1 rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high font-semibold text-primary"
+          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-surface-container border border-outline-variant hover:bg-surface-container-high font-semibold text-primary shrink-0"
         >
           <ArrowUpDown className="w-3.5 h-3.5" />
           <span>{sortBy === "prob" ? "Sorted: Probability" : "Sorted: Acuity Tier"}</span>
@@ -185,13 +184,12 @@ export default function AllDiseasesOverview({
           return (
             <div
               key={item.id}
-              className={`bg-white rounded-lg border p-5 shadow-xs flex flex-col justify-between ${
-                isCritical
+              className={`bg-white rounded-lg border p-5 shadow-xs flex flex-col justify-between ${isCritical
                   ? "border-rose-300 ring-1 ring-rose-200"
                   : isHigh
-                  ? "border-amber-300"
-                  : "border-outline-variant"
-              }`}
+                    ? "border-amber-300"
+                    : "border-outline-variant"
+                }`}
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -243,13 +241,12 @@ export default function AllDiseasesOverview({
 
                   <div className="w-full bg-surface-container rounded-full h-2.5 overflow-hidden">
                     <div
-                      className={`h-full transition-all duration-500 rounded-full ${
-                        isCritical
+                      className={`h-full transition-all duration-500 rounded-full ${isCritical
                           ? "bg-rose-600"
                           : isHigh
-                          ? "bg-amber-500"
-                          : "bg-primary"
-                      }`}
+                            ? "bg-amber-500"
+                            : "bg-primary"
+                        }`}
                       style={{ width: `${item.prob}%` }}
                     ></div>
                   </div>
@@ -261,9 +258,8 @@ export default function AllDiseasesOverview({
                       <div key={idx} className="flex justify-between items-center text-[11px]">
                         <span className="text-on-surface-variant">{tel.label}:</span>
                         <span
-                          className={`font-mono font-bold ${
-                            tel.alert ? "text-rose-700" : "text-on-surface"
-                          }`}
+                          className={`font-mono font-bold ${tel.alert ? "text-rose-700" : "text-on-surface"
+                            }`}
                         >
                           {tel.val}
                         </span>
@@ -273,7 +269,7 @@ export default function AllDiseasesOverview({
                 )}
               </div>
 
-              <div className="mt-4 pt-3 border-t border-outline-variant text-[11px] text-on-surface-variant leading-relaxed bg-surface-container-low p-2.5 rounded space-y-2">
+              <div className="mt-4 p-3.5 border border-outline-variant/80 text-[11px] text-on-surface-variant leading-relaxed bg-surface-container-low rounded-md space-y-2">
                 <div>
                   <span className="font-bold text-on-surface block mb-0.5">
                     Evidence Pointer (Non-Prescriptive §9):
@@ -281,12 +277,12 @@ export default function AllDiseasesOverview({
                   {item.guideline}
                 </div>
                 {item.prior_shift_warning && (
-                  <div className="p-2 rounded bg-white border border-amber-200 text-[10px] text-amber-900 font-mono">
+                  <div className="p-2.5 rounded bg-white border border-amber-200 text-[10px] text-amber-900 font-mono">
                     {item.prior_shift_warning}
                   </div>
                 )}
                 {item.synthetic_disclosure && (
-                  <div className="p-2 rounded bg-rose-50 border border-rose-200 text-[10px] text-rose-900 font-mono">
+                  <div className="p-2.5 rounded bg-rose-50 border border-rose-200 text-[10px] text-rose-900 font-mono">
                     {item.synthetic_disclosure}
                   </div>
                 )}
@@ -314,23 +310,25 @@ export default function AllDiseasesOverview({
       </div>
 
       {/* Multimorbidity Synergy Conceptual Context */}
-      <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
-        <div className="flex items-center gap-2 mb-3 pb-2 border-b border-outline-variant">
-          <GitBranch className="w-4 h-4 text-primary" />
-          <h2 className="text-sm font-bold text-on-surface uppercase tracking-wider">
-            Clinical Multimorbidity Context Notes (Informational Only)
-          </h2>
+      <div className="cdss-card">
+        <div className="cdss-section-header">
+          <div className="flex items-center gap-2">
+            <GitBranch className="w-4 h-4 text-primary" />
+            <h2 className="text-sm font-bold text-on-surface uppercase tracking-wider">
+              Clinical Multimorbidity Context Notes (Informational Only)
+            </h2>
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-on-surface-variant leading-relaxed">
-          <div className="p-3 rounded bg-surface-container-low border border-outline-variant">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-on-surface-variant leading-relaxed">
+          <div className="cdss-tile">
             <strong className="text-on-surface block mb-1">Cardiorenal Overlap Context</strong>
             Shared creatinine and blood-pressure drivers affect both CKD and Heart Failure estimators; examine cardiorenal fluid balance prior to clinical decisions (KDIGO 2024; ESC 2021).
           </div>
-          <div className="p-3 rounded bg-surface-container-low border border-outline-variant">
+          <div className="cdss-tile">
             <strong className="text-on-surface block mb-1">Glycemic-Vascular Trajectory</strong>
             Hyperglycemia and osmotic symptoms elevate metabolic endpoints and correlate with renal microvascular burden (ADA 2024).
           </div>
-          <div className="p-3 rounded bg-surface-container-low border border-outline-variant">
+          <div className="cdss-tile">
             <strong className="text-on-surface block mb-1">Clinician Sovereignty (§9)</strong>
             This horizontal screen aligns independent condition pipelines onto one view without making automated composite treatment orders.
           </div>

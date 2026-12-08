@@ -1,0 +1,193 @@
+{
+  "run_id": "diabetes_early_catboost_run",
+  "dataset_key": "diabetes_early",
+  "synthetic_cohort": false,
+  "model_key": "catboost",
+  "simplicity_rank": 6,
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "n_folds_total": 25,
+  "n_train_per_fold_ref": 416,
+  "n_test_per_fold_ref": 104,
+  "tuning": {
+    "model_key": "catboost",
+    "sampler": "TPESampler",
+    "pruner": "MedianPruner",
+    "objective": "log_loss",
+    "n_trials_requested": 40,
+    "n_trials_completed": 30,
+    "n_trials_pruned": 10,
+    "best_params": {
+      "iterations": 119,
+      "depth": 4,
+      "learning_rate": 0.09999225503017117,
+      "l2_leaf_reg": 2.0196160510513272
+    },
+    "best_inner_cv_log_loss": 0.2108,
+    "best_inner_cv_roc_auc": 0.9772
+  },
+  "calibration_method": "sigmoid_oof",
+  "nested_cv_log_loss_mean": 0.2214,
+  "nested_cv_log_loss_se": 0.0169,
+  "nested_cv_roc_auc_mean": 0.9708,
+  "pooled_metrics": {
+    "n_samples": 520,
+    "prevalence": 0.6154,
+    "roc_auc": 0.9717,
+    "auprc": 0.9841,
+    "auprc_baseline": 0.6154,
+    "log_loss": 0.2102,
+    "brier_score": 0.064,
+    "ece": 0.0596,
+    "ece_num_bins": 10,
+    "calibration_slope": 1.1979,
+    "calibration_intercept": -0.0463,
+    "accuracy": 0.8904,
+    "operating_point": {
+      "threshold": 0.25,
+      "sensitivity": 0.9812,
+      "specificity": 0.745,
+      "ppv": 0.8603,
+      "npv": 0.9613,
+      "f2_score": 0.9544,
+      "confusion_matrix": {
+        "tn": 149,
+        "fp": 51,
+        "fn": 6,
+        "tp": 314
+      }
+    }
+  },
+  "bootstrap_95ci": {
+    "n_boot": 2000,
+    "roc_auc": [
+      0.959,
+      0.9823
+    ],
+    "log_loss": [
+      0.1748,
+      0.2497
+    ]
+  },
+  "operating_thresholds": {
+    "f2_optimal": {
+      "threshold": 0.25,
+      "sensitivity": 0.9812,
+      "specificity": 0.745,
+      "ppv": 0.8603,
+      "npv": 0.9613,
+      "f2_score": 0.9544,
+      "confusion_matrix": {
+        "tn": 149,
+        "fp": 51,
+        "fn": 6,
+        "tp": 314
+      }
+    },
+    "fixed_sensitivity_90": {
+      "threshold": 0.67,
+      "sensitivity": 0.9,
+      "specificity": 0.955,
+      "ppv": 0.9697,
+      "npv": 0.8565,
+      "f2_score": 0.9131,
+      "confusion_matrix": {
+        "tn": 191,
+        "fp": 9,
+        "fn": 32,
+        "tp": 288
+      },
+      "target_sensitivity_met": true
+    },
+    "dca_optimal_range": {
+      "threshold": 0.25,
+      "sensitivity": 0.9812,
+      "specificity": 0.745,
+      "ppv": 0.8603,
+      "npv": 0.9613,
+      "f2_score": 0.9544,
+      "confusion_matrix": {
+        "tn": 149,
+        "fp": 51,
+        "fn": 6,
+        "tp": 314
+      },
+      "optimal_range_min": 0.2,
+      "optimal_range_max": 0.5,
+      "superior_threshold_count": 0
+    }
+  },
+  "per_seed_log_losses": [
+    0.2129,
+    0.2436,
+    0.2285,
+    0.2139,
+    0.2083
+  ],
+  "per_seed_roc_aucs": [
+    0.9709,
+    0.9643,
+    0.9657,
+    0.9697,
+    0.9717
+  ],
+  "per_fold_log_losses": [
+    0.12849,
+    0.198041,
+    0.38183,
+    0.207298,
+    0.148888,
+    0.113227,
+    0.233644,
+    0.424347,
+    0.138462,
+    0.308343,
+    0.204048,
+    0.310245,
+    0.235946,
+    0.238866,
+    0.153311,
+    0.15206,
+    0.271432,
+    0.311347,
+    0.073438,
+    0.261184,
+    0.224517,
+    0.265998,
+    0.152968,
+    0.15312,
+    0.244747
+  ],
+  "per_fold_roc_aucs": [
+    1.0,
+    0.976172,
+    0.914062,
+    0.972266,
+    0.988672,
+    0.994141,
+    0.977344,
+    0.950781,
+    1.0,
+    0.944922,
+    0.987891,
+    0.951562,
+    0.960156,
+    0.946875,
+    0.988281,
+    0.990625,
+    0.944141,
+    0.957031,
+    1.0,
+    0.961719,
+    0.98125,
+    0.949219,
+    0.996875,
+    0.999609,
+    0.935938
+  ]
+}

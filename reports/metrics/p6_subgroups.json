@@ -1,0 +1,215 @@
+{
+  "heart_failure": {
+    "dataset_key": "heart_failure",
+    "total_n": 299,
+    "subgroups": {
+      "sex_female": {
+        "subgroup": "sex=Female",
+        "n_samples": 105,
+        "n_positives": 34,
+        "n_negatives": 71,
+        "roc_auc": 0.8181,
+        "roc_auc_95ci": [
+          0.7198,
+          0.8957
+        ],
+        "brier_score": 0.1505,
+        "sensitivity": 0.6176,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "sex_male": {
+        "subgroup": "sex=Male",
+        "n_samples": 194,
+        "n_positives": 62,
+        "n_negatives": 132,
+        "roc_auc": 0.7496,
+        "roc_auc_95ci": [
+          0.6723,
+          0.8194
+        ],
+        "brier_score": 0.1869,
+        "sensitivity": 0.5323,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_lt_45": {
+        "subgroup": "age<45",
+        "n_samples": 18,
+        "n_positives": 1,
+        "n_negatives": 17,
+        "roc_auc": 0.8824,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "note": "n=18 (<30) or minority class count=1 (<10): insufficient power to claim parity or disparity."
+      },
+      "age_45_64": {
+        "subgroup": "45<=age<65",
+        "n_samples": 166,
+        "n_positives": 45,
+        "n_negatives": 121,
+        "roc_auc": 0.7456,
+        "roc_auc_95ci": [
+          0.6549,
+          0.8259
+        ],
+        "brier_score": 0.172,
+        "sensitivity": 0.4222,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_ge_65": {
+        "subgroup": "age>=65",
+        "n_samples": 115,
+        "n_positives": 50,
+        "n_negatives": 65,
+        "roc_auc": 0.7717,
+        "roc_auc_95ci": [
+          0.6878,
+          0.8568
+        ],
+        "brier_score": 0.192,
+        "sensitivity": 0.68,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      }
+    }
+  },
+  "diabetes_early": {
+    "dataset_key": "diabetes_early",
+    "total_n": 520,
+    "subgroups": {
+      "sex_female": {
+        "subgroup": "sex=Female",
+        "n_samples": 192,
+        "n_positives": 173,
+        "n_negatives": 19,
+        "roc_auc": 0.9705,
+        "roc_auc_95ci": [
+          0.9442,
+          0.9928
+        ],
+        "brier_score": 0.052,
+        "sensitivity": 0.9191,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "sex_male": {
+        "subgroup": "sex=Male",
+        "n_samples": 328,
+        "n_positives": 147,
+        "n_negatives": 181,
+        "roc_auc": 0.9566,
+        "roc_auc_95ci": [
+          0.9349,
+          0.977
+        ],
+        "brier_score": 0.0774,
+        "sensitivity": 0.9252,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_lt_45": {
+        "subgroup": "age<45",
+        "n_samples": 213,
+        "n_positives": 118,
+        "n_negatives": 95,
+        "roc_auc": 0.9398,
+        "roc_auc_95ci": [
+          0.9055,
+          0.9715
+        ],
+        "brier_score": 0.0915,
+        "sensitivity": 0.8475,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_45_64": {
+        "subgroup": "45<=age<65",
+        "n_samples": 250,
+        "n_positives": 164,
+        "n_negatives": 86,
+        "roc_auc": 0.9905,
+        "roc_auc_95ci": [
+          0.9816,
+          0.9972
+        ],
+        "brier_score": 0.0412,
+        "sensitivity": 0.9756,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_ge_65": {
+        "subgroup": "age>=65",
+        "n_samples": 57,
+        "n_positives": 38,
+        "n_negatives": 19,
+        "roc_auc": 0.9294,
+        "roc_auc_95ci": [
+          0.8529,
+          0.981
+        ],
+        "brier_score": 0.0977,
+        "sensitivity": 0.9211,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      }
+    }
+  },
+  "ckd": {
+    "dataset_key": "ckd",
+    "total_n": 400,
+    "subgroups": {
+      "sex_unavailable": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "note": "No biological sex column exists in 'ckd' (\u00a73.3e/\u00a73.4)."
+      },
+      "age_lt_45": {
+        "subgroup": "age<45",
+        "n_samples": 114,
+        "n_positives": 44,
+        "n_negatives": 70,
+        "roc_auc": 0.9981,
+        "roc_auc_95ci": [
+          0.9923,
+          1.0
+        ],
+        "brier_score": 0.0142,
+        "sensitivity": 0.9773,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_45_64": {
+        "subgroup": "45<=age<65",
+        "n_samples": 179,
+        "n_positives": 121,
+        "n_negatives": 58,
+        "roc_auc": 1.0,
+        "roc_auc_95ci": [
+          1.0,
+          1.0
+        ],
+        "brier_score": 0.0013,
+        "sensitivity": 1.0,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_ge_65": {
+        "subgroup": "age>=65",
+        "n_samples": 98,
+        "n_positives": 77,
+        "n_negatives": 21,
+        "roc_auc": 1.0,
+        "roc_auc_95ci": [
+          1.0,
+          1.0
+        ],
+        "brier_score": 0.0002,
+        "sensitivity": 1.0,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      }
+    }
+  },
+  "ed_triage": {
+    "dataset_key": "ed_triage",
+    "total_n": 3827,
+    "subgroups": {
+      "sex_unavailable": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "note": "No biological sex column exists in 'ed_triage' (\u00a73.3e/\u00a73.4)."
+      },
+      "age_unavailable": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "note": "No age column exists in 'ed_triage' triage extract."
+      }
+    }
+  }
+}

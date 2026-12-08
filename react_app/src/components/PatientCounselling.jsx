@@ -36,7 +36,7 @@ export default function PatientCounselling({ patient, prediction }) {
 
   return (
     <div className="flex flex-col gap-6 w-full">
-      <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="cdss-page-header">
         <div>
           <div className="flex items-center gap-2">
             <Mic className="w-5 h-5 text-primary" />
@@ -51,33 +51,31 @@ export default function PatientCounselling({ patient, prediction }) {
 
         <button
           onClick={() => window.print()}
-          className="flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant text-xs font-semibold"
+          className="cdss-btn-secondary shrink-0"
         >
           <Printer className="w-4 h-4" />
           <span>Print Summary Card</span>
         </button>
       </div>
 
-      <div className="bg-white p-6 rounded-lg border border-outline-variant shadow-xs flex flex-col gap-4">
-        <div className="flex items-center justify-between pb-3 border-b border-outline-variant">
+      <div className="cdss-card flex flex-col gap-4">
+        <div className="cdss-section-header mb-0">
           <span className="text-xs font-bold uppercase tracking-wider text-primary">
             Risk Discussion Dialogue Script (§9 Compliant)
           </span>
-          <div className="flex items-center gap-3">
-            <div className="flex bg-surface-container-low p-0.5 rounded border border-outline-variant text-xs">
+          <div className="flex items-center gap-2.5">
+            <div className="inline-flex h-8 bg-surface-container-low p-0.5 rounded-md border border-outline-variant text-xs">
               <button
                 onClick={() => setLang("ur")}
-                className={`px-3 py-1 rounded font-urdu font-bold ${
-                  lang === "ur" ? "bg-white text-primary shadow-xs" : "text-outline"
-                }`}
+                className={`h-full px-3 rounded font-urdu font-bold ${lang === "ur" ? "bg-white text-primary shadow-sm" : "text-outline"
+                  }`}
               >
                 اردو
               </button>
               <button
                 onClick={() => setLang("en")}
-                className={`px-3 py-1 rounded font-bold ${
-                  lang === "en" ? "bg-white text-primary shadow-xs" : "text-outline"
-                }`}
+                className={`h-full px-3 rounded font-bold ${lang === "en" ? "bg-white text-primary shadow-sm" : "text-outline"
+                  }`}
               >
                 English
               </button>
@@ -85,11 +83,10 @@ export default function PatientCounselling({ patient, prediction }) {
 
             <button
               onClick={handleSpeech}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold border transition-all ${
-                isPlaying
+              className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-md text-xs font-semibold border transition-all ${isPlaying
                   ? "bg-rose-50 text-rose-700 border-rose-300"
                   : "bg-surface-container-low text-primary border-outline-variant hover:bg-surface-container"
-              }`}
+                }`}
             >
               {isPlaying ? (
                 <>
@@ -106,7 +103,7 @@ export default function PatientCounselling({ patient, prediction }) {
           </div>
         </div>
 
-        <div className="p-6 rounded-lg bg-surface-container-low border border-outline-variant">
+        <div className="p-5 rounded-md bg-surface-container-low border border-outline-variant">
           {lang === "ur" ? (
             <p className="font-urdu text-right text-lg text-on-surface leading-loose">
               {urduDialogue}
@@ -118,7 +115,7 @@ export default function PatientCounselling({ patient, prediction }) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs flex flex-col gap-2">
+        <div className="cdss-card flex flex-col gap-2.5">
           <div className="flex items-center gap-2 text-rose-700 font-bold text-sm">
             <Heart className="w-4 h-4" />
             <span>1. General WHO PEN Nutrition Discussion</span>
@@ -128,7 +125,7 @@ export default function PatientCounselling({ patient, prediction }) {
           </p>
         </div>
 
-        <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs flex flex-col gap-2">
+        <div className="cdss-card flex flex-col gap-2.5">
           <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm">
             <Apple className="w-4 h-4" />
             <span>2. Glycemic &amp; Lipid Literacy</span>
@@ -138,7 +135,7 @@ export default function PatientCounselling({ patient, prediction }) {
           </p>
         </div>
 
-        <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs flex flex-col gap-2">
+        <div className="cdss-card flex flex-col gap-2.5">
           <div className="flex items-center gap-2 text-primary font-bold text-sm">
             <Dumbbell className="w-4 h-4" />
             <span>3. Activity Clearance by Clinician</span>

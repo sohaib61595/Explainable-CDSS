@@ -1,0 +1,47 @@
+{
+  "disease_id": "pakistan_heart_failure",
+  "dataset_key": "heart_failure",
+  "model_family": "rf",
+  "synthetic_cohort": false,
+  "one_se_selection": {
+    "rule": "Simplest model whose nested-CV log-loss <= min_log_loss + 1*SE(min_model); ties prefer interpretable (hf_parsimony/lr_l1/cart/ebm) > shallow trees > others.",
+    "best_raw_log_loss_model": "catboost",
+    "best_raw_log_loss": 0.5025,
+    "one_se_cutoff": 0.5122,
+    "candidates_within_one_se": [
+      "rf",
+      "lgbm",
+      "catboost"
+    ],
+    "selected_model_key": "rf",
+    "selected_log_loss": 0.5043,
+    "selected_roc_auc": 0.7973
+  },
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "data_sha256": "335c390332bfe6714816da530aa08718cac8be4e1444f3988864fe67c9a3a3c6",
+  "git_commit": "b2bee4f",
+  "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+  "library_versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "sklearn": "1.8.0",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10",
+    "interpret": "0.7.8",
+    "shap": "0.51.0",
+    "optuna": "4.9.0"
+  },
+  "risk_bands_config": {
+    "low_max": 0.25,
+    "moderate_max": 0.5,
+    "high_max": 0.7
+  }
+}

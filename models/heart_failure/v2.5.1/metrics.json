@@ -1,0 +1,41 @@
+{
+  "metrics": {
+    "n_samples": 299,
+    "prevalence": 0.3211,
+    "roc_auc": 0.7931,
+    "auprc": 0.6612,
+    "auprc_baseline": 0.3211,
+    "log_loss": 0.5003,
+    "brier_score": 0.1639,
+    "ece": 0.0794,
+    "ece_num_bins": 10,
+    "calibration_slope": 1.0799,
+    "calibration_intercept": 0.0466,
+    "accuracy": 0.7525,
+    "operating_point": {
+      "threshold": 0.27,
+      "sensitivity": 0.8229,
+      "specificity": 0.7192,
+      "ppv": 0.5809,
+      "npv": 0.8957,
+      "f2_score": 0.7596,
+      "confusion_matrix": {
+        "tn": 146,
+        "fp": 57,
+        "fn": 17,
+        "tp": 79
+      }
+    }
+  },
+  "bootstrap_95ci": {
+    "n_boot": 2000,
+    "roc_auc": [
+      0.7356,
+      0.8473
+    ],
+    "log_loss": [
+      0.4458,
+      0.5598
+    ]
+  }
+}

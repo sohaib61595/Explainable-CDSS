@@ -18,6 +18,45 @@ from cdss.config import PROJECT_ROOT, get_global_config
 from cdss.seeds import get_global_seed
 
 
+def compute_dataset_groups(dataset_key: str, X: pd.DataFrame) -> Optional[np.ndarray]:
+    """Return duplicate-aware or synthetic-lineage group IDs for `diabetes_early` and `ed_triage`.
+
+    Purpose:
+        Provides a single shared grouping definition so CV, leakage audits, and ablations never straddle
+        exact duplicate symptom profiles (Sylhet Diabetes) or synthetic parent clones (ED Triage).
+    """
+    norm_key = dataset_key.lower()
+    if norm_key in {"diabetes_early", "early_stage_diabetes"}:
+        hashes = pd.util.hash_pandas_object(X, index=False).to_numpy(dtype=np.uint64)
+        _, inv = np.unique(hashes, return_inverse=True)
+        return inv
+    if norm_key in {"ed_triage", "triage_acuity"}:
+        from sklearn.impute import SimpleImputer
+        from sklearn.neighbors import NearestNeighbors
+        from sklearn.preprocessing import StandardScaler
+
+        n_rows = len(X)
+        if n_rows <= 250:
+            return np.arange(n_rows, dtype=int)
+        # Boundary forensics: rows 0..221 (first 207 valid) are original MIMIC-IV-ED demo rows (§3.4)
+        orig_cutoff = min(207, n_rows)
+        num_cols = [
+            c for c in ("temperature", "heartrate", "resprate", "o2sat", "sbp", "dbp") if c in X.columns
+        ]
+        if not num_cols:
+            num_cols = list(X.columns[:6])
+        imp = SimpleImputer(strategy="median").fit(X.iloc[:orig_cutoff][num_cols])
+        scaler = StandardScaler().fit(imp.transform(X.iloc[:orig_cutoff][num_cols]))
+        orig_scaled = scaler.transform(imp.transform(X.iloc[:orig_cutoff][num_cols]))
+        all_scaled = scaler.transform(imp.transform(X[num_cols]))
+        nn = NearestNeighbors(n_neighbors=1).fit(orig_scaled)
+        _, nn_idx = nn.kneighbors(all_scaled)
+        groups = nn_idx[:, 0].astype(int)
+        groups[:orig_cutoff] = np.arange(orig_cutoff, dtype=int)
+        return groups
+    return None
+
+
 def iter_cv_splits(
     X: np.ndarray,
     y: np.ndarray,

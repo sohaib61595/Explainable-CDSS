@@ -88,60 +88,62 @@ export default function App() {
         killSwitchActive={killSwitchActive}
       />
 
-      <div className="pl-64">
-        <main className="pt-[5.25rem] min-h-screen bg-surface w-full p-6">
-          {activeView === "directory" && (
-            <PatientDirectory
-              patients={patients}
-              selectedPatient={selectedPatient}
-              onSelectPatient={handleSelectPatient}
-              onRegisterPatient={handleRegisterPatient}
-              onNavigateToIntake={() => setActiveView("intake")}
-              onNavigateToRisk={() => setActiveView("risk_summary")}
-              isRegisterOpen={isRegisterOpen}
-              setIsRegisterOpen={setIsRegisterOpen}
-            />
-          )}
+      <div className="pl-64 pt-24 cdss-main-shell">
+        <main className="min-h-[calc(100vh-6rem)] bg-surface w-full p-6">
+          <div className="max-w-[1440px] mx-auto w-full">
+            {activeView === "directory" && (
+              <PatientDirectory
+                patients={patients}
+                selectedPatient={selectedPatient}
+                onSelectPatient={handleSelectPatient}
+                onRegisterPatient={handleRegisterPatient}
+                onNavigateToIntake={() => setActiveView("intake")}
+                onNavigateToRisk={() => setActiveView("risk_summary")}
+                isRegisterOpen={isRegisterOpen}
+                setIsRegisterOpen={setIsRegisterOpen}
+              />
+            )}
 
-          {activeView === "intake" && (
-            <PatientIntake
-              patient={selectedPatient}
-              onUpdatePatient={handleUpdatePatient}
-              onRunCDSS={handleRunCDSS}
-              onSelectPreset={(preset) => setSelectedPatient(preset)}
-              onBackToDirectory={() => setActiveView("directory")}
-            />
-          )}
+            {activeView === "intake" && (
+              <PatientIntake
+                patient={selectedPatient}
+                onUpdatePatient={handleUpdatePatient}
+                onRunCDSS={handleRunCDSS}
+                onSelectPreset={(preset) => setSelectedPatient(preset)}
+                onBackToDirectory={() => setActiveView("directory")}
+              />
+            )}
 
-          {activeView === "risk_summary" && (
-            <PrimaryRiskSummary
-              patient={selectedPatient}
-              prediction={prediction}
-              viewerRole={viewerRole}
-              onNavigateToAllDiseases={() => setActiveView("all_diseases")}
-              onBackToIntake={() => setActiveView("intake")}
-              onExportFHIR={handleExportFHIR}
-            />
-          )}
+            {activeView === "risk_summary" && (
+              <PrimaryRiskSummary
+                patient={selectedPatient}
+                prediction={prediction}
+                viewerRole={viewerRole}
+                onNavigateToAllDiseases={() => setActiveView("all_diseases")}
+                onBackToIntake={() => setActiveView("intake")}
+                onExportFHIR={handleExportFHIR}
+              />
+            )}
 
-          {activeView === "all_diseases" && (
-            <AllDiseasesOverview
-              patient={selectedPatient}
-              prediction={prediction}
-              onBackToRisk={() => setActiveView("risk_summary")}
-              onExportFHIR={handleExportFHIR}
-            />
-          )}
+            {activeView === "all_diseases" && (
+              <AllDiseasesOverview
+                patient={selectedPatient}
+                prediction={prediction}
+                onBackToRisk={() => setActiveView("risk_summary")}
+                onExportFHIR={handleExportFHIR}
+              />
+            )}
 
-          {activeView === "about" && <AboutModel />}
+            {activeView === "about" && <AboutModel />}
 
-          {activeView === "guidelines" && <ClinicalGuidelines />}
+            {activeView === "guidelines" && <ClinicalGuidelines />}
 
-          {activeView === "counselling" && (
-            <PatientCounselling patient={selectedPatient} prediction={prediction} />
-          )}
+            {activeView === "counselling" && (
+              <PatientCounselling patient={selectedPatient} prediction={prediction} />
+            )}
 
-          {activeView === "audit" && <AuditHistory />}
+            {activeView === "audit" && <AuditHistory />}
+          </div>
         </main>
       </div>
     </div>

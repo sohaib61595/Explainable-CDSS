@@ -1,9 +1,8 @@
-"""Calibration reliability slope, intercept & ECE wrappers (`cdss.eval.calibration_eval`, L4, §4).
+"""Calibration reliability slope, intercept & equal-width ECE helpers (`cdss.eval.calibration_eval`, L4, §4, P6).
 
 Purpose:
-    Re-exports `calibration_curve_bins`, `calibration_slope_intercept`, and `expected_calibration_error`.
-Why:
-    Implements Gencer (2026) calibration diagnostics without test-fold fitting leakage.
+    Computes Brier score, Cox calibration slope/intercept, equal-width bin reliability diagrams,
+    and documented ECE diagnostics without test-fold fitting leakage.
 """
 
 from src.models.calibration_and_dca import (

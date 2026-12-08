@@ -1,0 +1,813 @@
+{
+  "heart_failure": {
+    "dataset_key": "heart_failure",
+    "selection": {
+      "rule": "Simplest model whose nested-CV log-loss <= min_log_loss + 1*SE(min_model); ties prefer interpretable (hf_parsimony/lr_l1/cart/ebm) > shallow trees > others.",
+      "best_raw_log_loss_model": "catboost",
+      "best_raw_log_loss": 0.5025,
+      "one_se_cutoff": 0.5122,
+      "candidates_within_one_se": [
+        "rf",
+        "lgbm",
+        "catboost"
+      ],
+      "selected_model_key": "rf",
+      "selected_log_loss": 0.5043,
+      "selected_roc_auc": 0.7973
+    },
+    "models": {
+      "dummy": {
+        "nested_cv_log_loss_mean": 0.6277,
+        "nested_cv_log_loss_se": 0.001,
+        "nested_cv_roc_auc_mean": 0.5,
+        "pooled_auprc": 0.322,
+        "pooled_brier": 0.218,
+        "pooled_ece": 0.0,
+        "roc_auc_95ci": [
+          0.4185,
+          0.5613
+        ],
+        "f2_threshold": 0.05,
+        "f2_score": 0.7028,
+        "sens90_threshold": 0.31,
+        "sens90_spec": 0.0,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "hf_parsimony": {
+        "nested_cv_log_loss_mean": 0.5515,
+        "nested_cv_log_loss_se": 0.0087,
+        "nested_cv_roc_auc_mean": 0.7585,
+        "pooled_auprc": 0.61,
+        "pooled_brier": 0.1818,
+        "pooled_ece": 0.1015,
+        "roc_auc_95ci": [
+          0.6915,
+          0.8179
+        ],
+        "f2_threshold": 0.1,
+        "f2_score": 0.7154,
+        "sens90_threshold": 0.16,
+        "sens90_spec": 0.1724,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "lr_l1": {
+        "nested_cv_log_loss_mean": 0.529,
+        "nested_cv_log_loss_se": 0.0088,
+        "nested_cv_roc_auc_mean": 0.7707,
+        "pooled_auprc": 0.607,
+        "pooled_brier": 0.1744,
+        "pooled_ece": 0.0219,
+        "roc_auc_95ci": [
+          0.7078,
+          0.8223
+        ],
+        "f2_threshold": 0.18,
+        "f2_score": 0.7466,
+        "sens90_threshold": 0.18,
+        "sens90_spec": 0.3941,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "cart": {
+        "nested_cv_log_loss_mean": 0.5264,
+        "nested_cv_log_loss_se": 0.0078,
+        "nested_cv_roc_auc_mean": 0.7451,
+        "pooled_auprc": 0.5553,
+        "pooled_brier": 0.1705,
+        "pooled_ece": 0.0702,
+        "roc_auc_95ci": [
+          0.6579,
+          0.792
+        ],
+        "f2_threshold": 0.05,
+        "f2_score": 0.7028,
+        "sens90_threshold": 0.18,
+        "sens90_spec": 0.0542,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "ebm": {
+        "nested_cv_log_loss_mean": 0.5298,
+        "nested_cv_log_loss_se": 0.0115,
+        "nested_cv_roc_auc_mean": 0.7858,
+        "pooled_auprc": 0.6302,
+        "pooled_brier": 0.1701,
+        "pooled_ece": 0.0607,
+        "roc_auc_95ci": [
+          0.7264,
+          0.8393
+        ],
+        "f2_threshold": 0.23,
+        "f2_score": 0.7401,
+        "sens90_threshold": 0.18,
+        "sens90_spec": 0.3399,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "rf": {
+        "nested_cv_log_loss_mean": 0.5043,
+        "nested_cv_log_loss_se": 0.0103,
+        "nested_cv_roc_auc_mean": 0.7973,
+        "pooled_auprc": 0.6612,
+        "pooled_brier": 0.1639,
+        "pooled_ece": 0.0794,
+        "roc_auc_95ci": [
+          0.7356,
+          0.8473
+        ],
+        "f2_threshold": 0.27,
+        "f2_score": 0.7596,
+        "sens90_threshold": 0.15,
+        "sens90_spec": 0.3941,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "lgbm": {
+        "nested_cv_log_loss_mean": 0.5103,
+        "nested_cv_log_loss_se": 0.0083,
+        "nested_cv_roc_auc_mean": 0.7898,
+        "pooled_auprc": 0.6503,
+        "pooled_brier": 0.165,
+        "pooled_ece": 0.0525,
+        "roc_auc_95ci": [
+          0.722,
+          0.8404
+        ],
+        "f2_threshold": 0.2,
+        "f2_score": 0.7464,
+        "sens90_threshold": 0.15,
+        "sens90_spec": 0.3103,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "xgb": {
+        "nested_cv_log_loss_mean": 0.5148,
+        "nested_cv_log_loss_se": 0.0098,
+        "nested_cv_roc_auc_mean": 0.7833,
+        "pooled_auprc": 0.6361,
+        "pooled_brier": 0.167,
+        "pooled_ece": 0.0569,
+        "roc_auc_95ci": [
+          0.7169,
+          0.8357
+        ],
+        "f2_threshold": 0.26,
+        "f2_score": 0.7429,
+        "sens90_threshold": 0.14,
+        "sens90_spec": 0.2857,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "catboost": {
+        "nested_cv_log_loss_mean": 0.5025,
+        "nested_cv_log_loss_se": 0.0097,
+        "nested_cv_roc_auc_mean": 0.7997,
+        "pooled_auprc": 0.6537,
+        "pooled_brier": 0.1626,
+        "pooled_ece": 0.0845,
+        "roc_auc_95ci": [
+          0.7335,
+          0.848
+        ],
+        "f2_threshold": 0.27,
+        "f2_score": 0.7573,
+        "sens90_threshold": 0.14,
+        "sens90_spec": 0.4089,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "mlp": {
+        "nested_cv_log_loss_mean": 0.6143,
+        "nested_cv_log_loss_se": 0.0077,
+        "nested_cv_roc_auc_mean": 0.5907,
+        "pooled_auprc": 0.5206,
+        "pooled_brier": 0.2071,
+        "pooled_ece": 0.0603,
+        "roc_auc_95ci": [
+          0.6299,
+          0.7549
+        ],
+        "f2_threshold": 0.24,
+        "f2_score": 0.7154,
+        "sens90_threshold": 0.28,
+        "sens90_spec": 0.2315,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      }
+    }
+  },
+  "diabetes_early": {
+    "dataset_key": "diabetes_early",
+    "selection": {
+      "rule": "Simplest model whose nested-CV log-loss <= min_log_loss + 1*SE(min_model); ties prefer interpretable (hf_parsimony/lr_l1/cart/ebm) > shallow trees > others.",
+      "best_raw_log_loss_model": "catboost",
+      "best_raw_log_loss": 0.2214,
+      "one_se_cutoff": 0.2383,
+      "candidates_within_one_se": [
+        "catboost"
+      ],
+      "selected_model_key": "catboost",
+      "selected_log_loss": 0.2214,
+      "selected_roc_auc": 0.9708
+    },
+    "models": {
+      "dummy": {
+        "nested_cv_log_loss_mean": 0.6663,
+        "nested_cv_log_loss_se": 0.0,
+        "nested_cv_roc_auc_mean": 0.5,
+        "pooled_auprc": 0.6154,
+        "pooled_brier": 0.2367,
+        "pooled_ece": 0.0,
+        "roc_auc_95ci": [
+          0.5,
+          0.5
+        ],
+        "f2_threshold": 0.05,
+        "f2_score": 0.8889,
+        "sens90_threshold": 0.61,
+        "sens90_spec": 0.0,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "lr_l1": {
+        "nested_cv_log_loss_mean": 0.2624,
+        "nested_cv_log_loss_se": 0.0179,
+        "nested_cv_roc_auc_mean": 0.9601,
+        "pooled_auprc": 0.9748,
+        "pooled_brier": 0.0811,
+        "pooled_ece": 0.0404,
+        "roc_auc_95ci": [
+          0.9392,
+          0.9703
+        ],
+        "f2_threshold": 0.21,
+        "f2_score": 0.9479,
+        "sens90_threshold": 0.55,
+        "sens90_spec": 0.86,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "cart": {
+        "nested_cv_log_loss_mean": 0.377,
+        "nested_cv_log_loss_se": 0.0216,
+        "nested_cv_roc_auc_mean": 0.9266,
+        "pooled_auprc": 0.9254,
+        "pooled_brier": 0.1026,
+        "pooled_ece": 0.1063,
+        "roc_auc_95ci": [
+          0.9059,
+          0.9577
+        ],
+        "f2_threshold": 0.29,
+        "f2_score": 0.947,
+        "sens90_threshold": 0.49,
+        "sens90_spec": 0.825,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "ebm": {
+        "nested_cv_log_loss_mean": 0.2726,
+        "nested_cv_log_loss_se": 0.0133,
+        "nested_cv_roc_auc_mean": 0.9603,
+        "pooled_auprc": 0.981,
+        "pooled_brier": 0.0761,
+        "pooled_ece": 0.071,
+        "roc_auc_95ci": [
+          0.9516,
+          0.9783
+        ],
+        "f2_threshold": 0.29,
+        "f2_score": 0.9519,
+        "sens90_threshold": 0.46,
+        "sens90_spec": 0.875,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "rf": {
+        "nested_cv_log_loss_mean": 0.2384,
+        "nested_cv_log_loss_se": 0.0206,
+        "nested_cv_roc_auc_mean": 0.9676,
+        "pooled_auprc": 0.9798,
+        "pooled_brier": 0.0695,
+        "pooled_ece": 0.0374,
+        "roc_auc_95ci": [
+          0.949,
+          0.978
+        ],
+        "f2_threshold": 0.21,
+        "f2_score": 0.9586,
+        "sens90_threshold": 0.63,
+        "sens90_spec": 0.895,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "lgbm": {
+        "nested_cv_log_loss_mean": 0.2638,
+        "nested_cv_log_loss_se": 0.018,
+        "nested_cv_roc_auc_mean": 0.9612,
+        "pooled_auprc": 0.9764,
+        "pooled_brier": 0.0761,
+        "pooled_ece": 0.0643,
+        "roc_auc_95ci": [
+          0.9449,
+          0.9742
+        ],
+        "f2_threshold": 0.39,
+        "f2_score": 0.9502,
+        "sens90_threshold": 0.54,
+        "sens90_spec": 0.845,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "xgb": {
+        "nested_cv_log_loss_mean": 0.2505,
+        "nested_cv_log_loss_se": 0.0202,
+        "nested_cv_roc_auc_mean": 0.9638,
+        "pooled_auprc": 0.9793,
+        "pooled_brier": 0.0706,
+        "pooled_ece": 0.0496,
+        "roc_auc_95ci": [
+          0.9506,
+          0.9775
+        ],
+        "f2_threshold": 0.3,
+        "f2_score": 0.9503,
+        "sens90_threshold": 0.61,
+        "sens90_spec": 0.91,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "catboost": {
+        "nested_cv_log_loss_mean": 0.2214,
+        "nested_cv_log_loss_se": 0.0169,
+        "nested_cv_roc_auc_mean": 0.9708,
+        "pooled_auprc": 0.9841,
+        "pooled_brier": 0.064,
+        "pooled_ece": 0.0596,
+        "roc_auc_95ci": [
+          0.959,
+          0.9823
+        ],
+        "f2_threshold": 0.25,
+        "f2_score": 0.9544,
+        "sens90_threshold": 0.67,
+        "sens90_spec": 0.955,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "mlp": {
+        "nested_cv_log_loss_mean": 0.3632,
+        "nested_cv_log_loss_se": 0.0334,
+        "nested_cv_roc_auc_mean": 0.9243,
+        "pooled_auprc": 0.9708,
+        "pooled_brier": 0.0908,
+        "pooled_ece": 0.0731,
+        "roc_auc_95ci": [
+          0.93,
+          0.965
+        ],
+        "f2_threshold": 0.37,
+        "f2_score": 0.9287,
+        "sens90_threshold": 0.47,
+        "sens90_spec": 0.835,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      }
+    }
+  },
+  "ckd": {
+    "dataset_key": "ckd",
+    "selection": {
+      "rule": "Simplest model whose nested-CV log-loss <= min_log_loss + 1*SE(min_model); ties prefer interpretable (hf_parsimony/lr_l1/cart/ebm) > shallow trees > others.",
+      "best_raw_log_loss_model": "lr_l1",
+      "best_raw_log_loss": 0.0058,
+      "one_se_cutoff": 0.0081,
+      "candidates_within_one_se": [
+        "lr_l1"
+      ],
+      "selected_model_key": "lr_l1",
+      "selected_log_loss": 0.0058,
+      "selected_roc_auc": 1.0
+    },
+    "models": {
+      "dummy": {
+        "nested_cv_log_loss_mean": 0.6616,
+        "nested_cv_log_loss_se": 0.0,
+        "nested_cv_roc_auc_mean": 0.5,
+        "pooled_auprc": 0.625,
+        "pooled_brier": 0.2344,
+        "pooled_ece": 0.0,
+        "roc_auc_95ci": [
+          0.5,
+          0.5
+        ],
+        "f2_threshold": 0.05,
+        "f2_score": 0.8929,
+        "sens90_threshold": 0.62,
+        "sens90_spec": 0.0,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "lr_l1": {
+        "nested_cv_log_loss_mean": 0.0058,
+        "nested_cv_log_loss_se": 0.0023,
+        "nested_cv_roc_auc_mean": 1.0,
+        "pooled_auprc": 1.0,
+        "pooled_brier": 0.001,
+        "pooled_ece": 0.0036,
+        "roc_auc_95ci": [
+          1.0,
+          1.0
+        ],
+        "f2_threshold": 0.13,
+        "f2_score": 1.0,
+        "sens90_threshold": 0.95,
+        "sens90_spec": 1.0,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "cart": {
+        "nested_cv_log_loss_mean": 0.168,
+        "nested_cv_log_loss_se": 0.0168,
+        "nested_cv_roc_auc_mean": 0.9767,
+        "pooled_auprc": 0.9919,
+        "pooled_brier": 0.0305,
+        "pooled_ece": 0.0626,
+        "roc_auc_95ci": [
+          0.9695,
+          0.9951
+        ],
+        "f2_threshold": 0.36,
+        "f2_score": 0.9833,
+        "sens90_threshold": 0.81,
+        "sens90_spec": 0.9733,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "ebm": {
+        "nested_cv_log_loss_mean": 0.0245,
+        "nested_cv_log_loss_se": 0.0093,
+        "nested_cv_roc_auc_mean": 1.0,
+        "pooled_auprc": 1.0,
+        "pooled_brier": 0.0028,
+        "pooled_ece": 0.006,
+        "roc_auc_95ci": [
+          0.9998,
+          1.0
+        ],
+        "f2_threshold": 0.1,
+        "f2_score": 0.9992,
+        "sens90_threshold": 0.95,
+        "sens90_spec": 1.0,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "rf": {
+        "nested_cv_log_loss_mean": 0.0175,
+        "nested_cv_log_loss_se": 0.004,
+        "nested_cv_roc_auc_mean": 0.9999,
+        "pooled_auprc": 1.0,
+        "pooled_brier": 0.0044,
+        "pooled_ece": 0.0042,
+        "roc_auc_95ci": [
+          0.9998,
+          1.0
+        ],
+        "f2_threshold": 0.25,
+        "f2_score": 0.9984,
+        "sens90_threshold": 0.95,
+        "sens90_spec": 1.0,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "lgbm": {
+        "nested_cv_log_loss_mean": 0.0304,
+        "nested_cv_log_loss_se": 0.0105,
+        "nested_cv_roc_auc_mean": 0.9991,
+        "pooled_auprc": 0.9998,
+        "pooled_brier": 0.0035,
+        "pooled_ece": 0.006,
+        "roc_auc_95ci": [
+          0.999,
+          1.0
+        ],
+        "f2_threshold": 0.41,
+        "f2_score": 0.9968,
+        "sens90_threshold": 0.95,
+        "sens90_spec": 1.0,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "xgb": {
+        "nested_cv_log_loss_mean": 0.0258,
+        "nested_cv_log_loss_se": 0.0054,
+        "nested_cv_roc_auc_mean": 0.9995,
+        "pooled_auprc": 0.9998,
+        "pooled_brier": 0.0065,
+        "pooled_ece": 0.0115,
+        "roc_auc_95ci": [
+          0.9989,
+          1.0
+        ],
+        "f2_threshold": 0.06,
+        "f2_score": 0.9944,
+        "sens90_threshold": 0.95,
+        "sens90_spec": 1.0,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "catboost": {
+        "nested_cv_log_loss_mean": 0.031,
+        "nested_cv_log_loss_se": 0.0114,
+        "nested_cv_roc_auc_mean": 0.9991,
+        "pooled_auprc": 0.9997,
+        "pooled_brier": 0.0038,
+        "pooled_ece": 0.0066,
+        "roc_auc_95ci": [
+          0.9983,
+          1.0
+        ],
+        "f2_threshold": 0.37,
+        "f2_score": 0.9968,
+        "sens90_threshold": 0.95,
+        "sens90_spec": 1.0,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "mlp": {
+        "nested_cv_log_loss_mean": 0.3499,
+        "nested_cv_log_loss_se": 0.0892,
+        "nested_cv_roc_auc_mean": 0.9145,
+        "pooled_auprc": 0.9943,
+        "pooled_brier": 0.0579,
+        "pooled_ece": 0.1356,
+        "roc_auc_95ci": [
+          0.9838,
+          0.9965
+        ],
+        "f2_threshold": 0.45,
+        "f2_score": 0.9835,
+        "sens90_threshold": 0.7,
+        "sens90_spec": 0.9667,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      }
+    }
+  },
+  "ed_triage": {
+    "dataset_key": "ed_triage",
+    "selection": {
+      "rule": "Simplest model whose nested-CV log-loss <= min_log_loss + 1*SE(min_model); ties prefer interpretable (hf_parsimony/lr_l1/cart/ebm) > shallow trees > others.",
+      "best_raw_log_loss_model": "xgb",
+      "best_raw_log_loss": 0.4233,
+      "one_se_cutoff": 0.432,
+      "candidates_within_one_se": [
+        "lgbm",
+        "xgb"
+      ],
+      "selected_model_key": "xgb",
+      "selected_log_loss": 0.4233,
+      "selected_roc_auc": 0.8913
+    },
+    "models": {
+      "dummy": {
+        "nested_cv_log_loss_mean": 0.6864,
+        "nested_cv_log_loss_se": 0.0001,
+        "nested_cv_roc_auc_mean": 0.5,
+        "pooled_auprc": 0.5596,
+        "pooled_brier": 0.2467,
+        "pooled_ece": 0.0,
+        "roc_auc_95ci": [
+          0.4814,
+          0.5183
+        ],
+        "f2_threshold": 0.05,
+        "f2_score": 0.8632,
+        "sens90_threshold": 0.55,
+        "sens90_spec": 0.0,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "lr_l1": {
+        "nested_cv_log_loss_mean": 0.5812,
+        "nested_cv_log_loss_se": 0.0078,
+        "nested_cv_roc_auc_mean": 0.7609,
+        "pooled_auprc": 0.7931,
+        "pooled_brier": 0.1967,
+        "pooled_ece": 0.0414,
+        "roc_auc_95ci": [
+          0.7494,
+          0.7792
+        ],
+        "f2_threshold": 0.12,
+        "f2_score": 0.8665,
+        "sens90_threshold": 0.38,
+        "sens90_spec": 0.3652,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "cart": {
+        "nested_cv_log_loss_mean": 0.6307,
+        "nested_cv_log_loss_se": 0.006,
+        "nested_cv_roc_auc_mean": 0.6976,
+        "pooled_auprc": 0.7985,
+        "pooled_brier": 0.2133,
+        "pooled_ece": 0.1069,
+        "roc_auc_95ci": [
+          0.7497,
+          0.7797
+        ],
+        "f2_threshold": 0.38,
+        "f2_score": 0.8656,
+        "sens90_threshold": 0.48,
+        "sens90_spec": 0.3765,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "ebm": {
+        "nested_cv_log_loss_mean": 0.5604,
+        "nested_cv_log_loss_se": 0.0071,
+        "nested_cv_roc_auc_mean": 0.784,
+        "pooled_auprc": 0.8246,
+        "pooled_brier": 0.1872,
+        "pooled_ece": 0.0444,
+        "roc_auc_95ci": [
+          0.7759,
+          0.8034
+        ],
+        "f2_threshold": 0.27,
+        "f2_score": 0.8668,
+        "sens90_threshold": 0.41,
+        "sens90_spec": 0.4391,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "rf": {
+        "nested_cv_log_loss_mean": 0.5371,
+        "nested_cv_log_loss_se": 0.0076,
+        "nested_cv_roc_auc_mean": 0.8117,
+        "pooled_auprc": 0.8487,
+        "pooled_brier": 0.1766,
+        "pooled_ece": 0.064,
+        "roc_auc_95ci": [
+          0.8041,
+          0.8309
+        ],
+        "f2_threshold": 0.29,
+        "f2_score": 0.8769,
+        "sens90_threshold": 0.42,
+        "sens90_spec": 0.4799,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "lgbm": {
+        "nested_cv_log_loss_mean": 0.4295,
+        "nested_cv_log_loss_se": 0.0087,
+        "nested_cv_roc_auc_mean": 0.887,
+        "pooled_auprc": 0.922,
+        "pooled_brier": 0.1316,
+        "pooled_ece": 0.0493,
+        "roc_auc_95ci": [
+          0.8887,
+          0.9069
+        ],
+        "f2_threshold": 0.27,
+        "f2_score": 0.894,
+        "sens90_threshold": 0.43,
+        "sens90_spec": 0.7021,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "xgb": {
+        "nested_cv_log_loss_mean": 0.4233,
+        "nested_cv_log_loss_se": 0.0087,
+        "nested_cv_roc_auc_mean": 0.8913,
+        "pooled_auprc": 0.9235,
+        "pooled_brier": 0.1293,
+        "pooled_ece": 0.0581,
+        "roc_auc_95ci": [
+          0.8915,
+          0.9097
+        ],
+        "f2_threshold": 0.23,
+        "f2_score": 0.8949,
+        "sens90_threshold": 0.43,
+        "sens90_spec": 0.7128,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "catboost": {
+        "nested_cv_log_loss_mean": 0.4579,
+        "nested_cv_log_loss_se": 0.0111,
+        "nested_cv_roc_auc_mean": 0.8653,
+        "pooled_auprc": 0.9065,
+        "pooled_brier": 0.1433,
+        "pooled_ece": 0.0447,
+        "roc_auc_95ci": [
+          0.8678,
+          0.888
+        ],
+        "f2_threshold": 0.31,
+        "f2_score": 0.8916,
+        "sens90_threshold": 0.39,
+        "sens90_spec": 0.633,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      },
+      "mlp": {
+        "nested_cv_log_loss_mean": 0.4791,
+        "nested_cv_log_loss_se": 0.0127,
+        "nested_cv_roc_auc_mean": 0.857,
+        "pooled_auprc": 0.9025,
+        "pooled_brier": 0.1464,
+        "pooled_ece": 0.0559,
+        "roc_auc_95ci": [
+          0.8618,
+          0.8832
+        ],
+        "f2_threshold": 0.28,
+        "f2_score": 0.8815,
+        "sens90_threshold": 0.4,
+        "sens90_spec": 0.646,
+        "dca_range": [
+          0.2,
+          0.5
+        ]
+      }
+    }
+  }
+}

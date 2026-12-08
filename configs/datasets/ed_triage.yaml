@@ -27,6 +27,15 @@ preprocessing:
   filter_high_missing: true
   max_missing_fraction: 0.25
   add_missing_indicator: true
+  winsorize_iqr_k: 1.5
+  winsor_disabled_columns:
+    - "pain_score"  # Discrete bounded 0-10 clinical scale
+  clinical_derived_enabled: true  # Shock index, pulse pressure, MAP derived from vitals
+
+dca_clinical_range:
+  min_threshold: 0.05
+  max_threshold: 0.40
+  rationale: "ESI Level 1-2 acute triage flagging where missed unstable visits outweigh brief nurse re-checks."
 
 model_spec:
   selected_family: "LightGBM"

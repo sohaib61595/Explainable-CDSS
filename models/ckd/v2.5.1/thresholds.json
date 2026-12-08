@@ -1,0 +1,48 @@
+{
+  "f2_optimal": {
+    "threshold": 0.13,
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "ppv": 1.0,
+    "npv": 1.0,
+    "f2_score": 1.0,
+    "confusion_matrix": {
+      "tn": 150,
+      "fp": 0,
+      "fn": 0,
+      "tp": 250
+    }
+  },
+  "fixed_sensitivity_90": {
+    "threshold": 0.95,
+    "sensitivity": 0.988,
+    "specificity": 1.0,
+    "ppv": 1.0,
+    "npv": 0.9804,
+    "f2_score": 0.9904,
+    "confusion_matrix": {
+      "tn": 150,
+      "fp": 0,
+      "fn": 3,
+      "tp": 247
+    },
+    "target_sensitivity_met": true
+  },
+  "dca_optimal_range": {
+    "threshold": 0.13,
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "ppv": 1.0,
+    "npv": 1.0,
+    "f2_score": 1.0,
+    "confusion_matrix": {
+      "tn": 150,
+      "fp": 0,
+      "fn": 0,
+      "tp": 250
+    },
+    "optimal_range_min": 0.2,
+    "optimal_range_max": 0.5,
+    "superior_threshold_count": 0
+  }
+}

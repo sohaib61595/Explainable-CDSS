@@ -25,6 +25,16 @@ preprocessing:
   filter_high_missing: false
   max_missing_fraction: 0.25
   add_missing_indicator: false
+  winsorize_iqr_k: 1.5
+  winsor_disabled_columns:
+    - "creatinine_phosphokinase"  # Acute myocardial extremes clinically meaningful
+    - "serum_creatinine"          # Severe acute/chronic renal injury extremes clinically meaningful
+  clinical_derived_enabled: true  # age + sex + serum_creatinine all present -> eGFR allowed
+
+dca_clinical_range:
+  min_threshold: 0.10
+  max_threshold: 0.50
+  rationale: "Decision range for outpatient heart-failure echocardiography referral & intensified follow-up."
 
 model_spec:
   selected_family: "CatBoost"

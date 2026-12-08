@@ -17,7 +17,7 @@ from src.core.adapter import ConfigDrivenDiseaseAdapter
 
 
 class FeatureSpec(BaseModel):
-    """Unified predictor contract (`§6 P2`)."""
+    """Unified predictor contract (`§6 P2`, extended with P4 winsorization policy)."""
 
     name: str
     label_en: str
@@ -30,6 +30,8 @@ class FeatureSpec(BaseModel):
     clinical_direction: str = "unspecified"
     group: str = "clinical"
     required_for_inference: bool = False
+    winsorize: bool = True
+    feature_role: str = "numeric"
     deny_reason: Optional[str] = None
 
 
@@ -56,11 +58,21 @@ def build_feature_specs(adapter: ConfigDrivenDiseaseAdapter) -> List[FeatureSpec
     """
     exp_map = {e.feature: e.expected_direction for e in adapter.clinical_expectations}
     meta_by_col = {f.canonical_field: f for f in adapter.input_form_metadata}
+    disabled_winsor = {
+        str(c).lower() for c in adapter.cfg.get("preprocessing", {}).get("winsor_disabled_columns", [])
+    }
     specs: List[FeatureSpec] = []
 
     X_df, _ = adapter.load_and_prepare()
     for col in X_df.columns:
         ui = meta_by_col.get(col)
+        uniq_vals = set(pd.to_numeric(X_df[col], errors="coerce").dropna().unique().tolist())
+        is_binary = len(uniq_vals) <= 2 and uniq_vals.issubset({0.0, 1.0})
+        role = (
+            "binary"
+            if (ui and ui.field_type == "binary") or is_binary
+            else ("categorical" if (ui and ui.field_type == "category") else "numeric")
+        )
         specs.append(
             FeatureSpec(
                 name=col,
@@ -74,6 +86,8 @@ def build_feature_specs(adapter: ConfigDrivenDiseaseAdapter) -> List[FeatureSpec
                 clinical_direction=exp_map.get(col, "unspecified"),
                 group=ui.group if ui else "labs",
                 required_for_inference=bool(ui is not None),
+                winsorize=(role == "numeric") and (col.lower() not in disabled_winsor),
+                feature_role=role,
                 deny_reason=None,
             )
         )

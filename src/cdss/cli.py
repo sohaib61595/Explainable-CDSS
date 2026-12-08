@@ -74,14 +74,17 @@ def run_cli(argv: Optional[List[str]] = None) -> int:
         return 0
 
     if args.command == "data":
+        from cdss.data.leakage_audit import run_all_leakage_audits
         from src.data.profiling import run_profiling
 
         run_profiling()
+        run_all_leakage_audits()
         return 0
     if args.command == "train":
-        from cdss.models.train import train_all_models
+        from cdss.models.train import run_p5_training, train_all_models
 
         train_all_models()
+        run_p5_training()
         return 0
     if args.command == "explain":
         from cdss.models.train import run_plug_in_audits
@@ -89,17 +92,21 @@ def run_cli(argv: Optional[List[str]] = None) -> int:
         run_plug_in_audits()
         return 0
     if args.command == "evaluate":
+        from cdss.eval.ablations import run_all_p6_ablations
+        from cdss.eval.reporting import export_all_p5_p6_tables_and_figures
         from src.models.ed_triage_audit import run_ed_triage_audit
         from src.models.section3_ablations import run_all_section3_ablations
 
         run_all_section3_ablations()
         run_ed_triage_audit()
+        run_all_p6_ablations()
+        export_all_p5_p6_tables_and_figures()
         return 0
     if args.command == "report":
-        from cdss.eval.reporting import export_summary_metrics_csv
+        from cdss.eval.reporting import export_all_p5_p6_tables_and_figures
 
-        path = export_summary_metrics_csv()
-        print(f"Exported {path}")
+        outs = export_all_p5_p6_tables_and_figures()
+        print(f"Exported {len(outs)} report tables/figures")
         return 0
     if args.command == "app":
         print(

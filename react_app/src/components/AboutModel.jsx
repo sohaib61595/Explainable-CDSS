@@ -86,7 +86,7 @@ export default function AboutModel() {
   return (
     <div className="flex flex-col gap-6 w-full">
       {/* Header */}
-      <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs flex flex-wrap items-center justify-between gap-4">
+      <div className="cdss-page-header">
         <div>
           <div className="flex items-center gap-2">
             <Award className="w-5 h-5 text-primary" />
@@ -101,7 +101,7 @@ export default function AboutModel() {
 
         <button
           onClick={loadData}
-          className="flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container-low hover:bg-surface-container text-primary border border-outline-variant text-xs font-semibold"
+          className="cdss-btn-secondary text-primary shrink-0"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
           <span>Refresh Live Artifacts</span>
@@ -111,7 +111,7 @@ export default function AboutModel() {
       {/* Top Row: AI Care Label (L8) + Governance ER/SR Proxies (L7) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* AI Care Label (Schwarz 2025) */}
-        <div className="lg:col-span-7 bg-white p-5 rounded-lg border-2 border-on-surface shadow-xs text-xs">
+        <div className="lg:col-span-7 bg-white p-5 rounded-lg border-2 border-on-surface shadow-sm text-xs">
           <div className="border-b-4 border-on-surface pb-2 mb-3 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-extrabold tracking-tight uppercase">AI Model Care Label (L8)</h2>
@@ -152,13 +152,13 @@ export default function AboutModel() {
         </div>
 
         {/* L7 Governance Proxies Card */}
-        <div className="lg:col-span-5 bg-white p-5 rounded-lg border border-outline-variant shadow-xs flex flex-col justify-between text-xs">
+        <div className="lg:col-span-5 cdss-card flex flex-col justify-between text-xs">
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-outline mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-outline pb-3 mb-4 border-b border-outline-variant">
               Engineered Requirements Proxies (L7: Nazar 2026)
             </h3>
-            <div className="grid grid-cols-2 gap-3 mb-4">
-              <div className="p-3 rounded bg-primary/5 border border-primary/30">
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              <div className="p-3.5 rounded-md bg-primary/5 border border-primary/30">
                 <div className="text-[11px] text-on-surface-variant">Explainability Rate (ER)</div>
                 <div className="text-2xl font-mono font-bold text-primary mt-1">
                   {gov.explainability_rate_proxy ? `${Math.round(gov.explainability_rate_proxy * 100)}%` : "N/A"}
@@ -167,7 +167,7 @@ export default function AboutModel() {
                   SHAP + LIME/EBM + Surrogate Fidelity + Evidence
                 </div>
               </div>
-              <div className="p-3 rounded bg-emerald-50 border border-emerald-300">
+              <div className="p-3.5 rounded-md bg-emerald-50 border border-emerald-300">
                 <div className="text-[11px] text-on-surface-variant">Security / Privacy Rate (SR)</div>
                 <div className="text-2xl font-mono font-bold text-emerald-800 mt-1">
                   {gov.security_rate_proxy ? `${Math.round(gov.security_rate_proxy * 100)}%` : "N/A"}
@@ -179,31 +179,32 @@ export default function AboutModel() {
             </div>
           </div>
 
-          <div className="p-3 rounded bg-surface-container-low border border-outline-variant text-[11px] text-on-surface-variant leading-relaxed">
+          <div className="cdss-tile text-[11px] text-on-surface-variant leading-relaxed">
             <strong>Live Probe Results:</strong> PII redaction scan passed (<code>{String(gov?.sr_breakdown?.aspect_pii_redaction_pass)}</code>), SHA-256 tamper probe passed (<code>{String(gov?.sr_breakdown?.sha256_tamper_detection_pass)}</code>), mean surrogate rule fidelity <code>{gov?.er_breakdown?.mean_surrogate_rule_fidelity ?? "N/A"}</code>.
           </div>
         </div>
       </div>
 
       {/* L9 FIXAIH Six-Guideline Checklist */}
-      <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
-        <div className="flex items-center gap-2 mb-3 pb-2 border-b border-outline-variant">
-          <ShieldCheck className="w-4 h-4 text-primary" />
-          <h2 className="text-sm font-bold text-on-surface">
-            FIXAIH Six-Guideline Interpretability &amp; Governance Checklist (L9: Alghamdi 2025)
-          </h2>
+      <div className="cdss-card">
+        <div className="cdss-section-header">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-primary" />
+            <h2 className="text-sm font-bold text-on-surface">
+              FIXAIH Six-Guideline Interpretability &amp; Governance Checklist (L9: Alghamdi 2025)
+            </h2>
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
           {fixaihChecklist.map((item, idx) => (
-            <div key={idx} className="p-3 rounded bg-surface-container-low border border-outline-variant">
-              <div className="flex items-center justify-between gap-2 mb-1">
+            <div key={idx} className="cdss-tile">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
                 <span className="font-bold text-on-surface">{item.pillar}</span>
                 <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                    item.status === "VERIFIED"
+                  className={`text-[10px] font-bold px-2 py-0.5 rounded ${item.status === "VERIFIED"
                       ? "bg-emerald-100 text-emerald-800"
                       : "bg-amber-100 text-amber-800"
-                  }`}
+                    }`}
                 >
                   {item.status}
                 </span>
@@ -215,21 +216,21 @@ export default function AboutModel() {
       </div>
 
       {/* Disjoint-Cohort Architecture Disclosure (§2.1 #4) & Provenance Caveat (§3) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-        <div className="bg-primary/5 border border-primary/30 rounded-lg p-4 flex items-start gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
+        <div className="bg-primary/5 border border-primary/30 rounded-lg p-5 flex items-start gap-3">
           <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" />
           <div className="text-on-surface-variant leading-relaxed">
-            <strong className="text-primary block mb-0.5 uppercase tracking-wide text-[11px]">
+            <strong className="text-primary block mb-1 uppercase tracking-wide text-[11px]">
               Modular Plug-In Architecture (§2.1 #4 &amp; §2.2)
             </strong>
             {info?.disjoint_cohorts_disclosure ||
               "Independent per-disease cohorts with zero shared patients across conditions. Adding a disease requires only a new YAML spec + DatasetAdapter."}
           </div>
         </div>
-        <div className="bg-amber-50 border border-amber-300 rounded-lg p-4 flex items-start gap-3">
+        <div className="bg-amber-50 border border-amber-300 rounded-lg p-5 flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
           <div className="text-amber-950 leading-relaxed">
-            <strong className="text-amber-900 block mb-0.5 uppercase tracking-wide text-[11px]">
+            <strong className="text-amber-900 block mb-1 uppercase tracking-wide text-[11px]">
               Geographic Provenance Caveat (§3)
             </strong>
             {info?.provenance_caveat ||
@@ -239,21 +240,20 @@ export default function AboutModel() {
       </div>
 
       {/* Dataset Selector Tabs for Deep-Dive Audit */}
-      <div className="bg-white p-5 rounded-lg border border-outline-variant shadow-xs flex flex-col gap-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant">
+      <div className="cdss-card flex flex-col gap-5">
+        <div className="cdss-section-header mb-0">
           <h2 className="text-sm font-bold text-on-surface">
             Per-Condition Model Benchmarks, Calibration, Formal Rules &amp; Stress Audits
           </h2>
-          <div className="flex flex-wrap gap-1.5 text-xs">
+          <div className="flex flex-wrap gap-2 text-xs">
             {tasks.map((t) => (
               <button
                 key={t.id}
                 onClick={() => setActiveTask(t.id)}
-                className={`px-3 py-1.5 rounded font-semibold transition-all ${
-                  activeTask === t.id
-                    ? "bg-primary text-white shadow-xs"
+                className={`h-8 px-3 rounded-md font-semibold transition-all ${activeTask === t.id
+                    ? "bg-primary text-white shadow-sm"
                     : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container"
-                }`}
+                  }`}
               >
                 {t.label}
               </button>
@@ -306,9 +306,9 @@ export default function AboutModel() {
         </div>
 
         {/* Calibration/DCA Plot + Global Beeswarm Plot */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="p-3 rounded bg-surface-container-low border border-outline-variant">
-            <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="cdss-tile">
+            <div className="flex items-center justify-between gap-2 mb-2.5">
               <div className="text-xs font-bold text-on-surface">
                 Calibration Reliability &amp; Decision-Curve Analysis (L4)
               </div>
@@ -328,8 +328,8 @@ export default function AboutModel() {
               className="w-full rounded bg-white border border-outline-variant"
             />
           </div>
-          <div className="p-3 rounded bg-surface-container-low border border-outline-variant">
-            <div className="text-xs font-bold text-on-surface mb-2">
+          <div className="cdss-tile">
+            <div className="text-xs font-bold text-on-surface mb-2.5">
               Global TreeSHAP Beeswarm Attribution (L11)
             </div>
             <img
@@ -341,9 +341,9 @@ export default function AboutModel() {
         </div>
 
         {/* L2 Cross-check + L6 Surrogate Rules + L3 Stress + L8 Noise & Subgroup Bias */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
           {/* L6 Surrogate & L2 Cross-check */}
-          <div className="p-4 rounded bg-surface-container-low border border-outline-variant space-y-2">
+          <div className="cdss-tile space-y-2.5">
             <div className="font-bold text-primary uppercase tracking-wider text-[11px]">
               L6 Surrogate Rule Verification &amp; L2 Explainer Agreement
             </div>
@@ -364,7 +364,7 @@ export default function AboutModel() {
           </div>
 
           {/* L3 MCAR Stress & L8 Noise / Bias */}
-          <div className="p-4 rounded bg-surface-container-low border border-outline-variant space-y-2">
+          <div className="cdss-tile space-y-2.5">
             <div className="font-bold text-tertiary uppercase tracking-wider text-[11px]">
               L3 MCAR Missingness Stress, L8 Noise &amp; Subgroup Bias Audit
             </div>
@@ -387,9 +387,9 @@ export default function AboutModel() {
         </div>
 
         {/* §6 P7.6 Clinical Expectation + §6 P4.5 Too-Good Audit + Optuna Comparison */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs">
           {/* §6 P7.6 Clinical Expectation Sanity Checks */}
-          <div className="p-4 rounded bg-surface-container-low border border-outline-variant space-y-2">
+          <div className="cdss-tile space-y-2.5">
             <div className="font-bold text-primary uppercase tracking-wider text-[11px]">
               Clinical Expectation Audit (§6 P7.6): {clinExp.n_passed ?? 0}/{clinExp.n_expectations_checked ?? 0} PASS
             </div>
@@ -399,11 +399,10 @@ export default function AboutModel() {
                   <div className="flex items-center justify-between gap-1 font-mono">
                     <strong>{chk.feature}</strong>
                     <span
-                      className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                        chk.status === "PASS_MATCHES_CLINICAL_DIRECTION"
+                      className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${chk.status === "PASS_MATCHES_CLINICAL_DIRECTION"
                           ? "bg-emerald-100 text-emerald-800"
                           : "bg-amber-100 text-amber-800"
-                      }`}
+                        }`}
                     >
                       {chk.status === "PASS_MATCHES_CLINICAL_DIRECTION" ? "PASS" : "REVIEW"}
                     </span>
@@ -417,7 +416,7 @@ export default function AboutModel() {
           </div>
 
           {/* §6 P4.5 Too-Good-to-Be-True Audit */}
-          <div className="p-4 rounded bg-surface-container-low border border-outline-variant space-y-2">
+          <div className="cdss-tile space-y-2.5">
             <div className="font-bold text-amber-800 uppercase tracking-wider text-[11px]">
               &ldquo;Too-Good-to-Be-True&rdquo; Audit (§6 P4.5)
             </div>
@@ -445,7 +444,7 @@ export default function AboutModel() {
           </div>
 
           {/* Optuna Inner-CV Tuning Comparison (§2.3) */}
-          <div className="p-4 rounded bg-surface-container-low border border-outline-variant space-y-2">
+          <div className="cdss-tile space-y-2.5">
             <div className="font-bold text-secondary uppercase tracking-wider text-[11px]">
               Optuna Bounded Search Comparison (§2.3)
             </div>
@@ -464,11 +463,11 @@ export default function AboutModel() {
 
         {/* §3 Dataset Traps, Temporal Leakage Demo, GroupKFold, Gender Flag & CKD Ablation */}
         {info?.section3_ablations && (
-          <div className="p-4 rounded bg-surface-container-low border border-outline-variant space-y-3 text-xs">
+          <div className="p-5 rounded-lg bg-surface-container-low border border-outline-variant space-y-3 text-xs">
             <div className="font-bold text-primary uppercase tracking-wider text-[11px]">
               §3 Dataset Trap Audits &amp; Empirical Ablations (Heart Failure, Early Diabetes, CKD)
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 text-[11px]">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 text-[11px]">
               {/* §3.1 Heart Failure */}
               <div className="p-3 rounded bg-white border border-outline-variant space-y-1.5">
                 <div className="font-bold text-on-surface">§3.1 Pakistan Heart Failure (N=299, 96 events)</div>
@@ -509,11 +508,11 @@ export default function AboutModel() {
 
         {/* §3.4 Synthetic ED Audit + §3.5/§3.6 Canonical Schema & MIMIC Boundary */}
         {info?.ed_triage_synthetic_audit && (
-          <div className="p-4 rounded bg-rose-50/60 border border-rose-300 space-y-2 text-xs">
+          <div className="p-5 rounded-lg bg-rose-50/60 border border-rose-300 space-y-3 text-xs">
             <div className="font-bold text-rose-900 uppercase tracking-wider text-[11px]">
               §3.4 ED Triage [SYNTHETIC] Provenance, Lineage GroupKFold &amp; §3.5/§3.6 Schema Integration
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-[11px]">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 text-[11px]">
               <div className="p-3 rounded bg-white border border-rose-200 font-mono space-y-1">
                 <div className="font-sans font-bold text-rose-950">
                   SYNTHETIC Forensics: {info.ed_triage_synthetic_audit.synthetic_provenance.original_mimic_demo_rows_estimate} orig demo rows -&gt; 4,000 rows ({info.ed_triage_synthetic_audit.synthetic_provenance.augmented_unseen_chiefcomplaints_count} unseen CCs; odd RR {info.ed_triage_synthetic_audit.synthetic_provenance.original_odd_resprate_fraction} -&gt; {info.ed_triage_synthetic_audit.synthetic_provenance.augmented_odd_resprate_fraction})

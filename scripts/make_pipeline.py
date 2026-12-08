@@ -36,6 +36,11 @@ REQUIRED_METRICS = [
     "section3_ablations.json",
     "ckd_cleaning_log.json",
     "ed_triage_synthetic_audit.json",
+    "p5_model_selection.json",
+    "p6_ablations.json",
+    "p6_subgroups.json",
+    "p6_learning_curves.json",
+    "p6_model_comparisons.json",
 ]
 
 REQUIRED_DOCS = [
@@ -112,6 +117,7 @@ def main():
                 "src/cdss",
                 "tests/test_cdss_package.py",
                 "tests/test_p0_p3_gates.py",
+                "tests/test_p4_to_p6_gates.py",
             ],
             cwd=BASE_DIR,
         )

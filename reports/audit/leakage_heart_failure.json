@@ -1,0 +1,151 @@
+{
+  "dataset_key": "heart_failure",
+  "seed": 42,
+  "overall_status": "PASS",
+  "denied_leakage_columns_excluded": [
+    "target",
+    "time"
+  ],
+  "winsorization_per_column_decisions": {
+    "age": {
+      "action": "clipped",
+      "k": 1.5,
+      "lower_bound": 22.5,
+      "upper_bound": 98.5
+    },
+    "anaemia": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "creatinine_phosphokinase": {
+      "action": "disabled_clinically_meaningful_extremes"
+    },
+    "diabetes": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "ejection_fraction": {
+      "action": "clipped",
+      "k": 1.5,
+      "lower_bound": 7.5,
+      "upper_bound": 67.5
+    },
+    "high_blood_pressure": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "platelets": {
+      "action": "clipped",
+      "k": 1.5,
+      "lower_bound": 76000.0,
+      "upper_bound": 440000.0
+    },
+    "serum_creatinine": {
+      "action": "disabled_clinically_meaningful_extremes"
+    },
+    "serum_sodium": {
+      "action": "clipped",
+      "k": 1.5,
+      "lower_bound": 125.0,
+      "upper_bound": 149.0
+    },
+    "sex": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "smoking": {
+      "action": "skipped_binary_or_sparse"
+    }
+  },
+  "clinical_derived_columns_added": [
+    "egfr_ckd_epi_2021"
+  ],
+  "univariate_auroc_scan": {
+    "flag_threshold": 0.95,
+    "flagged_features": [],
+    "all_features": [
+      {
+        "feature": "serum_creatinine",
+        "univariate_roc_auc": 0.7281,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "ejection_fraction",
+        "univariate_roc_auc": 0.6761,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "age",
+        "univariate_roc_auc": 0.6346,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "serum_sodium",
+        "univariate_roc_auc": 0.6292,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "high_blood_pressure",
+        "univariate_roc_auc": 0.5406,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "anaemia",
+        "univariate_roc_auc": 0.5351,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "platelets",
+        "univariate_roc_auc": 0.5286,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "creatinine_phosphokinase",
+        "univariate_roc_auc": 0.5146,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "smoking",
+        "univariate_roc_auc": 0.5063,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "sex",
+        "univariate_roc_auc": 0.5022,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "diabetes",
+        "univariate_roc_auc": 0.501,
+        "flagged_gt_095": false
+      }
+    ]
+  },
+  "target_permutation_test": {
+    "n_permutations": 5,
+    "permuted_fold_aucs": [
+      0.551,
+      0.5214,
+      0.4599,
+      0.4735,
+      0.4556
+    ],
+    "mean_permuted_auc": 0.4923,
+    "std_permuted_auc": 0.0375,
+    "ci_95": [
+      0.456,
+      0.548
+    ],
+    "status": "PASS_NULL_CENTERED"
+  },
+  "fit_contamination_probe": {
+    "n_sample_medians_checked": 11,
+    "test_mutation_invariant": true,
+    "train_mutation_sensitive": true,
+    "status": "PASS_ISOLATED"
+  },
+  "duplicate_and_split_probe": {
+    "n_rows": 299,
+    "exact_duplicate_feature_rows": 0,
+    "exact_duplicate_fraction": 0.0,
+    "group_enforced": false,
+    "cross_split_group_straddle_folds": 0,
+    "status": "PASS_ZERO_GROUP_STRADDLE"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "dataset_key": "diabetes_early",
+  "seed": 42,
+  "overall_status": "PASS",
+  "denied_leakage_columns_excluded": [
+    "target"
+  ],
+  "winsorization_per_column_decisions": {
+    "age": {
+      "action": "clipped",
+      "k": 1.5,
+      "lower_bound": 12.0,
+      "upper_bound": 84.0
+    },
+    "gender": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "polyuria": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "polydipsia": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "sudden_weight_loss": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "weakness": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "polyphagia": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "genital_thrush": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "visual_blurring": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "itching": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "irritability": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "delayed_healing": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "partial_paresis": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "muscle_stiffness": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "alopecia": {
+      "action": "skipped_binary_or_sparse"
+    },
+    "obesity": {
+      "action": "skipped_binary_or_sparse"
+    }
+  },
+  "clinical_derived_columns_added": [],
+  "univariate_auroc_scan": {
+    "flag_threshold": 0.95,
+    "flagged_features": [],
+    "all_features": [
+      {
+        "feature": "polyuria",
+        "univariate_roc_auc": 0.8422,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "polydipsia",
+        "univariate_roc_auc": 0.8316,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "gender",
+        "univariate_roc_auc": 0.7228,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "sudden_weight_loss",
+        "univariate_roc_auc": 0.7212,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "partial_paresis",
+        "univariate_roc_auc": 0.72,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "polyphagia",
+        "univariate_roc_auc": 0.6753,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "irritability",
+        "univariate_roc_auc": 0.6319,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "alopecia",
+        "univariate_roc_auc": 0.6306,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "visual_blurring",
+        "univariate_roc_auc": 0.6284,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "weakness",
+        "univariate_roc_auc": 0.6231,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "age",
+        "univariate_roc_auc": 0.5651,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "muscle_stiffness",
+        "univariate_roc_auc": 0.5609,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "genital_thrush",
+        "univariate_roc_auc": 0.5472,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "obesity",
+        "univariate_roc_auc": 0.5278,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "delayed_healing",
+        "univariate_roc_auc": 0.5241,
+        "flagged_gt_095": false
+      },
+      {
+        "feature": "itching",
+        "univariate_roc_auc": 0.5069,
+        "flagged_gt_095": false
+      }
+    ]
+  },
+  "target_permutation_test": {
+    "n_permutations": 5,
+    "permuted_fold_aucs": [
+      0.5054,
+      0.5123,
+      0.474,
+      0.4962,
+      0.4941
+    ],
+    "mean_permuted_auc": 0.4964,
+    "std_permuted_auc": 0.013,
+    "ci_95": [
+      0.476,
+      0.5116
+    ],
+    "status": "PASS_NULL_CENTERED"
+  },
+  "fit_contamination_probe": {
+    "n_sample_medians_checked": 16,
+    "test_mutation_invariant": true,
+    "train_mutation_sensitive": true,
+    "status": "PASS_ISOLATED"
+  },
+  "duplicate_and_split_probe": {
+    "n_rows": 520,
+    "exact_duplicate_feature_rows": 269,
+    "exact_duplicate_fraction": 0.5173,
+    "group_enforced": true,
+    "cross_split_group_straddle_folds": 0,
+    "status": "PASS_ZERO_GROUP_STRADDLE"
+  }
+}

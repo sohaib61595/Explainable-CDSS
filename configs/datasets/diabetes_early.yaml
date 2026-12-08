@@ -27,6 +27,14 @@ preprocessing:
   filter_high_missing: false
   max_missing_fraction: 0.25
   add_missing_indicator: false
+  winsorize_iqr_k: 1.5
+  winsor_disabled_columns: []
+  clinical_derived_enabled: false
+
+dca_clinical_range:
+  min_threshold: 0.05
+  max_threshold: 0.45
+  rationale: "Low-cost primary care screening trigger for venous HbA1c / fasting plasma glucose workup."
 
 model_spec:
   selected_family: "XGBoost"

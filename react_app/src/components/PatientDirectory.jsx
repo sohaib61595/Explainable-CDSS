@@ -126,7 +126,7 @@ export default function PatientDirectory({
   return (
     <div className="flex flex-col gap-6 w-full">
       {/* Banner / Header Title */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-5 rounded-lg border border-outline-variant shadow-xs">
+      <div className="cdss-page-header">
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-xl font-bold text-on-surface">
@@ -144,13 +144,13 @@ export default function PatientDirectory({
         </div>
 
         <div className="flex items-center flex-wrap gap-2.5">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-low text-on-surface-variant text-xs">
+          <div className="inline-flex items-center gap-2 h-9 px-3.5 rounded-md bg-surface-container-low border border-outline-variant text-on-surface-variant text-xs">
             <span className="w-2 h-2 rounded-full bg-primary"></span>
             <span>Local BHU Sync: <strong>{patients.length} Registered</strong></span>
           </div>
           <button
             onClick={() => setIsRegisterOpen(true)}
-            className="flex items-center gap-2 bg-primary hover:bg-primary-container text-white px-4 py-2 rounded text-xs font-semibold transition-all shadow-xs"
+            className="cdss-btn-primary px-4"
           >
             <UserPlus className="w-4 h-4" />
             <span>+ Register New Patient</span>
@@ -161,9 +161,9 @@ export default function PatientDirectory({
       {/* Main Grid: Directory Cards + Side Stats */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Left 8 Cols: Search + Filter + Patient List */}
-        <div className="xl:col-span-8 flex flex-col gap-4">
+        <div className="xl:col-span-8 flex flex-col gap-5">
           {/* Search Box & Filter Pills */}
-          <div className="bg-white p-4 rounded-lg border border-outline-variant shadow-xs flex flex-col gap-3">
+          <div className="cdss-card flex flex-col gap-3.5">
             <div className="relative w-full">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-outline" />
               <input
@@ -171,52 +171,48 @@ export default function PatientDirectory({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by Name, CNIC (e.g. 35202-...), or Patient ID (PK-BHU-2024-...)... نام یا شناختی کارڈ"
-                className="w-full pl-9 pr-20 py-2.5 rounded bg-surface-container-low text-on-surface text-sm border border-transparent focus:border-primary focus:bg-white focus:outline-none transition-all"
+                className="w-full h-10 pl-9 pr-24 rounded-md bg-surface-container-low text-on-surface text-sm border border-outline-variant focus:border-primary focus:bg-white focus:outline-none transition-all"
               />
-              <div className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] bg-surface-container px-2 py-1 rounded text-on-surface-variant font-mono">
+              <div className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-mono">
                 LIVE FILTER
               </div>
             </div>
 
             {/* Filter Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+            <div className="flex items-center gap-2 overflow-x-auto text-xs">
               <button
                 onClick={() => setActiveFilter("all")}
-                className={`px-3 py-1 rounded whitespace-nowrap transition-all font-semibold ${
-                  activeFilter === "all"
-                    ? "bg-primary text-white shadow-xs"
+                className={`h-8 px-3 rounded-md whitespace-nowrap transition-all font-semibold ${activeFilter === "all"
+                    ? "bg-primary text-white shadow-sm"
                     : "bg-surface-container-low text-on-surface-variant hover:text-on-surface"
-                }`}
+                  }`}
               >
                 All Active ({patients.length})
               </button>
               <button
                 onClick={() => setActiveFilter("recent")}
-                className={`px-3 py-1 rounded whitespace-nowrap transition-all font-semibold ${
-                  activeFilter === "recent"
-                    ? "bg-primary text-white shadow-xs"
+                className={`h-8 px-3 rounded-md whitespace-nowrap transition-all font-semibold ${activeFilter === "recent"
+                    ? "bg-primary text-white shadow-sm"
                     : "bg-surface-container-low text-on-surface-variant hover:text-on-surface"
-                }`}
+                  }`}
               >
                 Recent Visits Today
               </button>
               <button
                 onClick={() => setActiveFilter("cardiac")}
-                className={`px-3 py-1 rounded whitespace-nowrap transition-all font-semibold ${
-                  activeFilter === "cardiac"
-                    ? "bg-primary text-white shadow-xs"
+                className={`h-8 px-3 rounded-md whitespace-nowrap transition-all font-semibold ${activeFilter === "cardiac"
+                    ? "bg-primary text-white shadow-sm"
                     : "bg-surface-container-low text-on-surface-variant hover:text-on-surface"
-                }`}
+                  }`}
               >
                 Cardiac &amp; Metabolic Cohort
               </button>
               <button
                 onClick={() => setActiveFilter("pending")}
-                className={`px-3 py-1 rounded whitespace-nowrap transition-all font-semibold ${
-                  activeFilter === "pending"
-                    ? "bg-primary text-white shadow-xs"
+                className={`h-8 px-3 rounded-md whitespace-nowrap transition-all font-semibold ${activeFilter === "pending"
+                    ? "bg-primary text-white shadow-sm"
                     : "bg-surface-container-low text-on-surface-variant hover:text-on-surface"
-                }`}
+                  }`}
               >
                 Awaiting Diagnostic Intake
               </button>
@@ -232,7 +228,7 @@ export default function PatientDirectory({
           </div>
 
           {/* Patient Cards List */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3.5">
             {filteredPatients.map((patient) => {
               const isSelected = selectedPatient?.id === patient.id;
               const isPending = patient.statusType === "error";
@@ -241,11 +237,10 @@ export default function PatientDirectory({
                 <div
                   key={patient.id}
                   onClick={() => onSelectPatient(patient)}
-                  className={`bg-white p-4 rounded-lg border transition-all cursor-pointer hover:border-primary shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 ${
-                    isSelected
+                  className={`bg-white p-5 rounded-lg border transition-all cursor-pointer hover:border-primary shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 ${isSelected
                       ? "border-primary ring-2 ring-primary/20 bg-primary/5"
                       : "border-outline-variant"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="relative shrink-0 w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center overflow-hidden border border-outline-variant">
@@ -271,11 +266,10 @@ export default function PatientDirectory({
                           </span>
                         )}
                         <span
-                          className={`text-[10px] px-2 py-0.5 rounded font-bold flex items-center gap-1 ${
-                            isPending
+                          className={`text-[10px] px-2 py-0.5 rounded font-bold flex items-center gap-1 ${isPending
                               ? "bg-error-container text-on-error-container"
                               : "bg-primary-fixed text-on-primary-fixed"
-                          }`}
+                            }`}
                         >
                           {isPending ? (
                             <AlertCircle className="w-3 h-3" />
@@ -332,7 +326,7 @@ export default function PatientDirectory({
                           onSelectPatient(patient);
                           onNavigateToIntake();
                         }}
-                        className="px-2.5 py-1 text-xs font-semibold rounded bg-surface-container hover:bg-surface-container-high text-primary border border-outline-variant transition-colors"
+                        className="inline-flex items-center h-8 px-3 text-xs font-semibold rounded-md bg-surface-container hover:bg-surface-container-high text-primary border border-outline-variant transition-colors"
                       >
                         Intake (Step 1)
                       </button>
@@ -342,7 +336,7 @@ export default function PatientDirectory({
                           onSelectPatient(patient);
                           onNavigateToRisk();
                         }}
-                        className="px-2.5 py-1 text-xs font-semibold rounded bg-primary hover:bg-primary-container text-white transition-colors flex items-center gap-1 shadow-xs"
+                        className="inline-flex items-center gap-1 h-8 px-3 text-xs font-semibold rounded-md bg-primary hover:bg-primary-container text-white transition-colors shadow-sm"
                       >
                         <span>Risk Eval</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -356,21 +350,21 @@ export default function PatientDirectory({
         </div>
 
         {/* Right 4 Cols: Active Queue Summary & Guidelines Overview */}
-        <div className="xl:col-span-4 flex flex-col gap-4">
+        <div className="xl:col-span-4 flex flex-col gap-5">
           {/* Queue Snapshot Card */}
-          <div className="bg-white p-4 rounded-lg border border-outline-variant shadow-xs">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-outline mb-3">
+          <div className="cdss-card">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-outline pb-3 mb-4 border-b border-outline-variant">
               OPD Triage Live Snapshot
             </h3>
-            <div className="grid grid-cols-2 gap-3 mb-4">
-              <div className="p-3 rounded bg-surface-container-low border border-outline-variant">
+            <div className="grid grid-cols-2 gap-3.5 mb-4">
+              <div className="cdss-tile">
                 <div className="text-[11px] text-on-surface-variant">Active In Queue</div>
                 <div className="text-xl font-bold font-mono text-primary mt-1">
                   {patients.length} Patients
                 </div>
                 <div className="text-[10px] text-on-surface-variant mt-0.5">Rural BHU Unit 4</div>
               </div>
-              <div className="p-3 rounded bg-surface-container-low border border-outline-variant">
+              <div className="cdss-tile">
                 <div className="text-[11px] text-on-surface-variant">CDSS Evaluated</div>
                 <div className="text-xl font-bold font-mono text-secondary mt-1">
                   {patients.filter((p) => p.statusType === "success").length} Complete
@@ -379,15 +373,15 @@ export default function PatientDirectory({
               </div>
             </div>
 
-            <div className="text-xs text-on-surface-variant leading-relaxed p-3 bg-surface-container rounded border border-outline-variant">
+            <div className="text-xs text-on-surface-variant leading-relaxed p-3.5 bg-surface-container rounded-md border border-outline-variant">
               <span className="font-bold text-on-surface">Data Protocol Note:</span> In accordance with §6 P9 Privacy by Design, patient demographic data is hashed and kept locally in the BHU station memory.
             </div>
           </div>
 
           {/* Quick Selected Patient Profile Card */}
           {selectedPatient && (
-            <div className="bg-white p-4 rounded-lg border border-primary/30 shadow-xs">
-              <div className="flex items-center justify-between mb-2">
+            <div className="bg-white p-5 rounded-lg border border-primary/30 shadow-sm">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-outline-variant">
                 <span className="text-[10px] uppercase font-bold tracking-wider text-primary">
                   Currently Active Patient
                 </span>
@@ -401,16 +395,16 @@ export default function PatientDirectory({
               <div className="text-xs text-on-surface-variant mt-1">
                 {selectedPatient.sex}, {selectedPatient.age} yrs • CNIC: {selectedPatient.cnic}
               </div>
-              <div className="mt-3 pt-3 border-t border-outline-variant flex gap-2">
+              <div className="mt-4 pt-3 border-t border-outline-variant flex gap-2.5">
                 <button
                   onClick={onNavigateToIntake}
-                  className="flex-1 py-1.5 text-xs font-semibold rounded bg-surface-container-low hover:bg-surface-container text-primary border border-outline-variant text-center"
+                  className="cdss-btn-secondary flex-1 text-primary"
                 >
                   Edit Intake Form
                 </button>
                 <button
                   onClick={onNavigateToRisk}
-                  className="flex-1 py-1.5 text-xs font-semibold rounded bg-primary text-white hover:bg-primary-container text-center shadow-xs"
+                  className="cdss-btn-primary flex-1"
                 >
                   View CDSS Risk
                 </button>
@@ -431,18 +425,20 @@ export default function PatientDirectory({
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-2 mb-1">
-              <UserPlus className="w-5 h-5 text-primary" />
-              <h2 className="text-lg font-bold text-on-surface">Register New Patient</h2>
+            <div className="pb-3 mb-4 border-b border-outline-variant pr-8">
+              <div className="flex items-center gap-2 mb-1">
+                <UserPlus className="w-5 h-5 text-primary" />
+                <h2 className="text-lg font-bold text-on-surface">Register New Patient</h2>
+              </div>
+              <p className="text-xs text-on-surface-variant">
+                Enter NADRA identification, demographic baseline, and initial clinical parameters.
+              </p>
             </div>
-            <p className="text-xs text-on-surface-variant mb-4">
-              Enter NADRA identification, demographic baseline, and initial clinical parameters.
-            </p>
 
             <form onSubmit={handleRegisterSubmit} className="flex flex-col gap-4 text-xs">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="font-semibold text-on-surface block mb-1">
+                  <label className="font-semibold text-on-surface block mb-1.5">
                     Full Name (English) *
                   </label>
                   <input
@@ -451,11 +447,11 @@ export default function PatientDirectory({
                     value={regForm.name}
                     onChange={(e) => setRegForm({ ...regForm, name: e.target.value })}
                     placeholder="e.g. Tariq Mahmood"
-                    className="w-full px-3 py-2 rounded bg-surface-container-low border border-outline-variant focus:outline-none focus:border-primary"
+                    className="cdss-input"
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-on-surface block mb-1">
+                  <label className="font-semibold text-on-surface block mb-1.5">
                     Full Name (Urdu)
                   </label>
                   <input
@@ -463,14 +459,14 @@ export default function PatientDirectory({
                     value={regForm.nameUrdu}
                     onChange={(e) => setRegForm({ ...regForm, nameUrdu: e.target.value })}
                     placeholder="مثال: طارق محمود"
-                    className="w-full px-3 py-2 rounded bg-surface-container-low border border-outline-variant focus:outline-none focus:border-primary font-urdu text-right"
+                    className="cdss-input font-urdu text-right"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                 <div>
-                  <label className="font-semibold text-on-surface block mb-1">
+                  <label className="font-semibold text-on-surface block mb-1.5">
                     NADRA CNIC (13 Digits)
                   </label>
                   <input
@@ -478,24 +474,24 @@ export default function PatientDirectory({
                     value={regForm.cnic}
                     onChange={(e) => handleCnicChange(e.target.value)}
                     placeholder="35202-1234567-1"
-                    className="w-full px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-mono"
+                    className="cdss-input font-mono"
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-on-surface block mb-1">Age (Years)</label>
+                  <label className="font-semibold text-on-surface block mb-1.5">Age (Years)</label>
                   <input
                     type="number"
                     value={regForm.age}
                     onChange={(e) => setRegForm({ ...regForm, age: e.target.value })}
-                    className="w-full px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-mono"
+                    className="cdss-input font-mono"
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-on-surface block mb-1">Sex</label>
+                  <label className="font-semibold text-on-surface block mb-1.5">Sex</label>
                   <select
                     value={regForm.sex}
                     onChange={(e) => setRegForm({ ...regForm, sex: e.target.value })}
-                    className="w-full px-3 py-2 rounded bg-surface-container-low border border-outline-variant"
+                    className="cdss-input"
                   >
                     <option value="Male">Male (مرد)</option>
                     <option value="Female">Female (عورت)</option>
@@ -503,39 +499,39 @@ export default function PatientDirectory({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="font-semibold text-on-surface block mb-1">Tehsil / UC</label>
+                  <label className="font-semibold text-on-surface block mb-1.5">Tehsil / UC</label>
                   <input
                     type="text"
                     value={regForm.tehsil}
                     onChange={(e) => setRegForm({ ...regForm, tehsil: e.target.value })}
-                    className="w-full px-3 py-2 rounded bg-surface-container-low border border-outline-variant"
+                    className="cdss-input"
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-on-surface block mb-1">Contact Phone</label>
+                  <label className="font-semibold text-on-surface block mb-1.5">Contact Phone</label>
                   <input
                     type="text"
                     value={regForm.phone}
                     onChange={(e) => setRegForm({ ...regForm, phone: e.target.value })}
                     placeholder="0300-1234567"
-                    className="w-full px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-mono"
+                    className="cdss-input font-mono"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-4 border-t border-outline-variant">
+              <div className="flex justify-end gap-2.5 pt-4 border-t border-outline-variant">
                 <button
                   type="button"
                   onClick={() => setIsRegisterOpen(false)}
-                  className="px-4 py-2 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold"
+                  className="cdss-btn-secondary px-4"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded bg-primary hover:bg-primary-container text-white font-semibold shadow-xs"
+                  className="cdss-btn-primary px-4"
                 >
                   Save &amp; Open Intake
                 </button>

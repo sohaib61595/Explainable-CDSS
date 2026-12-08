@@ -1,43 +1,32 @@
-"""Core repeated-CV discrimination & error evaluation wrappers (`cdss.eval.metrics`, L1 & L4, §4).
+"""Comprehensive predictive discrimination, log-loss & operating-point metrics (`cdss.eval.metrics`, P6).
 
 Purpose:
-    Re-exports `evaluate_repeated_cv` alongside pure binary metric computation.
-Why:
-    Provides standardized 5x3 Repeated Stratified CV evaluation under honest statistics (Rule #4).
+    Implements ROC-AUC, AUPRC (+ prevalence baseline), Brier, Log-Loss, Calibration Slope/Intercept,
+    ECE, Sensitivity, Specificity, PPV, NPV, F2, and exact confusion counts tested on hand-computed cases.
 """
 
-from typing import Dict
+from typing import Any, Dict
 
 import numpy as np
-from sklearn.metrics import accuracy_score, brier_score_loss, recall_score, roc_auc_score
+from sklearn.metrics import (
+    accuracy_score,
+    average_precision_score,
+    brier_score_loss,
+    confusion_matrix,
+    log_loss,
+    recall_score,
+    roc_auc_score,
+)
 
+from cdss.models.thresholds import compute_threshold_confusion_metrics
+from src.models.calibration_and_dca import calibration_slope_intercept, expected_calibration_error
 from src.models.evaluate import evaluate_repeated_cv
 
 
 def compute_binary_classification_metrics(
     y_true: np.ndarray, y_prob: np.ndarray, threshold: float = 0.5
 ) -> Dict[str, float]:
-    """Compute core discrimination and probabilistic classification metrics cleanly.
-
-    Purpose:
-        Provides a single verified helper returning AUC, Brier, Accuracy, and Sensitivity.
-    Why:
-        Avoids duplicating metric dictionary logic across ablations and evaluation modules.
-
-    Args:
-        y_true: Binary target labels `{0, 1}`.
-        y_prob: Predicted positive-class probabilities `[0, 1]`.
-        threshold: Operating probability cutoff (default `0.5`).
-
-    Returns:
-        Dictionary of rounded metric values.
-
-    Raises:
-        ValueError: If `y_true` contains fewer than two classes.
-
-    Example:
-        >>> m = compute_binary_classification_metrics(np.array([0, 1]), np.array([0.2, 0.8]))
-    """
+    """Compute core discrimination and probabilistic classification metrics cleanly."""
     if len(np.unique(y_true)) < 2:
         raise ValueError("Both classes required to compute ROC-AUC.")
     preds = (np.asarray(y_prob, dtype=float) >= threshold).astype(int)
@@ -49,4 +38,47 @@ def compute_binary_classification_metrics(
     }
 
 
-__all__ = ["evaluate_repeated_cv", "compute_binary_classification_metrics"]
+def compute_comprehensive_predictive_metrics(
+    y_true: np.ndarray, y_prob: np.ndarray, threshold: float = 0.5, ece_bins: int = 10
+) -> Dict[str, Any]:
+    """Compute full P6 discrimination, calibration, and threshold confusion metrics."""
+    y_arr = np.asarray(y_true, dtype=int)
+    p_arr = np.clip(np.asarray(y_prob, dtype=float), 1e-6, 1.0 - 1e-6)
+    if len(np.unique(y_arr)) < 2:
+        raise ValueError("Both binary classes required to evaluate predictive metrics.")
+
+    prevalence = float(np.mean(y_arr))
+    roc = float(roc_auc_score(y_arr, p_arr))
+    auprc = float(average_precision_score(y_arr, p_arr))
+    ll = float(log_loss(y_arr, p_arr))
+    brier = float(brier_score_loss(y_arr, p_arr))
+    ece = expected_calibration_error(y_arr, p_arr, n_bins=ece_bins)
+    slope_int = calibration_slope_intercept(y_arr, p_arr)
+    thr_metrics = compute_threshold_confusion_metrics(y_arr, p_arr, threshold=threshold, beta=2.0)
+
+    preds = (p_arr >= threshold).astype(int)
+    tn, fp, fn, tp = confusion_matrix(y_arr, preds, labels=[0, 1]).ravel()
+    acc = float((tp + tn) / max(len(y_arr), 1))
+
+    return {
+        "n_samples": int(len(y_arr)),
+        "prevalence": round(prevalence, 4),
+        "roc_auc": round(roc, 4),
+        "auprc": round(auprc, 4),
+        "auprc_baseline": round(prevalence, 4),
+        "log_loss": round(ll, 4),
+        "brier_score": round(brier, 4),
+        "ece": round(ece, 4),
+        "ece_num_bins": int(ece_bins),
+        "calibration_slope": slope_int["slope"],
+        "calibration_intercept": slope_int["intercept"],
+        "accuracy": round(acc, 4),
+        "operating_point": thr_metrics,
+    }
+
+
+__all__ = [
+    "compute_binary_classification_metrics",
+    "compute_comprehensive_predictive_metrics",
+    "evaluate_repeated_cv",
+]
