@@ -1,0 +1,44 @@
+{
+  "total_kb_cards": 12,
+  "active_verified_source_cards": 9,
+  "unopened_todo_verify_stubs": [
+    "EV-PK-MOH-STUB",
+    "EV-PK-PCS-STUB",
+    "EV-PK-PES-STUB"
+  ],
+  "deterministic_retrieval_verified": true,
+  "all_displayed_claims_have_citations": true,
+  "all_pending_claims_marked_pending_clinician_review": true,
+  "overall_driver_keyword_concordance_pct": 91.67,
+  "cohort_summaries": {
+    "heart_failure": {
+      "synthetic_cohort": false,
+      "cases_evaluated": 3,
+      "drivers_covered": 14,
+      "drivers_evaluated": 15,
+      "keyword_concordance_pct": 93.33
+    },
+    "diabetes_early": {
+      "synthetic_cohort": false,
+      "cases_evaluated": 3,
+      "drivers_covered": 14,
+      "drivers_evaluated": 15,
+      "keyword_concordance_pct": 93.33
+    },
+    "ckd": {
+      "synthetic_cohort": false,
+      "cases_evaluated": 3,
+      "drivers_covered": 12,
+      "drivers_evaluated": 15,
+      "keyword_concordance_pct": 80.0
+    },
+    "ed_triage": {
+      "synthetic_cohort": true,
+      "cases_evaluated": 3,
+      "drivers_covered": 15,
+      "drivers_evaluated": 15,
+      "keyword_concordance_pct": 100.0
+    }
+  },
+  "spot_check_table_path": "reports/tables/p8_spot_check_table.csv"
+}

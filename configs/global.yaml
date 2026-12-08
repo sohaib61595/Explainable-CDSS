@@ -98,4 +98,15 @@ models:
       name: "Emergency Department Triage Acuity Flag"
       icd10_reference: "R57.9"
 
+governance:
+  disabled_modules:
+    heart_failure: false
+    diabetes_early: false
+    ckd: false
+    ed_triage: false
+  fallback_message: "model unavailable/insufficient data — use clinical judgement"
+  ood_mahalanobis_quantile: 0.995
+  ood_isolation_contamination: 0.02
+  max_snapshot_fields: 24
+
 disclaimer: "NOT A MEDICAL DEVICE. Research and triage simulation prototype only. No treatment recommendations; only calibrated risk estimates, explainability factors, and evidence pointers for clinician evaluation (§9)."

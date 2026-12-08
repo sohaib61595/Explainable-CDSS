@@ -33,9 +33,9 @@ test:
 	$(PYTHON) -m pytest tests/ --cov=src/cdss --cov-report=term-missing
 
 check:
-	$(PYTHON) -m ruff check src tests ml_pipeline scripts tools
-	$(PYTHON) -m black --check src/cdss tests/test_cdss_package.py tests/test_p0_p3_gates.py tests/test_p4_to_p6_gates.py tests/test_p7_explainability.py
-	$(PYTHON) -m mypy src --ignore-missing-imports
+	$(PYTHON) -m ruff check src tests ml_pipeline scripts tools desktop
+	$(PYTHON) -m black --check src/cdss desktop tests/test_cdss_package.py tests/test_p0_p3_gates.py tests/test_p4_to_p6_gates.py tests/test_p7_explainability.py tests/test_p8_p9_governance.py
+	$(PYTHON) -m mypy src desktop --ignore-missing-imports
 	$(PYTHON) -m pytest tests/ --cov=src/cdss --cov-fail-under=85 --cov-report=term-missing
 	$(PYTHON) scripts/make_pipeline.py check-only
 

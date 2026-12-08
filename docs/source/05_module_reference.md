@@ -1,11 +1,11 @@
 # Module Reference & Phased Execution Status Table (`docs/source/05_module_reference.md`)
 
 **System Version:** Interpretable-CDSS (`docs/VERSION`: `2.5.1`)  
-**Scope:** §6 Phased Implementation Status Tracker (`P0`–`P7`) + Canonical `src/cdss/` Module Inventory
+**Scope:** §6 Phased Implementation Status Tracker (`P0`–`P9`) + Canonical `src/cdss/` Module Inventory
 
 ---
 
-## 1. Phase Execution Status (`P0`–`P7`)
+## 1. Phase Execution Status (`P0`–`P9`)
 
 | Phase ID | Title & Gate | Checklist Items Completed | Status | Verified Artifact / Evidence |
 | :--- | :--- | :--- | :---: | :--- |
@@ -17,6 +17,8 @@
 | **P5** | **Multi-Seed Modelling, Optuna & Bundles** | `dummy`, `hf_parsimony`, `lr_l1`, `cart`, `ebm`, `rf`, `lgbm`, `xgb`, `catboost`, `mlp`; `TPESampler` Optuna inner-CV log-loss tuning (`MedianPruner`); inner-CV Platt sigmoid calibration; 3 operating points (`F2`, `Sens>=0.90`, `DCA` range); 5-seed nested/group CV + 2000-bootstrap CIs; pre-registered 1-SE selection rule; reproducible `v2.5.1` bundles | **Done** | `reports/metrics/p5_model_selection.json`, `models/<key>/v2.5.1/` |
 | **P6** | **Predictive Evaluation, Stats & Ablations (`GATE G4`)** | Hand-computed unit tests (`AUPRC`, `Brier`, `ECE`, `F2`, `Nadeau-Bengio`), learning curves, honest `sex`/`age` subgroup audit with `INSUFFICIENT_EVIDENCE` power guards, complete ablation grid (Indicators, Native-NaN, IQR Winsorization, Train-Fold SMOTE/Borderline-SMOTE calibration cost, Small-N Isotonic vs Sigmoid, Li-2025 filter, HF `time` leak, CKD no-renal) | **Done** | `reports/tables/p6_*.csv`, `reports/figures/p6_*.png`, [`src/cdss/eval/ablations.py`](../../src/cdss/eval/ablations.py) |
 | **P7** | **Explainability Engine, Verification, Faithfulness, Sparsity, Stability & Latency (`GATE G5`)** | Dual TreeSHAP (`tree_path_dependent` + `interventional`, additivity `<= 1e-6`), global Bar/Beeswarm/Dependence PNGs, `\|rho\| > 0.80` cluster grouping + Ortigossa caveats, LIME 20-repeat stability + EBM + tri-explainer Spearman/Kendall/Top-3 agreement, clinical-expectation concordance % preserving `REVIEW_NEEDED`, depth-<=4 CART verification (`accuracy`, `AUROC`, leaf coverage, non-CP-Net disclaimer), deletion/insertion AUC faithfulness, bounded perturbation stability, 80%-mass Sparsity Index, EN/UR deterministic templates (`Clinician`/`Patient`/`Auditor`), 1,000-patient CPU latency (`p95 <= 50 ms`), 12 worked examples | **Done** | `reports/metrics/p7_explainability_summary.json`, `reports/metrics/p7_worked_examples.json`, `reports/figures/*_shap_*.png` |
+| **P8** | **Offline Evidence Grounding & Spot-Check Review** | Curated `src/cdss/evidence/kb/*.yaml` (`<= 40`-word paraphrased citations + 3 Pakistan `TODO-VERIFY` stubs), deterministic BM25+TF-IDF+synonym top-8 driver retriever with `linked_features` exact fallback, mandatory `"pending clinician review"` badges, `91.67%` keyword concordance & blank-supervisor `p8_spot_check_table.csv` | **Done** | `src/cdss/evidence/kb/*.yaml`, `reports/metrics/p8_evidence_eval.json`, `reports/tables/p8_spot_check_table.csv` |
+| **P9** | **Governance, Security & Auditability (`GATE G6`)** | GORE goal graph (`R-001`..`R-016`), 4 aspect decorators, `CanonicalAuditLedger` (`SHA256(prev \|\| canonical_json)` + `verify_chain()`), `GovernanceKillSwitch` (`OOD` range+Mahalanobis+IsolationForest, model hash integrity, module feature flags -> exact fallback string), data-driven Model Cards & 1-page AI Care Labels, adapted Schwarz (2025) 3-family audit + FIXAIH checklist, FTA diagram `p9_fault_tree.png`, project ER/SR proxies (`1.0`/`1.0`), Regulatory Alignment (`09_regulatory_disclaimer.md`) | **Done** | `reports/metrics/p9_governance_audit.json`, `reports/governance/*.{json,md}`, `reports/figures/p9_fault_tree.png`, [`tests/test_p8_p9_governance.py`](../../tests/test_p8_p9_governance.py) |
 
 ---
 

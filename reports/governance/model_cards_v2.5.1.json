@@ -1,0 +1,419 @@
+{
+  "heart_failure": {
+    "module_key": "heart_failure",
+    "synthetic_cohort": false,
+    "display_name": "Heart Failure Clinical Records (Faisalabad, Pakistan)",
+    "version": "2.5.1",
+    "intended_use": "Offline CPU-only clinician screening & interpretable risk triage decision support; requires physician verification.",
+    "out_of_scope": [
+      "Autonomous medical diagnosis without bedside clinician examination",
+      "Medication prescribing, dosage titration, or emergency bypass decisions",
+      "Unsupervised community deployment prior to prospective Pakistani external validation"
+    ],
+    "data": {
+      "total_samples": 299,
+      "provenance": "Faisalabad Institute of Cardiology & Allied Hospital, Punjab, Pakistan (2015; UCI #519).",
+      "data_sha256": "335c390332bfe6714816da530aa08718cac8be4e1444f3988864fe67c9a3a3c6",
+      "n_features_contract": 0
+    },
+    "metrics_with_cis": {
+      "selected_1se_model": "rf",
+      "best_raw_logloss_model": "catboost",
+      "runtime_treeshap_model": "CatBoostClassifier",
+      "nested_cv_log_loss_mean": 0.5043,
+      "nested_cv_log_loss_se": 0.0103,
+      "roc_auc_mean": 0.7973,
+      "roc_auc_95ci": [
+        0.7356,
+        0.8473
+      ],
+      "auprc": 0.6612,
+      "f2_threshold": 0.27,
+      "f2_score": 0.7596,
+      "sens90_threshold": 0.15,
+      "sens90_specificity": 0.3941
+    },
+    "calibration": {
+      "pooled_brier": 0.1639,
+      "pooled_ece": 0.0794,
+      "dca_net_benefit_range": [
+        0.2,
+        0.5
+      ],
+      "smote_policy": "Disabled by default (P6 confirmed SMOTE raises ECE)"
+    },
+    "subgroup_results": {
+      "sex_female": {
+        "subgroup": "sex=Female",
+        "n_samples": 105,
+        "n_positives": 34,
+        "n_negatives": 71,
+        "roc_auc": 0.8181,
+        "roc_auc_95ci": [
+          0.7198,
+          0.8957
+        ],
+        "brier_score": 0.1505,
+        "sensitivity": 0.6176,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "sex_male": {
+        "subgroup": "sex=Male",
+        "n_samples": 194,
+        "n_positives": 62,
+        "n_negatives": 132,
+        "roc_auc": 0.7496,
+        "roc_auc_95ci": [
+          0.6723,
+          0.8194
+        ],
+        "brier_score": 0.1869,
+        "sensitivity": 0.5323,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_lt_45": {
+        "subgroup": "age<45",
+        "n_samples": 18,
+        "n_positives": 1,
+        "n_negatives": 17,
+        "roc_auc": 0.8824,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "note": "n=18 (<30) or minority class count=1 (<10): insufficient power to claim parity or disparity."
+      },
+      "age_45_64": {
+        "subgroup": "45<=age<65",
+        "n_samples": 166,
+        "n_positives": 45,
+        "n_negatives": 121,
+        "roc_auc": 0.7456,
+        "roc_auc_95ci": [
+          0.6549,
+          0.8259
+        ],
+        "brier_score": 0.172,
+        "sensitivity": 0.4222,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_ge_65": {
+        "subgroup": "age>=65",
+        "n_samples": 115,
+        "n_positives": 50,
+        "n_negatives": 65,
+        "roc_auc": 0.7717,
+        "roc_auc_95ci": [
+          0.6878,
+          0.8568
+        ],
+        "brier_score": 0.192,
+        "sensitivity": 0.68,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      }
+    },
+    "explainability_and_latency": {
+      "treeshap_path_additivity_err": 4.440892098500626e-16,
+      "concordance_pct": 100.0,
+      "flagged_expectations": [],
+      "surrogate_fidelity_acc": 0.8833,
+      "surrogate_fidelity_auroc": 0.9007,
+      "cpu_p95_latency_ms": 5.7672
+    },
+    "limitations": "Small cohort (N=299, 96 events); leakage variable 'time' excluded; HF age < 45 (n=18) underpowered (INSUFFICIENT_EVIDENCE).",
+    "ethical_considerations": "Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged."
+  },
+  "diabetes_early": {
+    "module_key": "diabetes_early",
+    "synthetic_cohort": false,
+    "display_name": "Early-Stage Diabetes Screening (Sylhet, Bangladesh)",
+    "version": "2.5.1",
+    "intended_use": "Offline CPU-only clinician screening & interpretable risk triage decision support; requires physician verification.",
+    "out_of_scope": [
+      "Autonomous medical diagnosis without bedside clinician examination",
+      "Medication prescribing, dosage titration, or emergency bypass decisions",
+      "Unsupervised community deployment prior to prospective Pakistani external validation"
+    ],
+    "data": {
+      "total_samples": 520,
+      "provenance": "Sylhet Diabetes Hospital outpatient survey, Bangladesh (regional South-Asian proxy, not Pakistani).",
+      "data_sha256": "cbc2011de394ce74e33711b23174d4918dcb4e514829f68638fb3e2bf3bc55c0",
+      "n_features_contract": 0
+    },
+    "metrics_with_cis": {
+      "selected_1se_model": "catboost",
+      "best_raw_logloss_model": "catboost",
+      "runtime_treeshap_model": "XGBClassifier",
+      "nested_cv_log_loss_mean": 0.2214,
+      "nested_cv_log_loss_se": 0.0169,
+      "roc_auc_mean": 0.9708,
+      "roc_auc_95ci": [
+        0.959,
+        0.9823
+      ],
+      "auprc": 0.9841,
+      "f2_threshold": 0.25,
+      "f2_score": 0.9544,
+      "sens90_threshold": 0.67,
+      "sens90_specificity": 0.955
+    },
+    "calibration": {
+      "pooled_brier": 0.064,
+      "pooled_ece": 0.0596,
+      "dca_net_benefit_range": [
+        0.2,
+        0.5
+      ],
+      "smote_policy": "Disabled by default (P6 confirmed SMOTE raises ECE)"
+    },
+    "subgroup_results": {
+      "sex_female": {
+        "subgroup": "sex=Female",
+        "n_samples": 192,
+        "n_positives": 173,
+        "n_negatives": 19,
+        "roc_auc": 0.9705,
+        "roc_auc_95ci": [
+          0.9442,
+          0.9928
+        ],
+        "brier_score": 0.052,
+        "sensitivity": 0.9191,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "sex_male": {
+        "subgroup": "sex=Male",
+        "n_samples": 328,
+        "n_positives": 147,
+        "n_negatives": 181,
+        "roc_auc": 0.9566,
+        "roc_auc_95ci": [
+          0.9349,
+          0.977
+        ],
+        "brier_score": 0.0774,
+        "sensitivity": 0.9252,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_lt_45": {
+        "subgroup": "age<45",
+        "n_samples": 213,
+        "n_positives": 118,
+        "n_negatives": 95,
+        "roc_auc": 0.9398,
+        "roc_auc_95ci": [
+          0.9055,
+          0.9715
+        ],
+        "brier_score": 0.0915,
+        "sensitivity": 0.8475,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_45_64": {
+        "subgroup": "45<=age<65",
+        "n_samples": 250,
+        "n_positives": 164,
+        "n_negatives": 86,
+        "roc_auc": 0.9905,
+        "roc_auc_95ci": [
+          0.9816,
+          0.9972
+        ],
+        "brier_score": 0.0412,
+        "sensitivity": 0.9756,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_ge_65": {
+        "subgroup": "age>=65",
+        "n_samples": 57,
+        "n_positives": 38,
+        "n_negatives": 19,
+        "roc_auc": 0.9294,
+        "roc_auc_95ci": [
+          0.8529,
+          0.981
+        ],
+        "brier_score": 0.0977,
+        "sensitivity": 0.9211,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      }
+    },
+    "explainability_and_latency": {
+      "treeshap_path_additivity_err": 1.520479657735052e-07,
+      "concordance_pct": 66.67,
+      "flagged_expectations": [
+        "age"
+      ],
+      "surrogate_fidelity_acc": 0.9615,
+      "surrogate_fidelity_auroc": 0.9923,
+      "cpu_p95_latency_ms": 12.1152
+    },
+    "limitations": "High hospital prevalence (61.54%) requires community prior-shift slider; 269 exact duplicate profiles; observed negative age-SHAP flagged REVIEW_NEEDED.",
+    "ethical_considerations": "Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged."
+  },
+  "ckd": {
+    "module_key": "ckd",
+    "synthetic_cohort": false,
+    "display_name": "Chronic Kidney Disease Progression (Apollo Hospitals, India)",
+    "version": "2.5.1",
+    "intended_use": "Offline CPU-only clinician screening & interpretable risk triage decision support; requires physician verification.",
+    "out_of_scope": [
+      "Autonomous medical diagnosis without bedside clinician examination",
+      "Medication prescribing, dosage titration, or emergency bypass decisions",
+      "Unsupervised community deployment prior to prospective Pakistani external validation"
+    ],
+    "data": {
+      "total_samples": 400,
+      "provenance": "Apollo Hospitals, Tamil Nadu, India (regional South-Asian benchmark; UCI #336).",
+      "data_sha256": "cd558eff8dc13265517706e71500810a9839a5bc99c4a3be780eb879b4a2e232",
+      "n_features_contract": 0
+    },
+    "metrics_with_cis": {
+      "selected_1se_model": "lr_l1",
+      "best_raw_logloss_model": "lr_l1",
+      "runtime_treeshap_model": "LGBMClassifier",
+      "nested_cv_log_loss_mean": 0.0058,
+      "nested_cv_log_loss_se": 0.0023,
+      "roc_auc_mean": 1.0,
+      "roc_auc_95ci": [
+        1.0,
+        1.0
+      ],
+      "auprc": 1.0,
+      "f2_threshold": 0.13,
+      "f2_score": 1.0,
+      "sens90_threshold": 0.95,
+      "sens90_specificity": 1.0
+    },
+    "calibration": {
+      "pooled_brier": 0.001,
+      "pooled_ece": 0.0036,
+      "dca_net_benefit_range": [
+        0.2,
+        0.5
+      ],
+      "smote_policy": "Disabled by default (P6 confirmed SMOTE raises ECE)"
+    },
+    "subgroup_results": {
+      "sex_unavailable": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "note": "No biological sex column exists in 'ckd' (\u00a73.3e/\u00a73.4)."
+      },
+      "age_lt_45": {
+        "subgroup": "age<45",
+        "n_samples": 114,
+        "n_positives": 44,
+        "n_negatives": 70,
+        "roc_auc": 0.9981,
+        "roc_auc_95ci": [
+          0.9923,
+          1.0
+        ],
+        "brier_score": 0.0142,
+        "sensitivity": 0.9773,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_45_64": {
+        "subgroup": "45<=age<65",
+        "n_samples": 179,
+        "n_positives": 121,
+        "n_negatives": 58,
+        "roc_auc": 1.0,
+        "roc_auc_95ci": [
+          1.0,
+          1.0
+        ],
+        "brier_score": 0.0013,
+        "sensitivity": 1.0,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      },
+      "age_ge_65": {
+        "subgroup": "age>=65",
+        "n_samples": 98,
+        "n_positives": 77,
+        "n_negatives": 21,
+        "roc_auc": 1.0,
+        "roc_auc_95ci": [
+          1.0,
+          1.0
+        ],
+        "brier_score": 0.0002,
+        "sensitivity": 1.0,
+        "status": "SUFFICIENT_POWER_FOR_REPORT"
+      }
+    },
+    "explainability_and_latency": {
+      "treeshap_path_additivity_err": 3.3306690738754696e-16,
+      "concordance_pct": 100.0,
+      "flagged_expectations": [],
+      "surrogate_fidelity_acc": 0.9625,
+      "surrogate_fidelity_auroc": 0.998,
+      "cpu_p95_latency_ms": 19.8208
+    },
+    "limitations": "Nearly separable cohort (ROC-AUC ~1.0 -> Too-Good-to-Be-True audit flagged); missing biological sex column (CKD-EPI eGFR omitted).",
+    "ethical_considerations": "Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged."
+  },
+  "ed_triage": {
+    "module_key": "ed_triage",
+    "synthetic_cohort": true,
+    "display_name": "ED Triage Critical Acuity ESI<=2 [SYNTHETIC]",
+    "version": "2.5.1",
+    "intended_use": "SYNTHETIC pipeline verification, UI responsiveness, and batch load testing only \u2014 NOT for clinical performance claims.",
+    "out_of_scope": [
+      "Autonomous medical diagnosis without bedside clinician examination",
+      "Medication prescribing, dosage titration, or emergency bypass decisions",
+      "Unsupervised community deployment prior to prospective Pakistani external validation"
+    ],
+    "data": {
+      "total_samples": 3827,
+      "provenance": "SYNTHETIC/AUGMENTED 4,000-row expansion over 222 MIMIC-IV-ED US demo stays \u2014 never quote as clinical performance claims.",
+      "data_sha256": "da358b6e12d06d0a96c2d806bacc616d0013648e47d9dd171d8b26f02eecce9c",
+      "n_features_contract": 0
+    },
+    "metrics_with_cis": {
+      "selected_1se_model": "xgb",
+      "best_raw_logloss_model": "xgb",
+      "runtime_treeshap_model": "LGBMClassifier",
+      "nested_cv_log_loss_mean": 0.4233,
+      "nested_cv_log_loss_se": 0.0087,
+      "roc_auc_mean": 0.8913,
+      "roc_auc_95ci": [
+        0.8915,
+        0.9097
+      ],
+      "auprc": 0.9235,
+      "f2_threshold": 0.23,
+      "f2_score": 0.8949,
+      "sens90_threshold": 0.43,
+      "sens90_specificity": 0.7128
+    },
+    "calibration": {
+      "pooled_brier": 0.1293,
+      "pooled_ece": 0.0581,
+      "dca_net_benefit_range": [
+        0.2,
+        0.5
+      ],
+      "smote_policy": "Disabled by default (P6 confirmed SMOTE raises ECE)"
+    },
+    "subgroup_results": {
+      "sex_unavailable": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "note": "No biological sex column exists in 'ed_triage' (\u00a73.3e/\u00a73.4)."
+      },
+      "age_unavailable": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "note": "No age column exists in 'ed_triage' triage extract."
+      }
+    },
+    "explainability_and_latency": {
+      "treeshap_path_additivity_err": 5.551115123125783e-16,
+      "concordance_pct": 66.67,
+      "flagged_expectations": [
+        "pain_score"
+      ],
+      "surrogate_fidelity_acc": 0.8551,
+      "surrogate_fidelity_auroc": 0.9054,
+      "cpu_p95_latency_ms": 11.9562
+    },
+    "limitations": "Synthetic/augmented data; lacks sex/age demographics; edstays disposition missing; co-missing vital indicators drive ESI-1/2 priority.",
+    "ethical_considerations": "Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged."
+  }
+}

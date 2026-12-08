@@ -1,0 +1,38 @@
+- id: "EV-CKD-01"
+  topic: "Chronic Kidney Disease Evaluation — eGFR & uACR Stratification"
+  linked_features: ["sc", "serum_creatinine", "bu", "al", "egfr_ckd_epi_2021"]
+  clinical_synonyms: ["serum creatinine", "creatinine", "renal filtration", "egfr", "albuminuria", "uacr", "kidney injury"]
+  claim_paraphrase: "Evaluate both race-free creatinine-based eGFR and urine albumin-to-creatinine ratio (uACR) to stage CKD progression risk, confirm chronicity beyond three months, and review reversible pre-renal or nephrotoxic exposures."
+  source_title: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease"
+  source_org: "Kidney Disease: Improving Global Outcomes (KDIGO)"
+  year: 2024
+  url_or_doi: "https://doi.org/10.1016/j.kint.2023.10.018"
+  evidence_level: "Clinical Practice Guideline (1A / Consensus)"
+  last_checked: "2026-12-08"
+  verified_by: "pending"
+
+- id: "EV-CKD-02"
+  topic: "Chronic Kidney Disease Hematology — Anemia & Packed Cell Volume"
+  linked_features: ["hemo", "pcv", "ane", "rbcc", "who_anaemia_flag"]
+  clinical_synonyms: ["hemoglobin", "packed cell volume", "hematocrit", "anemia", "renal anemia", "erythropoietin"]
+  claim_paraphrase: "Lower hemoglobin or packed cell volume alongside declining glomerular filtration warrants structured evaluation for CKD-related anemia and iron stores before clinical intervention."
+  source_title: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease"
+  source_org: "Kidney Disease: Improving Global Outcomes (KDIGO)"
+  year: 2024
+  url_or_doi: "https://doi.org/10.1016/j.kint.2023.10.018"
+  evidence_level: "Clinical Practice Guideline"
+  last_checked: "2026-12-08"
+  verified_by: "pending"
+
+- id: "EV-CKD-03"
+  topic: "Chronic Kidney Disease Concentrating Defect, Electrolytes & Referral"
+  linked_features: ["sg", "bp", "htn", "pot", "sod", "bgr", "dm"]
+  clinical_synonyms: ["specific gravity", "hypertension", "blood pressure", "potassium", "sodium", "glucose", "nephrology referral"]
+  claim_paraphrase: "Persistently reduced urine specific gravity, albuminuria, elevated blood pressure, or electrolyte disturbances support validated risk-based monitoring (e.g., Kidney Failure Risk Equation) and timely nephrology referral."
+  source_title: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease"
+  source_org: "Kidney Disease: Improving Global Outcomes (KDIGO)"
+  year: 2024
+  url_or_doi: "https://doi.org/10.1016/j.kint.2023.10.018"
+  evidence_level: "Clinical Practice Guideline"
+  last_checked: "2026-12-08"
+  verified_by: "pending"

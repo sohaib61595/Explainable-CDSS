@@ -1,0 +1,38 @@
+- id: "EV-PK-PCS-STUB"
+  topic: "Pakistan Cardiac Society Heart Failure Management Protocol (Unopened Stub)"
+  linked_features: ["ejection_fraction", "serum_creatinine", "serum_sodium", "high_blood_pressure"]
+  clinical_synonyms: ["pakistan heart failure", "pakistan cardiac society", "pcs protocol"]
+  claim_paraphrase: "TODO-VERIFY"
+  source_title: "Pakistan Cardiac Society Consensus / Guideline Recommendations for Heart Failure (Full Document Unopened)"
+  source_org: "Pakistan Cardiac Society (PCS)"
+  year: 2024
+  url_or_doi: "TODO-VERIFY (https://pakheartjournal1.pcs.org.pk/)"
+  evidence_level: "Local Consensus Stub (Pending Document Access)"
+  last_checked: "2026-12-08"
+  verified_by: "pending"
+
+- id: "EV-PK-PES-STUB"
+  topic: "Pakistan Endocrine Society / PROMPT Type 2 Diabetes Protocol (Unopened Stub)"
+  linked_features: ["polyuria", "polydipsia", "age", "obesity"]
+  clinical_synonyms: ["pakistan endocrine society", "prompt diabetes pakistan", "local glycemic care"]
+  claim_paraphrase: "TODO-VERIFY"
+  source_title: "Pakistan Endocrine Society PROMPT Type 2 Diabetes Management Recommendations (Full Document Unopened)"
+  source_org: "Pakistan Endocrine Society (PES)"
+  year: 2024
+  url_or_doi: "TODO-VERIFY (https://pakendosociety.org/)"
+  evidence_level: "Local Consensus Stub (Pending Document Access)"
+  last_checked: "2026-12-08"
+  verified_by: "pending"
+
+- id: "EV-PK-MOH-STUB"
+  topic: "Pakistan MoNHSR&C National NCD Primary Care Operational Protocol (Unopened Stub)"
+  linked_features: ["age", "sc", "hemo", "high_blood_pressure", "polyuria"]
+  clinical_synonyms: ["pakistan ministry of national health services", "bhu ncd protocol", "uhc benefit package"]
+  claim_paraphrase: "TODO-VERIFY"
+  source_title: "Ministry of National Health Services National Action Framework for NCDs Primary Care Protocols (Full PDF Unopened)"
+  source_org: "Ministry of National Health Services, Regulations & Coordination (Pakistan)"
+  year: 2024
+  url_or_doi: "TODO-VERIFY (https://www.nhsrc.gov.pk/)"
+  evidence_level: "National Policy Stub (Pending Document Access)"
+  last_checked: "2026-12-08"
+  verified_by: "pending"

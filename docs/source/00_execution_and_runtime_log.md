@@ -166,3 +166,26 @@ This living log tracks every chronological step performed, architectural changes
   - `mypy src --ignore-missing-imports` -> **`Success: no issues found in 109 source files`**
   - `pytest tests/ --cov=src/cdss --cov-fail-under=85` -> **`58 passed, 20 warnings` in `217.35s (0:03:37)` — `src/cdss` coverage `94.13%` (`2,438 / 2,590` statements; `src/cdss/explain` `97%`)**
   - `verify_artifacts()` & `docs-check` -> **`ALL CHECKS PASSED CLEANLY`** (`Governance ER Proxy: 0.9659 | SR Proxy: 1.0`).
+
+---
+
+## Log Entry [2026-12-08 13:22–20:22] — §6 P8 Evidence Grounding, P9 Governance/Security (`GATE G6`) & Desktop Backend Fix
+- **Step 1 (Phase P8 Offline Guideline KB & Deterministic Retrieval — `src/cdss/evidence/`):**
+  - Authored curated YAML evidence cards under `src/cdss/evidence/kb/{ckd_kdigo,diabetes_ada_who,heart_failure_esc,ed_triage_esi,pakistan_moh_stubs}.yaml` (`9` paraphrased `<=40`-word cards from opened KDIGO 2024, ADA 2024, ESC 2021, WHO PEN 2020, and AHRQ ESI sources + `3` unopened Pakistan PCS/PES/MoNHSR&C `TODO-VERIFY` stubs), validated by Pydantic `EvidenceCardSpec` in `cards.py`.
+  - Implemented `KBEvidenceRetriever` (`BM25Okapi` + `TfidfVectorizer` + clinical synonym expansion over top-8 SHAP drivers + `linked_features` exact fallback + mandatory `"pending clinician review"` status) and `evaluate_p8_evidence_retrieval()` -> `reports/metrics/p8_evidence_eval.json` (`91.67%` driver keyword concordance, 100% deterministic & cited) + `reports/tables/p8_spot_check_table.csv` (blank `clinician_review_supervisor` column).
+- **Step 2 (Phase P9 Governance, Security, Auditability & `GATE G6` — `src/cdss/governance/`):**
+  - Implemented GORE goal hierarchy + `R-001..R-016` traceability matrix + 4 cross-cutting aspect decorators (`@enforce_input_validation_gate`, `@enforce_pii_redaction`, `@enforce_role_explanation_filter`, `@enforce_audit_logging`) in `requirements.py` & `roles.py`, alongside live project-defined ER (`1.0000`) & SR (`1.0000`) proxy checks.
+  - Implemented `CanonicalAuditLedger` (`SHA256(prev_hash || canonical_json(record))` + `verify_chain()` + clinician override feedback) in `audit_log.py`, `GovernanceKillSwitch` + `TrainingDistributionGuard` (feature range + regularized Mahalanobis + `IsolationForest` OOD + SHA-256 model integrity + module flags returning `"model unavailable/insufficient data — use clinical judgement"`) in `killswitch.py`, data-driven Model Cards & 1-page AI Care Labels in `model_card.py` / `care_label.py` -> `reports/governance/*.{json,md}`, adapted Schwarz (2025) 3-family checklist (`9 Addressed / 1 Partial / 1 Not addressed`) + FIXAIH checklist in `audit_checklist.py`, and FTA diagram `reports/figures/p9_fault_tree.png` in `fault_tree.py`.
+  - Expanded [`04_requirements_and_governance.md`](04_requirements_and_governance.md), [`09_regulatory_disclaimer.md`](09_regulatory_disclaimer.md) (EU AI Act `2024/1689`, US FDA CDS `§520(o)(1)(E)`, Pakistan DRAP `Medical Devices Rules 2017`), [`10_open_questions.md`](10_open_questions.md), and [`05_module_reference.md`](05_module_reference.md).
+- **Step 3 (Desktop `127.0.0.1:8000` Unreachable / `console=False` Uvicorn Crash Fix & Rebuilt `.exe`):**
+  - Diagnosed silent Windows `.exe` backend startup crash: `Interpretable-CDSS.spec` (`console=False`) leaves `sys.stdout`/`sys.stderr` as `None`, causing Uvicorn's default `LOGGING_CONFIG` formatter to raise `ValueError: Unable to configure formatter 'default'`; additionally, React `api.js` masked non-200 HTTP errors under the offline message.
+  - Fixed `desktop/main_desktop.py` (`os.devnull` stream guards, `log_config=None`, 30s bind timeout, startup error logging) and `react_app/src/services/api.js`; rebuilt `react_app/dist/` (`vite build` in `7.53s`) and `dist/Interpretable-CDSS/Interpretable-CDSS.exe` (`78,401,877` bytes via `PyInstaller`).
+- **Failures & Fixes Recorded:**
+  - *Failure (`mypy` Python 3.10 backslash syntax inside f-string in `model_card.py:161` & unannotated `covered_tokens` in `evaluator.py:84`):* Moved dict summary outside f-string and added explicit `Set[str]` annotation.
+  - *Failure (`test_p8_evaluator_writes_clean_summary_to_tmp`):* `csv_out.relative_to(PROJECT_ROOT)` raised `ValueError` on `tmp_path` outside workspace; guarded with `csv_out.is_relative_to(PROJECT_ROOT)`.
+- **Final Verified Run (`python scripts/make_pipeline.py check`, `exit 0`):**
+  - `ruff check src tests ml_pipeline scripts tools desktop` -> **`All checks passed!`**
+  - `black --check` -> **`86 files would be left unchanged.`**
+  - `mypy src desktop --ignore-missing-imports` -> **`Success: no issues found in 113 source files`**
+  - `pytest tests/ --cov=src/cdss --cov-fail-under=85` -> **`66 passed, 22 warnings` in `326.72s (0:05:26)` — `src/cdss` coverage `91.68%` (`2,966 / 3,235` statements)**
+  - `verify_artifacts()` & `docs-check` -> **`ALL CHECKS PASSED CLEANLY.`**

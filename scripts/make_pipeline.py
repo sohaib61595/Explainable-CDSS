@@ -43,6 +43,8 @@ REQUIRED_METRICS = [
     "p6_model_comparisons.json",
     "p7_explainability_summary.json",
     "p7_worked_examples.json",
+    "p8_evidence_eval.json",
+    "p9_governance_audit.json",
 ]
 
 REQUIRED_DOCS = [
@@ -107,7 +109,7 @@ def main():
         verify_docs_only()
     elif cmd == "check":
         subprocess.check_call(
-            [sys.executable, "-m", "ruff", "check", "src", "tests", "ml_pipeline", "scripts", "tools"],
+            [sys.executable, "-m", "ruff", "check", "src", "tests", "ml_pipeline", "scripts", "tools", "desktop"],
             cwd=BASE_DIR,
         )
         subprocess.check_call(
@@ -121,11 +123,13 @@ def main():
                 "tests/test_p0_p3_gates.py",
                 "tests/test_p4_to_p6_gates.py",
                 "tests/test_p7_explainability.py",
+                "tests/test_p8_p9_governance.py",
+                "desktop",
             ],
             cwd=BASE_DIR,
         )
         subprocess.check_call(
-            [sys.executable, "-m", "mypy", "src", "--ignore-missing-imports"],
+            [sys.executable, "-m", "mypy", "src", "desktop", "--ignore-missing-imports"],
             cwd=BASE_DIR,
         )
         subprocess.check_call(

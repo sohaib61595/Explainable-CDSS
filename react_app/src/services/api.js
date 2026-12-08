@@ -152,6 +152,10 @@ export async function predictCDSS(patient, viewerRole = "clinician", killSwitchA
     killSwitchActive
   };
 
+  let fallbackReason = killSwitchActive
+    ? "Clinician manual safety kill-switch activated."
+    : "Local Python ML inference backend (127.0.0.1:8000) unreachable — start backend via 'uvicorn ml_pipeline.server:app --host 127.0.0.1 --port 8000' (or launch Interpretable-CDSS.exe).";
+
   try {
     const res = await fetch(`${apiBase}/api/predict`, {
       method: "POST",
@@ -162,6 +166,8 @@ export async function predictCDSS(patient, viewerRole = "clinician", killSwitchA
       const json = await res.json();
       return { ...json.data, backend_connected: true };
     }
+    const errBody = await res.text().catch(() => "");
+    fallbackReason = `Backend API returned HTTP ${res.status}: ${errBody || res.statusText}`;
   } catch (err) {
     console.warn("Backend API unreachable; entering Safe Fallback state:", err);
   }
@@ -179,11 +185,7 @@ export async function predictCDSS(patient, viewerRole = "clinician", killSwitchA
       safe_fallback_active: true,
       ml_inference_allowed: false,
       status: "SAFE_FALLBACK_ACTIVE",
-      trigger_reasons: [
-        killSwitchActive
-          ? "Clinician manual safety kill-switch activated."
-          : "Local Python ML inference backend (127.0.0.1:8000) unreachable."
-      ],
+      trigger_reasons: [fallbackReason],
       fallback_guidance:
         "ML inference is safely suppressed (§9 & L8 Kill-Switch). Rely directly on recorded bedside vitals and clinical examination."
     },

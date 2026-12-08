@@ -1,0 +1,25 @@
+- id: "EV-HF-01"
+  topic: "Heart Failure Phenotyping by Ejection Fraction & Natriuretic Peptides"
+  linked_features: ["ejection_fraction", "age", "anaemia"]
+  clinical_synonyms: ["lvef", "ejection fraction", "left ventricular systolic dysfunction", "hfref", "natriuretic peptide", "bnp"]
+  claim_paraphrase: "Reduced Left Ventricular Ejection Fraction (LVEF <=40%) defines HFrEF alongside borderline (41–49%) and preserved (>=50%) phenotypes, requiring natriuretic peptide correlation and structured clinical confirmation."
+  source_title: "2021 ESC Guidelines for the Diagnosis and Treatment of Acute and Chronic Heart Failure"
+  source_org: "European Society of Cardiology (ESC)"
+  year: 2021
+  url_or_doi: "https://doi.org/10.1093/eurheartj/ehab368"
+  evidence_level: "Class I Clinical Guideline"
+  last_checked: "2026-12-08"
+  verified_by: "pending"
+
+- id: "EV-HF-02"
+  topic: "Heart Failure Cardiorenal Syndrome & Electrolyte Surveillance"
+  linked_features: ["serum_creatinine", "serum_sodium", "egfr_ckd_epi_2021", "creatinine_phosphokinase", "high_blood_pressure", "platelets", "smoking", "diabetes"]
+  clinical_synonyms: ["serum creatinine", "hyponatremia", "serum sodium", "cardiorenal", "renal dysfunction", "egfr", "blood pressure"]
+  claim_paraphrase: "Baseline and serial serum creatinine, eGFR, and electrolyte monitoring are essential in heart failure to detect cardiorenal congestion, guide diuretic tolerance, and evaluate prognosis."
+  source_title: "2021 ESC Guidelines for the Diagnosis and Treatment of Acute and Chronic Heart Failure"
+  source_org: "European Society of Cardiology (ESC)"
+  year: 2021
+  url_or_doi: "https://doi.org/10.1093/eurheartj/ehab368"
+  evidence_level: "Class I Clinical Guideline"
+  last_checked: "2026-12-08"
+  verified_by: "pending"

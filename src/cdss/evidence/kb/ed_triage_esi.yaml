@@ -1,0 +1,25 @@
+- id: "EV-TRI-01"
+  topic: "Emergency Severity Index (ESI) Vital-Sign Danger Zone Up-Triage"
+  linked_features: ["o2sat", "heartrate", "resprate", "sbp", "dbp", "temperature", "shock_index", "pulse_pressure", "mean_arterial_pressure"]
+  clinical_synonyms: ["hypoxemia", "spo2", "tachycardia", "heart rate", "respiratory rate", "tachypnea", "hypotension", "danger zone vitals"]
+  claim_paraphrase: "At ESI Decision Point D, adult heart rate >100 bpm, respiratory rate >20/min, oxygen saturation <92%, or acute hypotension warrant considering urgent up-triage to ESI Level 2."
+  source_title: "Emergency Severity Index (ESI): A Triage Tool for Emergency Department Care, Version 4 Implementation Handbook"
+  source_org: "Agency for Healthcare Research and Quality (AHRQ)"
+  year: 2012
+  url_or_doi: "AHRQ Publication No. 12-0014"
+  evidence_level: "Validated Emergency Triage Standard"
+  last_checked: "2026-12-08"
+  verified_by: "pending"
+
+- id: "EV-TRI-02"
+  topic: "Emergency Triage High-Risk Chief Complaints & Missing Vital Signs"
+  linked_features: ["pain_score", "cc_chest_pain", "cc_dyspnea", "cc_altered_mental", "cc_trauma", "cc_abd_pain", "resprate_missing_ind", "sbp_missing_ind", "o2sat_missing_ind"]
+  clinical_synonyms: ["chest pain", "dyspnea", "altered mental status", "severe pain", "trauma", "unrecorded vitals", "immediate bedside evaluation"]
+  claim_paraphrase: "High-risk symptoms such as chest pain, acute dyspnea, altered mental status, or unrecorded resuscitation vitals supersede normal vital measurements and require immediate bedside physician judgment."
+  source_title: "Emergency Severity Index (ESI): A Triage Tool for Emergency Department Care, Version 4 Implementation Handbook"
+  source_org: "Agency for Healthcare Research and Quality (AHRQ)"
+  year: 2012
+  url_or_doi: "AHRQ Publication No. 12-0014"
+  evidence_level: "Validated Emergency Triage Standard"
+  last_checked: "2026-12-08"
+  verified_by: "pending"

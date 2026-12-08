@@ -22,8 +22,11 @@ While the exact author-year keys and findings (`L1`–`L11`) were provided in th
 
 ## 2. Regional Pakistani Clinical Guidelines & Localization
 
-- **Pakistan Cardiac Society (PCS) local HFrEF protocol DOI/edition:** Marked `TODO-VERIFY` in `configs/evidence_cards.json` (`EV-HF-02`); international fallback uses verified ESC 2021 Heart Failure Guidelines (`DOI: 10.1093/eurheartj/ehab368`).
-- **Pakistan Endocrine Society (PES) local T2D consensus edition:** Marked `TODO-VERIFY`; international evidence cards currently cite verified ADA 2024 Standards of Care (`DOI: 10.2337/dc24-S002`) and WHO PEN 2020 (`ISBN: 978-92-4-000922-6`).
+- **Unopened Pakistan Guideline Stubs (`src/cdss/evidence/kb/pakistan_moh_stubs.yaml`):** Per P8 zero-fabrication policy, full-text local guidance documents that could not be opened directly in-session are stored as formal stubs (`verified_by: pending`, `claim_paraphrase: TODO-VERIFY`) rather than inferred:
+  - **`EV-PK-PCS-STUB`:** Pakistan Cardiac Society (PCS) local HFrEF protocol (`https://pakheartjournal1.pcs.org.pk/` -> `TODO-VERIFY`; international fallback uses verified ESC 2021 Heart Failure Guidelines `DOI: 10.1093/eurheartj/ehab368`).
+  - **`EV-PK-PES-STUB`:** Pakistan Endocrine Society (PES / PROMPT) Type 2 Diabetes consensus (`https://pakendosociety.org/` -> `TODO-VERIFY`; international fallback cites verified ADA 2024 `DOI: 10.2337/dc24-S002` & WHO PEN 2020 `ISBN: 978-92-4-000922-6`).
+  - **`EV-PK-MOH-STUB`:** Ministry of National Health Services, Regulations & Coordination (MoNHSR&C) National NCD Primary Care Operational Protocol (`https://www.nhsrc.gov.pk/` -> `TODO-VERIFY`).
+- **Pending Human Supervisor Review (`reports/tables/p8_spot_check_table.csv`):** All active P8 guideline cards enforce `"pending clinician review"` until a verified clinician reviews the exported spot-check table and signs the `clinician_review_supervisor` column.
 
 ---
 
@@ -47,3 +50,11 @@ While the exact author-year keys and findings (`L1`–`L11`) were provided in th
 - **Apollo CKD `bu` Blood Urea vs BUN Units (`TODO-VERIFY`):** In `chronic_kidney_disease.csv`, `bu` represents serum blood urea measurements without explicit assay unit metadata distinguishing whole blood urea (mg/dL, requiring `Urea / 2.1428` conversion to BUN) from direct BUN. Per `Operating Rule #1`, `ClinicalDerivedTransformer` omits `bun_creatinine_ratio` on `ckd` until verified against the source clinical protocol.
 - **WHO Hemoglobin Threshold Modifiers (`TODO-VERIFY`):** Adult non-pregnant sea-level WHO (2011) thresholds (`< 13.0 g/dL` male, `< 12.0 g/dL` female) are enforced strictly when both `hemo` and `sex` exist; pregnancy-trimester (`< 11.0 g/dL`) and high-altitude Northern Pakistan haemoglobin adjustments are marked `TODO-VERIFY` and not automatically applied.
 - **Underpowered Subgroup Fairness Cells (`P6`):** In `pakistan_heart_failure.csv`, patients aged `< 45` total `n = 18` with only `1` positive mortality event, flagged automatically as `INSUFFICIENT_EVIDENCE` (`reports/metrics/p6_subgroups.json`). Fair generalization conclusions require larger multi-center sampling.
+
+---
+
+## 6. Governance Catalogue & Formula Verifications (`P9` -> `TODO-VERIFY`)
+
+- **Schwarz (2025) Original Verbatim 30-Question Audit Catalogue:** The workspace self-audit (`src/cdss/governance/audit_checklist.py`) implements an explicit **ADAPTED SELF-ASSESSMENT** across the three literature families (`Conceptual Basics`, `Data & Algorithm Design`, `Assessment Metrics`). Obtaining the authors' verbatim 30-item questionnaire from the primary publication remains **`TODO-VERIFY`**.
+- **Nazar (2026) Author Formula Constants for ER / SR:** Exact mathematical weightings/constants from Nazar (2026) were not directly readable in workspace documents; `src/cdss/governance/requirements.py` (`compute_p9_er_sr_proxies`) clearly reports project-defined operational proxies (`ER_project`, `SR_project`) without claiming author equivalence (`TODO-VERIFY`).
+- **Pakistan DRAP AI/ML-Specific SaMD Sub-Guidance:** Broad Medical Devices Rules 2017 definitions apply to medical software under DRAP MDB; dedicated Pakistani AI/ML continuous-learning review guidance remains **`TODO-VERIFY`**.

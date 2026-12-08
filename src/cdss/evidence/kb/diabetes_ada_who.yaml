@@ -1,0 +1,25 @@
+- id: "EV-DM-01"
+  topic: "Type 2 Diabetes Classic Hyperglycemic Symptoms & Laboratory Confirmation"
+  linked_features: ["polyuria", "polydipsia", "polyphagia", "sudden_weight_loss", "visual_blurring", "bgr"]
+  clinical_synonyms: ["polyuria", "excessive urination", "polydipsia", "excessive thirst", "weight loss", "hyperglycemia", "hba1c", "fasting glucose"]
+  claim_paraphrase: "Classic osmotic symptoms including polyuria, polydipsia, and unexplained weight loss require confirmatory plasma glucose (>=126 mg/dL fasting or >=200 mg/dL random) or standardized HbA1c (>=6.5%) testing."
+  source_title: "Standards of Care in Diabetes—2024 (Section 2: Diagnosis and Classification of Diabetes)"
+  source_org: "American Diabetes Association (ADA)"
+  year: 2024
+  url_or_doi: "https://doi.org/10.2337/dc24-S002"
+  evidence_level: "Clinical Practice Standards"
+  last_checked: "2026-12-08"
+  verified_by: "pending"
+
+- id: "EV-DM-02"
+  topic: "Primary Health Care Integrated Diabetes & Cardiometabolic Assessment"
+  linked_features: ["age", "gender", "obesity", "weakness", "irritability", "delayed_healing", "partial_paresis", "alopecia", "itching"]
+  clinical_synonyms: ["primary care screening", "obesity", "wound healing", "weakness", "fatigue", "age", "ncd protocol"]
+  claim_paraphrase: "In resource-constrained primary health facilities, WHO PEN outlines integrated risk-based glycemic and cardiovascular assessment, structured lifestyle counseling, urine dipstick screening, and timely physician escalation."
+  source_title: "WHO Package of Essential Noncommunicable (PEN) Disease Interventions for Primary Health Care"
+  source_org: "World Health Organization (WHO)"
+  year: 2020
+  url_or_doi: "ISBN: 978-92-4-000922-6"
+  evidence_level: "Primary Care Operational Guideline"
+  last_checked: "2026-12-08"
+  verified_by: "pending"

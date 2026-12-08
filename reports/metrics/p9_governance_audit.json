@@ -1,0 +1,513 @@
+{
+  "p8_evidence_evaluation": {
+    "total_kb_cards": 12,
+    "active_verified_source_cards": 9,
+    "unopened_todo_verify_stubs": [
+      "EV-PK-MOH-STUB",
+      "EV-PK-PCS-STUB",
+      "EV-PK-PES-STUB"
+    ],
+    "deterministic_retrieval_verified": true,
+    "all_displayed_claims_have_citations": true,
+    "all_pending_claims_marked_pending_clinician_review": true,
+    "overall_driver_keyword_concordance_pct": 91.67,
+    "cohort_summaries": {
+      "heart_failure": {
+        "synthetic_cohort": false,
+        "cases_evaluated": 3,
+        "drivers_covered": 14,
+        "drivers_evaluated": 15,
+        "keyword_concordance_pct": 93.33
+      },
+      "diabetes_early": {
+        "synthetic_cohort": false,
+        "cases_evaluated": 3,
+        "drivers_covered": 14,
+        "drivers_evaluated": 15,
+        "keyword_concordance_pct": 93.33
+      },
+      "ckd": {
+        "synthetic_cohort": false,
+        "cases_evaluated": 3,
+        "drivers_covered": 12,
+        "drivers_evaluated": 15,
+        "keyword_concordance_pct": 80.0
+      },
+      "ed_triage": {
+        "synthetic_cohort": true,
+        "cases_evaluated": 3,
+        "drivers_covered": 15,
+        "drivers_evaluated": 15,
+        "keyword_concordance_pct": 100.0
+      }
+    },
+    "spot_check_table_path": "reports/tables/p8_spot_check_table.csv"
+  },
+  "gore_goal_model": {
+    "G-TRUST": {
+      "name": "Clinical Trust & Local Explainability",
+      "subgoals": [
+        "Exact additive attributions",
+        "Human-readable surrogate rules",
+        "Deterministic bilingual templates"
+      ],
+      "requirement_ids": [
+        "R-001",
+        "R-002",
+        "R-003",
+        "R-004"
+      ]
+    },
+    "G-CONSISTENCY": {
+      "name": "Rule Consistency, Directionality & Agreement",
+      "subgoals": [
+        "Zero rule conflicts & 100% coverage",
+        "Clinical expectation flagging",
+        "Tri-explainer agreement"
+      ],
+      "requirement_ids": [
+        "R-005",
+        "R-006"
+      ]
+    },
+    "G-EVIDENCE": {
+      "name": "Offline Guideline Evidence Grounding",
+      "subgoals": [
+        "Verified <= 40-word YAML cards",
+        "Clinician review gating",
+        "Deterministic synonym retrieval"
+      ],
+      "requirement_ids": [
+        "R-007",
+        "R-008"
+      ]
+    },
+    "G-SAFETY": {
+      "name": "Fail-Safe Gating, OOD Guard & Integrity",
+      "subgoals": [
+        "Compliance gate",
+        "Range + Mahalanobis + IsolationForest OOD guard",
+        "Model SHA-256 verification",
+        "Module feature flags"
+      ],
+      "requirement_ids": [
+        "R-009",
+        "R-010",
+        "R-011",
+        "R-012"
+      ]
+    },
+    "G-PRIVACY": {
+      "name": "Zero-PII Privacy & Tamper-Evident Auditability",
+      "subgoals": [
+        "Aspect PII stripping",
+        "Role-filtered explanation disclosure",
+        "Canonical SHA-256 JSONL audit chain"
+      ],
+      "requirement_ids": [
+        "R-013",
+        "R-014",
+        "R-015",
+        "R-016"
+      ]
+    }
+  },
+  "requirements_traceability_matrix": [
+    {
+      "id": "R-001",
+      "goal": "G-TRUST",
+      "category": "Explainability",
+      "statement": "TreeSHAP path-dependent additivity max abs error <= 1e-6.",
+      "code": "src/cdss/explain/shap_engine.py",
+      "test": "tests/test_p7_explainability.py::test_p7_treeshap_dual_additivity_and_correlation_clusters"
+    },
+    {
+      "id": "R-002",
+      "goal": "G-TRUST",
+      "category": "Explainability",
+      "statement": "Emit Ortigossa (2024) cluster warnings when |rho| > 0.80.",
+      "code": "src/cdss/explain/shap_engine.py",
+      "test": "tests/test_p7_explainability.py::test_p7_treeshap_dual_additivity_and_correlation_clusters"
+    },
+    {
+      "id": "R-003",
+      "goal": "G-TRUST",
+      "category": "Explainability",
+      "statement": "Deliver deterministic template EN/UR narratives without LLM calls.",
+      "code": "src/cdss/explain/narrative.py",
+      "test": "tests/test_p7_explainability.py::test_p7_stability_sparsity_bilingual_narratives_and_roles"
+    },
+    {
+      "id": "R-004",
+      "goal": "G-TRUST",
+      "category": "Performance",
+      "statement": "Keep 1,000-patient CPU prediction+SHAP+narrative p95 <= 50 ms.",
+      "code": "src/cdss/eval/latency.py",
+      "test": "tests/test_p7_explainability.py::test_p7_single_patient_latency_benchmark_structure"
+    },
+    {
+      "id": "R-005",
+      "goal": "G-CONSISTENCY",
+      "category": "FormalRules",
+      "statement": "Verify CART depth <= 4 completeness=1.0 and 0 pairwise conflicts.",
+      "code": "src/cdss/explain/surrogate_rules.py",
+      "test": "tests/test_p7_explainability.py::test_p7_surrogate_depth_cap_completeness_consistency_and_faithfulness"
+    },
+    {
+      "id": "R-006",
+      "goal": "G-CONSISTENCY",
+      "category": "ClinicalSanity",
+      "statement": "Flag expectation direction mismatches as REVIEW_NEEDED without hiding.",
+      "code": "src/cdss/explain/sanity.py",
+      "test": "tests/test_p7_explainability.py::test_p7_clinical_expectation_concordance_preserves_disagreements"
+    },
+    {
+      "id": "R-007",
+      "goal": "G-EVIDENCE",
+      "category": "Evidence",
+      "statement": "Enforce <= 40-word paraphrased YAML cards or TODO-VERIFY stubs.",
+      "code": "src/cdss/evidence/cards.py",
+      "test": "tests/test_p8_p9_governance.py::test_p8_kb_yaml_schema_and_pending_review_flags"
+    },
+    {
+      "id": "R-008",
+      "goal": "G-EVIDENCE",
+      "category": "Evidence",
+      "statement": "Retrieve top-8 driver citations deterministically with pending clinician review notice.",
+      "code": "src/cdss/evidence/retriever.py",
+      "test": "tests/test_p8_p9_governance.py::test_p8_deterministic_retrieval_synonym_fallback_and_eval"
+    },
+    {
+      "id": "R-009",
+      "goal": "G-SAFETY",
+      "category": "SecuritySafety",
+      "statement": "Block missing >50% or out-of-range inputs via input validation aspect.",
+      "code": "src/cdss/governance/requirements.py",
+      "test": "tests/test_p8_p9_governance.py::test_p9_aspect_decorators_gate_redaction_role_and_audit"
+    },
+    {
+      "id": "R-010",
+      "goal": "G-SAFETY",
+      "category": "SecuritySafety",
+      "statement": "Detect OOD vectors via range + Mahalanobis + IsolationForest and fallback.",
+      "code": "src/cdss/governance/killswitch.py",
+      "test": "tests/test_p8_p9_governance.py::test_p9_killswitch_ood_hash_and_feature_flags"
+    },
+    {
+      "id": "R-011",
+      "goal": "G-SAFETY",
+      "category": "SecuritySafety",
+      "statement": "Verify model file SHA-256 hash; suppress ML on mismatch.",
+      "code": "src/cdss/governance/killswitch.py",
+      "test": "tests/test_p8_p9_governance.py::test_p9_killswitch_ood_hash_and_feature_flags"
+    },
+    {
+      "id": "R-012",
+      "goal": "G-SAFETY",
+      "category": "SecuritySafety",
+      "statement": "Honor config + runtime disabled_modules feature flag with exact fallback string.",
+      "code": "src/cdss/governance/killswitch.py",
+      "test": "tests/test_p8_p9_governance.py::test_p9_killswitch_ood_hash_and_feature_flags"
+    },
+    {
+      "id": "R-013",
+      "goal": "G-PRIVACY",
+      "category": "Privacy",
+      "statement": "Strip all 14+ direct PII fields via aspect redaction before storage/logging.",
+      "code": "src/cdss/governance/requirements.py",
+      "test": "tests/test_p8_p9_governance.py::test_p9_aspect_decorators_gate_redaction_role_and_audit"
+    },
+    {
+      "id": "R-014",
+      "goal": "G-PRIVACY",
+      "category": "Privacy",
+      "statement": "Project patient views without technical SHAP or raw biomarker numerics.",
+      "code": "src/cdss/governance/roles.py",
+      "test": "tests/test_p8_p9_governance.py::test_p9_aspect_decorators_gate_redaction_role_and_audit"
+    },
+    {
+      "id": "R-015",
+      "goal": "G-PRIVACY",
+      "category": "Auditability",
+      "statement": "Log predictions in append-only canonical SHA256(prev || body) JSONL ledger.",
+      "code": "src/cdss/governance/audit_log.py",
+      "test": "tests/test_p8_p9_governance.py::test_p9_canonical_audit_ledger_and_tamper_detection"
+    },
+    {
+      "id": "R-016",
+      "goal": "G-PRIVACY",
+      "category": "Auditability",
+      "statement": "Fail verify_chain() on any record mutation, deletion, or hash tamper.",
+      "code": "src/cdss/governance/audit_log.py",
+      "test": "tests/test_p8_p9_governance.py::test_p9_canonical_audit_ledger_and_tamper_detection"
+    }
+  ],
+  "role_use_cases": [
+    {
+      "role_id": "clinician",
+      "primary_actors": [
+        "Medical Officer",
+        "Primary Care GP",
+        "BHU Physician"
+      ],
+      "use_cases": [
+        "UC-CL-01: Inspect calibrated disease risk probability alongside 95% confidence bounds.",
+        "UC-CL-02: Review top-k TreeSHAP clinical unit attributions and correlated cluster caveats.",
+        "UC-CL-03: Verify depth <= 4 IF-THEN surrogate rules and expectation concordance flags.",
+        "UC-CL-04: Read cited offline guideline cards marked 'pending clinician review' and record feedback override."
+      ],
+      "allowed_fields": [
+        "probability_pct",
+        "risk_band",
+        "top_k_shap_drivers",
+        "surrogate_rule_triggered",
+        "narrative_en",
+        "narrative_ur",
+        "evidence_cards"
+      ]
+    },
+    {
+      "role_id": "patient",
+      "primary_actors": [
+        "Patient",
+        "Caregiver"
+      ],
+      "use_cases": [
+        "UC-PT-01: View plain-language EN/UR screening risk band without clinical jargon.",
+        "UC-PT-02: View natural frequency framing (X out of 100) while hiding numeric lab/SHAP internals."
+      ],
+      "allowed_fields": [
+        "risk_band_key",
+        "risk_band_plain",
+        "summary_en",
+        "summary_ur",
+        "natural_frequency"
+      ]
+    },
+    {
+      "role_id": "developer_auditor",
+      "primary_actors": [
+        "Clinical AI Auditor",
+        "Safety Engineer",
+        "ML Developer"
+      ],
+      "use_cases": [
+        "UC-AU-01: Verify exact TreeSHAP additivity error (<= 1e-6) and surrogate leaf coverage.",
+        "UC-AU-02: Verify model SHA-256 hash integrity, config/data provenance hashes, and OOD telemetry.",
+        "UC-AU-03: Audit append-only SHA-256 JSONL chain integrity via `verify_chain()`."
+      ],
+      "allowed_fields": [
+        "model_version",
+        "model_family",
+        "model_hash",
+        "config_sha256",
+        "data_sha256",
+        "shap_additivity_max_abs_err",
+        "ood_status"
+      ]
+    }
+  ],
+  "er_sr_project_proxies": {
+    "proxy_disclaimer": "Project-defined ER and SR operational proxies modeled on Nazar (2026); exact author formula constants in the paper text were not readable verbatim and are not claimed.",
+    "er_definition": "Mean of tree additivity pass rate, verified surrogate rate, role-appropriate Gate G5 views, and cited pending-review evidence delivery.",
+    "sr_definition": "Pass fraction across automated P9 security, privacy, hash-chain tamper, and safety kill-switch checks.",
+    "explainability_rate_proxy": 1.0,
+    "security_rate_proxy": 1.0,
+    "er_components": {
+      "treeshap_additivity_rate": 1.0,
+      "surrogate_verified_rate": 1.0,
+      "role_appropriate_view_rate": 1.0,
+      "evidence_citation_badge_rate": 1.0
+    },
+    "sr_checks": {
+      "R-013_aspect_pii_redaction": true,
+      "R-014_role_patient_privacy": true,
+      "R-015_canonical_hash_chain_valid": true,
+      "R-016_tamper_detection_triggered": true,
+      "R-009_compliance_gate_fallback": true,
+      "R-011_model_hash_mismatch_fallback": true,
+      "R-012_feature_flag_fallback": true
+    }
+  },
+  "fixaih_six_guidelines": [
+    {
+      "pillar": "1. Data Quality",
+      "status": "VERIFIED",
+      "evidence_path": "reports/metrics/missingness_audit.json; reports/tables/profile_*.csv; src/cdss/data/leakage_audit.py"
+    },
+    {
+      "pillar": "2. Transparency",
+      "status": "VERIFIED",
+      "evidence_path": "reports/metrics/p5_model_selection.json; reports/metrics/p6_ablations.json; docs/source/02_model_card.md"
+    },
+    {
+      "pillar": "3. Interpretability-by-Design",
+      "status": "VERIFIED",
+      "evidence_path": "reports/metrics/p7_explainability_summary.json; src/cdss/explain/; reports/figures/*_shap_*.png"
+    },
+    {
+      "pillar": "4. Stakeholder Education",
+      "status": "VERIFIED",
+      "evidence_path": "src/cdss/evidence/kb/*.yaml; src/cdss/explain/narrative.py; react_app/src/views/AboutModel.jsx"
+    },
+    {
+      "pillar": "5. Regulatory Compliance",
+      "status": "VERIFIED",
+      "evidence_path": "docs/source/09_regulatory_disclaimer.md; src/cdss/governance/killswitch.py; .gitignore"
+    },
+    {
+      "pillar": "6. Continuous Real-World Evaluation",
+      "status": "PROSPECTIVE_PENDING",
+      "evidence_path": "reports/metrics/noise_robustness.json; docs/source/10_open_questions.md (prospective Pakistani BHU validation TODO-VERIFY)"
+    }
+  ],
+  "schwarz_inspired_self_audit": {
+    "adapted_disclaimer": "ADAPTED SELF-ASSESSMENT modeled on Schwarz (2025) three-family clinical ML audit criteria (Conceptual Basics / Data & Algorithm Design / Assessment Metrics). The paper's original verbatim 30-question catalogue was not directly readable in workspace files and is recorded as TODO-VERIFY.",
+    "total_items": 11,
+    "status_counts": {
+      "Addressed": 9,
+      "Partial": 1,
+      "Not addressed": 1
+    },
+    "items": [
+      {
+        "id": "SC-CB-01",
+        "family": "Conceptual Basics",
+        "criterion": "Clinical task definition, intended BHU role & human-in-the-loop boundary",
+        "status": "Addressed",
+        "evidence": "docs/source/02_model_card.md; docs/source/09_regulatory_disclaimer.md"
+      },
+      {
+        "id": "SC-CB-02",
+        "family": "Conceptual Basics",
+        "criterion": "Cohort provenance honesty (Pakistani HF vs regional Bangladesh/India/synthetic US ED)",
+        "status": "Addressed",
+        "evidence": "data_cards/{heart_failure,diabetes_early,ckd,ed_triage}.md; docs/source/03_datasets.md"
+      },
+      {
+        "id": "SC-CB-03",
+        "family": "Conceptual Basics",
+        "criterion": "Plain-language AI Care Label & per-module intended-use / contraindication disclosures",
+        "status": "Addressed",
+        "evidence": "src/cdss/governance/care_label.py; src/cdss/governance/model_card.py; reports/governance/"
+      },
+      {
+        "id": "SC-CB-04",
+        "family": "Conceptual Basics",
+        "criterion": "Original Schwarz (2025) verbatim 30-question item catalogue acquisition",
+        "status": "Partial",
+        "evidence": "docs/source/10_open_questions.md (adapted 3-family audit used; verbatim 30 questions marked TODO-VERIFY)"
+      },
+      {
+        "id": "SC-DA-01",
+        "family": "Data & Algorithm Design",
+        "criterion": "Fold-isolated imputation/winsorization/encoding & GroupKFold leakage prevention",
+        "status": "Addressed",
+        "evidence": "src/cdss/features/pipelines.py; reports/audit/leakage_*.json; tests/test_p4_to_p6_gates.py"
+      },
+      {
+        "id": "SC-DA-02",
+        "family": "Data & Algorithm Design",
+        "criterion": "Explicit handling of missingness flags, extreme biomarkers, and no-SMOTE calibration preservation",
+        "status": "Addressed",
+        "evidence": "reports/metrics/p6_ablations.json; configs/datasets/*.yaml; D-017/D-019"
+      },
+      {
+        "id": "SC-DA-03",
+        "family": "Data & Algorithm Design",
+        "criterion": "Active pre-inference safety controls: compliance gate, OOD detector, SHA-256 integrity, kill-switch",
+        "status": "Addressed",
+        "evidence": "src/cdss/governance/killswitch.py; src/cdss/governance/audit_log.py; tests/test_p8_p9_governance.py"
+      },
+      {
+        "id": "SC-AM-01",
+        "family": "Assessment Metrics",
+        "criterion": "Multi-seed discrimination + calibration (ECE/Brier/Platt) + DCA Net Benefit + 2,000-bootstrap CIs",
+        "status": "Addressed",
+        "evidence": "reports/metrics/p5_model_selection.json; src/cdss/models/calibration.py"
+      },
+      {
+        "id": "SC-AM-02",
+        "family": "Assessment Metrics",
+        "criterion": "Honest subgroup fairness evaluation with underpowered cells flagged INSUFFICIENT_EVIDENCE",
+        "status": "Addressed",
+        "evidence": "reports/metrics/p6_subgroups.json; src/cdss/eval/fairness.py"
+      },
+      {
+        "id": "SC-AM-03",
+        "family": "Assessment Metrics",
+        "criterion": "Verified TreeSHAP additivity, faithfulness, stability, sparsity, concordant rules & <50 ms latency",
+        "status": "Addressed",
+        "evidence": "reports/metrics/p7_explainability_summary.json; tests/test_p7_explainability.py"
+      },
+      {
+        "id": "SC-AM-04",
+        "family": "Assessment Metrics",
+        "criterion": "Prospective multi-site real-world clinical validation in rural Pakistani BHUs (HAAZIQ / local EHR)",
+        "status": "Not addressed",
+        "evidence": "docs/source/10_open_questions.md (retrospective/regional validation only; local BHU pilot prospective future work)"
+      }
+    ]
+  },
+  "fault_tree_leaves": [
+    {
+      "leaf_id": "FTA-L1",
+      "branch": "Input & Schema Failures",
+      "hazard": "Missing-Data Error\n(>50% nulls or unrecorded labs)",
+      "mitigation": "check_data_compliance() + FoldMissingnessIndicator + Kill-Switch fallback",
+      "test": "tests/test_xai_and_governance.py::test_l3_data_compliance_gate"
+    },
+    {
+      "leaf_id": "FTA-L2",
+      "branch": "Input & Schema Failures",
+      "hazard": "Unit Mismatch Error\n(mg/dL vs umol/L, C vs F, missing sex)",
+      "mitigation": "FeatureSpec unit contract + VitalPlausibility (\u00b0C->\u00b0F) + CKD urea guard",
+      "test": "tests/test_p0_p3_gates.py; tests/test_p4_to_p6_gates.py"
+    },
+    {
+      "leaf_id": "FTA-L3",
+      "branch": "Model & Calibration Failures",
+      "hazard": "Prevalence / Cohort Shift\n(Sylhet 61.5% -> BHU community rate)",
+      "mitigation": "Bayes log-odds prior-shift slider + regional provenance disclosure banner",
+      "test": "tests/test_adapters_and_audits.py::test_api_predict_honors_diabetes_prior_shift_slider"
+    },
+    {
+      "leaf_id": "FTA-L4",
+      "branch": "Model & Calibration Failures",
+      "hazard": "Stale or Corrupted Model\n(artifact drift or binary tamper)",
+      "mitigation": "GovernanceKillSwitch SHA-256 verification + manual module kill-switch flag",
+      "test": "tests/test_p8_p9_governance.py::test_p9_killswitch_ood_hash_and_feature_flags"
+    },
+    {
+      "leaf_id": "FTA-L5",
+      "branch": "Model & Calibration Failures",
+      "hazard": "Out-of-Distribution Input\n(unseen covariate space)",
+      "mitigation": "TrainingDistributionGuard (range + Mahalanobis + IsolationForest) fallback",
+      "test": "tests/test_p8_p9_governance.py::test_p9_killswitch_ood_hash_and_feature_flags"
+    },
+    {
+      "leaf_id": "FTA-L6",
+      "branch": "Explanation & UX Failures",
+      "hazard": "Explanation Instability\n(noise/LIME/cluster variance)",
+      "mitigation": "Exact TreeSHAP (err<=1e-6) + |rho|>0.80 cluster caveat + CART depth<=4 rules",
+      "test": "tests/test_p7_explainability.py::test_p7_treeshap_dual_additivity_and_correlation_clusters"
+    },
+    {
+      "leaf_id": "FTA-L7",
+      "branch": "Explanation & UX Failures",
+      "hazard": "UI / Citation Misreading\n(jargon, % confusion, unvetted guideline)",
+      "mitigation": "Role filter (patient hides labs) + 10x10 natural freq + 'pending clinician review' badge",
+      "test": "tests/test_p7_explainability.py; tests/test_p8_p9_governance.py"
+    },
+    {
+      "leaf_id": "FTA-L8",
+      "branch": "Security & Audit Failures",
+      "hazard": "PII Leakage / Log Tamper\n(post-hoc audit edit or exposed CNIC)",
+      "mitigation": "@enforce_pii_redaction + CanonicalAuditLedger SHA256(prev||json) verify_chain()",
+      "test": "tests/test_p8_p9_governance.py::test_p9_canonical_audit_ledger_and_tamper_detection"
+    }
+  ],
+  "fault_tree_png": "reports/figures/p9_fault_tree.png",
+  "generated_model_cards_count": 4,
+  "generated_care_labels_count": 4
+}

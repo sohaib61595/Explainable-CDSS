@@ -1,0 +1,46 @@
+{
+  "heart_failure": {
+    "module_key": "heart_failure",
+    "version": "2.5.1",
+    "update_date": "2026-12-08",
+    "synthetic_cohort": false,
+    "what_it_does": "Estimates short-term heart failure decompensation risk from 11 bedside clinical variables and lab values.",
+    "who_it_was_trained_on": "299 patients \u2014 Faisalabad Institute of Cardiology & Allied Hospital, Punjab, Pakistan (2015; UCI #519).",
+    "performance_plain_words": "In cross-validation, the 1-SE selected rf model ranks higher-risk cases above lower-risk cases 79.7% of the time (95% uncertainty 73.6%\u201384.7%), with mean calibration error 0.0794; single-patient explanation + narrative runs in 5.7672 ms on CPU (budget 50 ms).",
+    "when_not_to_use_it": "Do NOT use as sole prognosis verdict or under missing/corrupted creatinine & LVEF labs; underpowered below age 45.",
+    "human_oversight_and_hardware": "Offline CPU-only laptop; clinician reviews risk, top drivers, and guideline cards marked 'pending clinician review'."
+  },
+  "diabetes_early": {
+    "module_key": "diabetes_early",
+    "version": "2.5.1",
+    "update_date": "2026-12-08",
+    "synthetic_cohort": false,
+    "what_it_does": "Screens early-stage Type 2 diabetes symptom patterns from 16 clinical questionnaire responses and age/sex.",
+    "who_it_was_trained_on": "520 patients \u2014 Sylhet Diabetes Hospital outpatient survey, Bangladesh (regional South-Asian proxy, not Pakistani).",
+    "performance_plain_words": "In cross-validation, the 1-SE selected catboost model ranks higher-risk cases above lower-risk cases 97.1% of the time (95% uncertainty 95.9%\u201398.2%), with mean calibration error 0.0596; single-patient explanation + narrative runs in 12.1152 ms on CPU (budget 50 ms).",
+    "when_not_to_use_it": "Do NOT use without confirmatory lab FPG/HbA1c; hospital prevalence differs from general BHU screening without prior-shift slider.",
+    "human_oversight_and_hardware": "Offline CPU-only laptop; clinician reviews risk, top drivers, and guideline cards marked 'pending clinician review'."
+  },
+  "ckd": {
+    "module_key": "ckd",
+    "version": "2.5.1",
+    "update_date": "2026-12-08",
+    "synthetic_cohort": false,
+    "what_it_does": "Flags chronic kidney disease indicators from 24 routine blood, urine dipstick, and blood pressure measurements.",
+    "who_it_was_trained_on": "400 patients \u2014 Apollo Hospitals, Tamil Nadu, India (regional South-Asian benchmark; UCI #336).",
+    "performance_plain_words": "In cross-validation, the 1-SE selected lr_l1 model ranks higher-risk cases above lower-risk cases 100.0% of the time (95% uncertainty 100.0%\u2013100.0%), with mean calibration error 0.0036; single-patient explanation + narrative runs in 19.8208 ms on CPU (budget 50 ms).",
+    "when_not_to_use_it": "Do NOT infer CKD-EPI eGFR where sex is unrecorded; confirm >3-month chronicity clinically rather than relying on cross-sectional separability.",
+    "human_oversight_and_hardware": "Offline CPU-only laptop; clinician reviews risk, top drivers, and guideline cards marked 'pending clinician review'."
+  },
+  "ed_triage": {
+    "module_key": "ed_triage",
+    "version": "2.5.1",
+    "update_date": "2026-12-08",
+    "synthetic_cohort": true,
+    "what_it_does": "SYNTHETIC demo pipeline classifying ESI Level 1\u20132 acute vital-sign instability for load & UI testing only.",
+    "who_it_was_trained_on": "3827 patients \u2014 SYNTHETIC/AUGMENTED 4,000-row expansion over 222 MIMIC-IV-ED US demo stays \u2014 never quote as clinical performance claims.",
+    "performance_plain_words": "In cross-validation, the 1-SE selected xgb model ranks higher-risk cases above lower-risk cases 89.1% of the time (95% uncertainty 89.1%\u201391.0%), with mean calibration error 0.0581; single-patient explanation + narrative runs in 11.9562 ms on CPU (budget 50 ms).",
+    "when_not_to_use_it": "SYNTHETIC / AUGMENTED COHORT \u2014 NEVER use for clinical performance claims or live emergency diversion.",
+    "human_oversight_and_hardware": "Offline CPU-only laptop; clinician reviews risk, top drivers, and guideline cards marked 'pending clinician review'."
+  }
+}
