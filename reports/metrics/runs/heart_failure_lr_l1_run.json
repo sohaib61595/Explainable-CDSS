@@ -1,0 +1,49 @@
+{
+  "run_id": "heart_failure_lr_l1_run",
+  "dataset": "heart_failure",
+  "task": "DEATH_EVENT",
+  "synthetic": false,
+  "model": "lr_l1",
+  "ablation": "baseline_no_smote",
+  "n_rows": 299,
+  "n_features": 11,
+  "cv": "5x5 repeated stratified nested CV (Platt inner) (25 folds total)",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "metrics": {
+    "auroc": {
+      "mean": 0.7659,
+      "ci_low": 0.7078,
+      "ci_high": 0.8223
+    },
+    "auprc": {
+      "mean": 0.607,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "brier": {
+      "mean": 0.1744,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ece": {
+      "mean": 0.0219,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "log_loss": {
+      "mean": 0.5248,
+      "ci_low": 0.4723,
+      "ci_high": 0.5812
+    }
+  },
+  "git_commit": "fe17bcb",
+  "timestamp_utc": "2026-12-19T11:16:39Z",
+  "deployable": true,
+  "notes": "P5 nested-CV candidate. Unstored AUPRC/Brier/ECE CIs set to null."
+}

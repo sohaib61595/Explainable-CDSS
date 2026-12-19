@@ -1,0 +1,49 @@
+{
+  "run_id": "diabetes_early_xgb_run",
+  "dataset": "diabetes_early",
+  "task": "class (Positive/Negative)",
+  "synthetic": false,
+  "model": "xgb",
+  "ablation": "baseline_no_smote",
+  "n_rows": 520,
+  "n_features": 16,
+  "cv": "5x5 duplicate-group StratifiedGroupKFold nested CV (25 folds total)",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "metrics": {
+    "auroc": {
+      "mean": 0.9655,
+      "ci_low": 0.9506,
+      "ci_high": 0.9775
+    },
+    "auprc": {
+      "mean": 0.9793,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "brier": {
+      "mean": 0.0706,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ece": {
+      "mean": 0.0496,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "log_loss": {
+      "mean": 0.2348,
+      "ci_low": 0.1968,
+      "ci_high": 0.2781
+    }
+  },
+  "git_commit": "fe17bcb",
+  "timestamp_utc": "2026-12-19T11:16:39Z",
+  "deployable": true,
+  "notes": "P5 nested-CV candidate. Unstored AUPRC/Brier/ECE CIs set to null."
+}

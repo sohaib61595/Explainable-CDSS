@@ -1,0 +1,49 @@
+{
+  "run_id": "hf_lgbm_ablation-no-time_p6",
+  "dataset": "heart_failure",
+  "task": "DEATH_EVENT",
+  "synthetic": false,
+  "model": "lgbm",
+  "ablation": "no_time_deployable",
+  "n_rows": 299,
+  "n_features": 11,
+  "cv": "P6 ablation CV (5x5 repeated stratified)",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "metrics": {
+    "auroc": {
+      "mean": 0.7723,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "auprc": {
+      "mean": 0.6182,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "brier": {
+      "mean": 0.1741,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ece": {
+      "mean": 0.0766,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "log_loss": {
+      "mean": 0.5342,
+      "ci_low": null,
+      "ci_high": null
+    }
+  },
+  "git_commit": "fe17bcb",
+  "timestamp_utc": "2026-12-19T11:16:39Z",
+  "deployable": true,
+  "notes": "Deployable P6 reference without follow-up duration `time`."
+}

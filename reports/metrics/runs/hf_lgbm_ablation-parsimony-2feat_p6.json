@@ -1,0 +1,49 @@
+{
+  "run_id": "hf_lgbm_ablation-parsimony-2feat_p6",
+  "dataset": "heart_failure",
+  "task": "DEATH_EVENT",
+  "synthetic": false,
+  "model": "lgbm",
+  "ablation": "parsimony_ef_scr_only",
+  "n_rows": 299,
+  "n_features": 2,
+  "cv": "P6 ablation CV (5x5 repeated stratified)",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "metrics": {
+    "auroc": {
+      "mean": 0.7549,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "auprc": {
+      "mean": 0.609,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "brier": {
+      "mean": 0.181,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ece": {
+      "mean": 0.1028,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "log_loss": {
+      "mean": 0.5512,
+      "ci_low": null,
+      "ci_high": null
+    }
+  },
+  "git_commit": "fe17bcb",
+  "timestamp_utc": "2026-12-19T11:16:39Z",
+  "deployable": true,
+  "notes": "2-feature parsimony baseline (ejection_fraction + serum_creatinine)."
+}

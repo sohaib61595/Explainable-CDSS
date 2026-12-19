@@ -70,17 +70,27 @@ REQUIRED_DOCS = [
     "docs/source/05_formal_rule_verification.md",
     "docs/source/05_module_reference.md",
     "docs/source/07_decision_log.md",
+    "docs/source/01_overview.md",
+    "docs/source/04_architecture.md",
+    "docs/source/06_experiments.md",
+    "docs/source/08_validation_and_limitations.md",
     "docs/source/08_future_work.md",
+    "docs/source/09_maintenance_protocol.md",
     "docs/source/09_regulatory_disclaimer.md",
+    "docs/source/10_changelog.md",
     "docs/source/10_open_questions.md",
+    "docs/source/11_open_questions.md",
+    "docs/source/99_glossary_references.md",
+    "docs/templates/module_doc_template.md",
     "docs/CDSS_Project_Documentation.docx",
     "docs/CDSS_Project_Documentation.pdf",
+    "docs/generated/docs_hash.json",
     "reports/appendix/APPENDIX_INDEX.md",
 ]
 
 
 def verify_docs_only():
-    print("Verifying required documentation & §4 layout files...")
+    print("Verifying required documentation, §7 freshness hash & §4 layout files...")
     missing_docs = [d for d in REQUIRED_DOCS if not os.path.exists(os.path.join(BASE_DIR, d))]
     if missing_docs:
         raise FileNotFoundError(f"Missing documentation files: {missing_docs}")
@@ -89,6 +99,11 @@ def verify_docs_only():
     for pat in ("datasets/*.csv", "data/raw/", "models/*.joblib"):
         if pat not in gi:
             raise AssertionError(f".gitignore must exclude {pat} for §4/§6 P10 compliance.")
+    # §7.1 Staleness check: hash of src/, configs/, docs/source/, reports/metrics/, docs/VERSION
+    subprocess.check_call(
+        [sys.executable, "tools/build_docx.py", "--check-freshness"],
+        cwd=BASE_DIR,
+    )
     print("DOCS CHECK PASSED CLEANLY.")
 
 

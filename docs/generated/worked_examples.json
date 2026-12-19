@@ -1,0 +1,125 @@
+{
+  "config_seeds": {
+    "call": "load_validated_global_config().reproducibility.seed",
+    "output": {
+      "seed": 42,
+      "latency_budget_ms": 50.0,
+      "risk_bands_keys": [
+        "low_max",
+        "moderate_max",
+        "high_max"
+      ]
+    }
+  },
+  "data_registry": {
+    "call": "X, y, specs = cdss.data.registry.load(\"heart_failure\")",
+    "output": {
+      "X_shape": [
+        299,
+        11
+      ],
+      "y_positives": 96,
+      "n_specs": 13,
+      "deny_listed": [
+        "target",
+        "time"
+      ],
+      "version_file_sha256_prefix": "1575e1af4a95"
+    }
+  },
+  "data_unit_suspicion": {
+    "call": "detect_unit_suspicion({\"creatinine\": 180.0, \"temperature\": 37.2})",
+    "output": [
+      "Unit mismatch (creatinine=180.0): exceeds mg/dL plausibility (>35); probable umol/L input.",
+      "Unit suspicion (temperature=37.2): appears in Celsius (\u00b0C) where Fahrenheit [90-109\u00b0F] is expected."
+    ]
+  },
+  "data_splits": {
+    "call": "make_cv(\"heart_failure\")",
+    "output": {
+      "dataset_key": "heart_failure",
+      "outer": "RepeatedStratifiedKFold(n_repeats=3, n_splits=5, random_state=42)",
+      "inner": "StratifiedKFold(n_splits=3, random_state=42, shuffle=True)",
+      "group_enforced": "False",
+      "strategy": "RepeatedStratifiedKFold"
+    }
+  },
+  "features_winsor": {
+    "call": "IQRWinsorizer(k=1.5).fit_transform(pd.DataFrame({\"bp\":[1,2,2.1,2.2,2.3,100]}))",
+    "output": [
+      1.65,
+      2.0,
+      2.1,
+      2.2,
+      2.3,
+      2.65
+    ]
+  },
+  "models_calibration": {
+    "call": "adjust_probability_prior_shift(0.50, 0.6154, 0.10); assign_risk_band(0.62)",
+    "output": {
+      "shifted_prob": 0.0649,
+      "band_at_0_62": [
+        "high",
+        "High Risk (>= 0.50)"
+      ]
+    }
+  },
+  "explain_narrative": {
+    "call": "generate_bilingual_narrative([{\"feature\":\"serum_creatinine\",\"value\":2.1,\"unit\":\"mg/dL\",\"direction\":\"risk_elevating\"}], 0.74)",
+    "output": {
+      "en": "Estimated risk is higher mainly because: serum creatinine 2.1 mg/dL (elevated contribution).",
+      "ur_len_chars": 89
+    }
+  },
+  "evidence_retriever": {
+    "call": "KBEvidenceRetriever(include_stubs=False).retrieve_for_top_drivers([{\"feature\":\"serum_creatinine\"}], \"Chronic Kidney Disease\", top_k=2)",
+    "output": [
+      {
+        "id": "EV-CKD-01",
+        "review_status": "pending clinician review"
+      },
+      {
+        "id": "EV-HF-02",
+        "review_status": "pending clinician review"
+      }
+    ]
+  },
+  "governance_audit": {
+    "call": "CanonicalAuditLedger.append_event(...); verify_chain()",
+    "output": {
+      "valid": true,
+      "total_records": 1,
+      "chain_tip": "696000505e55bc8af25d756368f113ce1beec01ce64de5a67a3d6f639fd05c6e"
+    }
+  },
+  "eval_metrics": {
+    "call": "compute_comprehensive_predictive_metrics([0,0,1,1], [0.1,0.4,0.6,0.9], threshold=0.5, ece_bins=2)",
+    "output": {
+      "roc_auc": 1.0,
+      "auprc": 1.0,
+      "brier_score": 0.085,
+      "ece": 0.25
+    }
+  },
+  "interop_fhir": {
+    "call": "validate_fhir_risk_assessment_structure(build_fhir_risk_assessment(...))",
+    "output": {
+      "probabilityDecimal": 0.624,
+      "valid_structure": true,
+      "icd10_sample": {
+        "chronic_kidney_disease": "N18.9",
+        "early_stage_diabetes": "E11.9"
+      }
+    }
+  },
+  "app_components": {
+    "call": "get_accessible_band_info(62.4)",
+    "output": {
+      "hex": "#D55E00",
+      "symbol": "[HIGH / REVIEW]",
+      "badge": "HIGH RISK (50\u201369%)",
+      "key": "high"
+    }
+  }
+}

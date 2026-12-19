@@ -1,0 +1,49 @@
+{
+  "run_id": "ckd_lr_l1_run",
+  "dataset": "ckd",
+  "task": "class (ckd/notckd)",
+  "synthetic": false,
+  "model": "lr_l1",
+  "ablation": "baseline_no_smote",
+  "n_rows": 400,
+  "n_features": 24,
+  "cv": "5x5 repeated stratified nested CV (Platt inner) (25 folds total)",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "metrics": {
+    "auroc": {
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "auprc": {
+      "mean": 1.0,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "brier": {
+      "mean": 0.001,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ece": {
+      "mean": 0.0036,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "log_loss": {
+      "mean": 0.0043,
+      "ci_low": 0.001,
+      "ci_high": 0.0091
+    }
+  },
+  "git_commit": "fe17bcb",
+  "timestamp_utc": "2026-12-19T11:16:39Z",
+  "deployable": true,
+  "notes": "P5 nested-CV candidate. Unstored AUPRC/Brier/ECE CIs set to null."
+}

@@ -1,0 +1,49 @@
+{
+  "run_id": "diabetes_early_ebm_run",
+  "dataset": "diabetes_early",
+  "task": "class (Positive/Negative)",
+  "synthetic": false,
+  "model": "ebm",
+  "ablation": "baseline_no_smote",
+  "n_rows": 520,
+  "n_features": 16,
+  "cv": "5x5 duplicate-group StratifiedGroupKFold nested CV (25 folds total)",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "metrics": {
+    "auroc": {
+      "mean": 0.9662,
+      "ci_low": 0.9516,
+      "ci_high": 0.9783
+    },
+    "auprc": {
+      "mean": 0.981,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "brier": {
+      "mean": 0.0761,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ece": {
+      "mean": 0.071,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "log_loss": {
+      "mean": 0.2551,
+      "ci_low": 0.2257,
+      "ci_high": 0.2878
+    }
+  },
+  "git_commit": "fe17bcb",
+  "timestamp_utc": "2026-12-19T11:16:39Z",
+  "deployable": true,
+  "notes": "P5 nested-CV candidate. Unstored AUPRC/Brier/ECE CIs set to null."
+}

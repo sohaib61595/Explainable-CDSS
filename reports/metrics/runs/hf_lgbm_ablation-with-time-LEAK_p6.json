@@ -1,0 +1,49 @@
+{
+  "run_id": "hf_lgbm_ablation-with-time-LEAK_p6",
+  "dataset": "heart_failure",
+  "task": "DEATH_EVENT",
+  "synthetic": false,
+  "model": "lgbm",
+  "ablation": "with_time_LEAKAGE",
+  "n_rows": 299,
+  "n_features": 12,
+  "cv": "P6 ablation CV (5x5 repeated stratified)",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "metrics": {
+    "auroc": {
+      "mean": 0.9005,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "auprc": {
+      "mean": 0.8058,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "brier": {
+      "mean": 0.1168,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ece": {
+      "mean": 0.0425,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "log_loss": {
+      "mean": 0.3767,
+      "ci_low": null,
+      "ci_high": null
+    }
+  },
+  "git_commit": "fe17bcb",
+  "timestamp_utc": "2026-12-19T11:16:39Z",
+  "deployable": false,
+  "notes": "NOT DEPLOYABLE: includes follow-up duration `time` solely to demonstrate leakage inflation."
+}

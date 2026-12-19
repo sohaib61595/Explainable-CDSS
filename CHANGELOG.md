@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0] - 2026-12-19 (Living Documentation Protocol Upgrade, §7)
+- Added `docs/templates/module_doc_template.md`, `tools/export_run_records.py` (`42` canonical §7.5 JSON experiment records in `reports/metrics/runs/`), `tools/run_doc_worked_examples.py` (real executed outputs in `docs/generated/worked_examples.json`), and `tools/generate_module_reference.py` (`70`-module §7.2 coverage in `05_module_reference.md`).
+- Added §7.3 chapters: `01_overview.md`, `04_architecture.md`, `06_experiments.md` (with `<!-- AUTO_EXPERIMENT_TABLES -->` + §7.5b captions), `08_validation_and_limitations.md`, `09_maintenance_protocol.md`, `10_changelog.md`, `11_open_questions.md`, and `99_glossary_references.md`.
+- Upgraded `tools/build_docx.py` with title-page/footer provenance (`version`, `build date`, `git commit`, `source SHA-256`), Markdown tables/code/alerts, embedded PNG figures, auto-injected §7.5 experiment tables, Appendix A AST API Reference, and `docs/generated/docs_hash.json` freshness manifest enforced by `scripts/make_pipeline.py docs-check`.
+- Bumped `docs/VERSION` (`1.0.0 → 1.1.0`) and updated `tests/test_cdss_package.py`.
+
 ## [1.0.0] - 2026-12-19 (FYP Documentation Handover Release; Runtime Bundles `v2.5.1`)
 - **P10 Robustness & Stress Testing:** Added `detect_unit_suspicion()` (`mg/dL <-> umol/L`, `°C <-> °F`, platelet units), `0–50%` MCAR & `Labs Missing / Vitals Present` stress curves, Diabetes prior-shift evaluation (`5%`, `10%`, `25%`), noise robustness summary, cross-model/seed spread table, and structured 7-item limitations table (`reports/tables/robustness_*.csv`, `reports/figures/p10_*.png`).
 - **P11 Offline 9-Page Streamlit App & HL7 FHIR R4 (`GATE G7`):** Shipped schema-driven, Okabe-Ito colour-blind-accessible, EN/Urdu (RTL, pending native review) Streamlit app (`(a)`–`(i)`) with `@st.cache_resource` (`<1s` warm CPU UX), Kill-Switch score suppression, Patient-role redaction, live `AppTest` verification, `sys.path` cold-checkout bootstrap, and offline FHIR R4 `RiskAssessment` + contained `Observation` serialization (`TODO-VERIFY` official HL7 schema). Captured live PNG screenshots to `reports/figures/app_*.png`.

@@ -1,0 +1,12 @@
+{
+  "version": "1.1.0",
+  "built_at_utc": "2026-12-19 11:20 UTC",
+  "git_commit": "fe17bcb",
+  "source_hash": "46cda11c0a593f06143117001b2984ccc2f96b3f0af4b1ac1f9edbe07a2e3d41",
+  "docx_sha256": "16fd8aea2d0a3e4156ddb44e9e0cde8ef1f52c237ac7a058051aa9df020f27c6",
+  "docx_bytes": 1960477,
+  "pdf_engine": "ms_word_com",
+  "embedded_figures_count": 18,
+  "experiment_records_count": 42,
+  "api_modules_count": 70
+}

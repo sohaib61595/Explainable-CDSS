@@ -1,0 +1,49 @@
+{
+  "run_id": "ckd_lgbm_ablation-full-24feat_p6",
+  "dataset": "ckd",
+  "task": "class (ckd/notckd)",
+  "synthetic": false,
+  "model": "lgbm",
+  "ablation": "full_with_renal_markers",
+  "n_rows": 400,
+  "n_features": 24,
+  "cv": "P6 ablation CV (5x5 repeated stratified)",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "metrics": {
+    "auroc": {
+      "mean": 0.9997,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "auprc": {
+      "mean": 0.9998,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "brier": {
+      "mean": 0.0059,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ece": {
+      "mean": 0.0131,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "log_loss": {
+      "mean": 0.0271,
+      "ci_low": null,
+      "ci_high": null
+    }
+  },
+  "git_commit": "fe17bcb",
+  "timestamp_utc": "2026-12-19T11:16:39Z",
+  "deployable": true,
+  "notes": "Full CKD feature set including near-definitional renal markers (sc, bu, sg, al, su)."
+}

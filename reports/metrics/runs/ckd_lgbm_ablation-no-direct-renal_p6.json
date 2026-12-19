@@ -1,0 +1,49 @@
+{
+  "run_id": "ckd_lgbm_ablation-no-direct-renal_p6",
+  "dataset": "ckd",
+  "task": "class (ckd/notckd)",
+  "synthetic": false,
+  "model": "lgbm",
+  "ablation": "drop_sc_bu_sg_al_su",
+  "n_rows": 400,
+  "n_features": 19,
+  "cv": "P6 ablation CV (5x5 repeated stratified)",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "metrics": {
+    "auroc": {
+      "mean": 0.9933,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "auprc": {
+      "mean": 0.9963,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "brier": {
+      "mean": 0.0229,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ece": {
+      "mean": 0.0192,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "log_loss": {
+      "mean": 0.0917,
+      "ci_low": null,
+      "ci_high": null
+    }
+  },
+  "git_commit": "fe17bcb",
+  "timestamp_utc": "2026-12-19T11:16:39Z",
+  "deployable": true,
+  "notes": "Drops direct renal markers (sc, bu, sg, al, su) to measure softer systemic signal."
+}
