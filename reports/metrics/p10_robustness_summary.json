@@ -1,0 +1,83 @@
+{
+  "missingness_stress_rows": 28,
+  "mcar_50pct_compliance_block_pct": 46.25,
+  "noise_summary_rows": 16,
+  "unit_error_scenarios_tested": 6,
+  "unit_errors_caught_count": 6,
+  "prior_shift_evaluations": [
+    {
+      "dataset_key": "diabetes_early",
+      "target_prevalence_pct": 5.0,
+      "strategy": "Unadjusted (Hospital 61.5%)",
+      "train_prevalence_pct": 61.54,
+      "weighted_mean_predicted_pct": 23.87,
+      "calibration_in_the_large_abs_err": 0.1887,
+      "weighted_brier_score": 0.1013,
+      "weighted_log_loss": 0.364
+    },
+    {
+      "dataset_key": "diabetes_early",
+      "target_prevalence_pct": 5.0,
+      "strategy": "Prior-Shift Adjusted",
+      "train_prevalence_pct": 61.54,
+      "weighted_mean_predicted_pct": 6.0,
+      "calibration_in_the_large_abs_err": 0.01,
+      "weighted_brier_score": 0.0276,
+      "weighted_log_loss": 0.0964
+    },
+    {
+      "dataset_key": "diabetes_early",
+      "target_prevalence_pct": 10.0,
+      "strategy": "Unadjusted (Hospital 61.5%)",
+      "train_prevalence_pct": 61.54,
+      "weighted_mean_predicted_pct": 27.25,
+      "calibration_in_the_large_abs_err": 0.1725,
+      "weighted_brier_score": 0.0994,
+      "weighted_log_loss": 0.3561
+    },
+    {
+      "dataset_key": "diabetes_early",
+      "target_prevalence_pct": 10.0,
+      "strategy": "Prior-Shift Adjusted",
+      "train_prevalence_pct": 61.54,
+      "weighted_mean_predicted_pct": 11.16,
+      "calibration_in_the_large_abs_err": 0.0116,
+      "weighted_brier_score": 0.0429,
+      "weighted_log_loss": 0.1468
+    },
+    {
+      "dataset_key": "diabetes_early",
+      "target_prevalence_pct": 25.0,
+      "strategy": "Unadjusted (Hospital 61.5%)",
+      "train_prevalence_pct": 61.54,
+      "weighted_mean_predicted_pct": 37.38,
+      "calibration_in_the_large_abs_err": 0.1238,
+      "weighted_brier_score": 0.0938,
+      "weighted_log_loss": 0.3324
+    },
+    {
+      "dataset_key": "diabetes_early",
+      "target_prevalence_pct": 25.0,
+      "strategy": "Prior-Shift Adjusted",
+      "train_prevalence_pct": 61.54,
+      "weighted_mean_predicted_pct": 26.11,
+      "calibration_in_the_large_abs_err": 0.0111,
+      "weighted_brier_score": 0.0671,
+      "weighted_log_loss": 0.2331
+    }
+  ],
+  "model_family_seed_spread_rows": 37,
+  "limitations_documented": 7,
+  "generated_tables": [
+    "reports/tables/robustness_missingness.csv",
+    "reports/tables/robustness_noise_summary.csv",
+    "reports/tables/robustness_unit_errors.csv",
+    "reports/tables/robustness_prior_shift.csv",
+    "reports/tables/robustness_model_family_spread.csv",
+    "reports/tables/robustness_limitations.csv"
+  ],
+  "generated_figures": [
+    "reports/figures/p10_missingness_stress.png",
+    "reports/figures/p10_prior_shift_calibration.png"
+  ]
+}

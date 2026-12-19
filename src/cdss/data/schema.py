@@ -140,3 +140,52 @@ def get_overlapping_concepts() -> List[str]:
     """List harmonized concept keys from `configs/canonical_schema.yaml` (§3.6)."""
     schema = get_canonical_schema()
     return sorted(schema.get("concepts", {}).keys())
+
+
+def detect_unit_suspicion(patient_record: dict) -> List[str]:
+    """Detect probable clinical unit mismatches (`mg/dL` vs `umol/L`, `C` vs `F`, `k/uL` vs `/uL`)."""
+    warnings: List[str] = []
+    for ckey in ("creatinine", "sc", "serum_creatinine"):
+        val = patient_record.get(ckey)
+        if val not in (None, ""):
+            try:
+                f = float(val)
+                if 15.0 < f <= 35.0:
+                    warnings.append(
+                        f"Unit suspicion ({ckey}={f}): unusually elevated mg/dL (>15); verify not entered in umol/L."
+                    )
+                elif f > 35.0:
+                    warnings.append(
+                        f"Unit mismatch ({ckey}={f}): exceeds mg/dL plausibility (>35); probable umol/L input."
+                    )
+            except (TypeError, ValueError):
+                pass
+    tval = (
+        patient_record.get("temperature")
+        if patient_record.get("temperature") not in (None, "")
+        else patient_record.get("temp")
+    )
+    if tval not in (None, ""):
+        try:
+            tf = float(tval)
+            if 30.0 <= tf <= 45.0:
+                warnings.append(
+                    f"Unit suspicion (temperature={tf}): appears in Celsius (°C) where Fahrenheit [90-109°F] is expected."
+                )
+            elif tf > 115.0:
+                warnings.append(
+                    f"Unit mismatch (temperature={tf}): exceeds physiologic Fahrenheit limits (>115°F)."
+                )
+        except (TypeError, ValueError):
+            pass
+    pval = patient_record.get("platelets")
+    if pval not in (None, ""):
+        try:
+            pf = float(pval)
+            if 0.0 < pf < 1000.0:
+                warnings.append(
+                    f"Unit note (platelets={pf}): value <1,000 interpreted as k/uL (auto-scaled x1,000 to /uL in HF)."
+                )
+        except (TypeError, ValueError):
+            pass
+    return warnings

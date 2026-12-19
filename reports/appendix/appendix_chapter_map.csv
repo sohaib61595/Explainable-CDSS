@@ -1,0 +1,7 @@
+chapter,artifacts,notes
+Methodology,splits_*.csv; cleaning_*.json; configs/canonical_schema.yaml; docs/source/02_literature_basis.md,"Disjoint-cohort design (D-004), leakage deny-lists, RepeatedStratifiedKFold & StratifiedGroupKFold."
+Implementation,src/cdss/*; app_*.png; docs/source/04_requirements_and_governance.md; docs/source/05_module_reference.md,Modular DatasetAdapter + 9-page offline Streamlit app + FastAPI/React .exe + HL7 FHIR R4 serializer.
+Results,p5_*.csv; p6_*.csv; p7_*.csv; p10_*.png; roc_*.png; calibration_*.png; dca_*.png,"Honest nested-CV AUROC/AUPRC/Brier/ECE, 1-SE model selection, DCA utility, TreeSHAP/LIME/EBM audits."
+Discussion,robustness_prior_shift.csv; robustness_model_family_spread.csv; governance_proxies.json,"Diabetes prevalence shift correction, CKD circularity audit, HF `time` leakage contrast, ER/SR proxies."
+Limitations,robustness_limitations.csv; docs/source/09_regulatory_disclaimer.md; docs/source/10_open_questions.md,"Single-centre HF, hospital-sample Diabetes, India/Bangladesh cohorts, synthetic ED [SYNTHETIC], no external validation."
+Future Work,docs/source/08_future_work.md,"Qazi (2026) FL/DP, Khan (2024) CP-Net, prospective usability study, HAAZIQ/local BHU data, survival analysis, bias & Urdu UX."

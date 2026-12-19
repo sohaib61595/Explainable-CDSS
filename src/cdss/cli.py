@@ -96,6 +96,7 @@ def run_cli(argv: Optional[List[str]] = None) -> int:
     if args.command == "evaluate":
         from cdss.eval.ablations import run_all_p6_ablations
         from cdss.eval.reporting import export_all_p5_p6_tables_and_figures
+        from cdss.eval.robustness import run_p10_robustness_suite
         from src.models.ed_triage_audit import run_ed_triage_audit
         from src.models.section3_ablations import run_all_section3_ablations
 
@@ -103,16 +104,22 @@ def run_cli(argv: Optional[List[str]] = None) -> int:
         run_ed_triage_audit()
         run_all_p6_ablations()
         export_all_p5_p6_tables_and_figures()
+        run_p10_robustness_suite()
         return 0
     if args.command == "report":
+        from cdss.eval.handover import export_p13_handover_appendix
         from cdss.eval.reporting import export_all_p5_p6_tables_and_figures
 
         outs = export_all_p5_p6_tables_and_figures()
-        print(f"Exported {len(outs)} report tables/figures")
+        app_res = export_p13_handover_appendix()
+        print(
+            f"Exported {len(outs)} report tables/figures + {app_res['tables_count']} appendix CSVs / {app_res['figures_count']} PNGs"
+        )
         return 0
     if args.command == "app":
         print(
-            "Launch UI via: uvicorn ml_pipeline.server:app --host 127.0.0.1 --port 8000 (or dist/Interpretable-CDSS/Interpretable-CDSS.exe)"
+            "Streamlit UI (P11): python -m streamlit run src/cdss/app/streamlit_app.py --server.port 8501\n"
+            "FastAPI/React UI: uvicorn ml_pipeline.server:app --host 127.0.0.1 --port 8000 (or dist/Interpretable-CDSS/Interpretable-CDSS.exe)"
         )
         return 0
     return 0

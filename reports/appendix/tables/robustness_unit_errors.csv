@@ -1,0 +1,7 @@
+unit_error_scenario,compliance_gate_blocked,compliance_out_of_range_count,unit_suspicion_warnings,caught_by_safety_layer
+Creatinine 1.2 mg/dL entered in umol/L (106.1),True,1,Unit mismatch (creatinine=106.1): exceeds mg/dL plausibility (>35); probable umol/L input.,True
+Creatinine 2.4 mg/dL entered in umol/L (212.2),True,1,Unit mismatch (creatinine=212.2): exceeds mg/dL plausibility (>35); probable umol/L input.,True
+Creatinine overlap edge 0.30 mg/dL as umol/L (26.5),False,0,Unit suspicion (creatinine=26.5): unusually elevated mg/dL (>15); verify not entered in umol/L.,True
+Creatinine reverse confusion 110 umol/L as 0.08 mg/dL,True,1,None,True
+Temperature 37.2 C entered where 90-109 F expected,True,1,Unit suspicion (temperature=37.2): appears in Celsius (°C) where Fahrenheit [90-109°F] is expected.,True
+Temperature double-converted F->F (209.5),True,1,Unit mismatch (temperature=209.5): exceeds physiologic Fahrenheit limits (>115°F).,True

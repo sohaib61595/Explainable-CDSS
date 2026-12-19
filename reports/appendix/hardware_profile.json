@@ -1,0 +1,72 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_cpu_count": 12,
+  "python_version": "3.13.14",
+  "total_system_ram_gb": 7.41,
+  "process_rss_mb": 173.64,
+  "gpu_required": false,
+  "metric_eval_microbench_ms": 6.437,
+  "measured_p7_per_patient_latency_ms": {
+    "heart_failure": {
+      "n_patients_benchmarked": 1000,
+      "budget_ms": 50.0,
+      "p50_total_ms": 3.8477,
+      "p95_total_ms": 5.7672,
+      "p99_total_ms": 7.3746,
+      "mean_total_ms": 4.0752,
+      "breakdown_mean_ms": {
+        "preprocess_plus_predict": 1.774,
+        "treeshap_hot_path": 2.1777,
+        "deterministic_narrative": 0.1235
+      },
+      "p95_within_budget_50ms": true
+    },
+    "diabetes_early": {
+      "n_patients_benchmarked": 1000,
+      "budget_ms": 50.0,
+      "p50_total_ms": 7.9869,
+      "p95_total_ms": 12.1152,
+      "p99_total_ms": 15.1604,
+      "mean_total_ms": 8.4321,
+      "breakdown_mean_ms": {
+        "preprocess_plus_predict": 7.66,
+        "treeshap_hot_path": 0.652,
+        "deterministic_narrative": 0.1201
+      },
+      "p95_within_budget_50ms": true
+    },
+    "ckd": {
+      "n_patients_benchmarked": 1000,
+      "budget_ms": 50.0,
+      "p50_total_ms": 14.7692,
+      "p95_total_ms": 19.8208,
+      "p99_total_ms": 24.8149,
+      "mean_total_ms": 15.3341,
+      "breakdown_mean_ms": {
+        "preprocess_plus_predict": 11.3748,
+        "treeshap_hot_path": 3.611,
+        "deterministic_narrative": 0.3484
+      },
+      "p95_within_budget_50ms": true
+    },
+    "ed_triage": {
+      "n_patients_benchmarked": 1000,
+      "budget_ms": 50.0,
+      "p50_total_ms": 9.1732,
+      "p95_total_ms": 11.9562,
+      "p99_total_ms": 13.9712,
+      "mean_total_ms": 9.4676,
+      "breakdown_mean_ms": {
+        "preprocess_plus_predict": 6.0536,
+        "treeshap_hot_path": 3.2092,
+        "deterministic_narrative": 0.2048
+      },
+      "p95_within_budget_50ms": true
+    }
+  },
+  "docker_cli_available_on_host": false,
+  "libreoffice_available_on_host": false,
+  "pandoc_available_on_host": false
+}

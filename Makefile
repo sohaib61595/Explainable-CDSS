@@ -1,7 +1,7 @@
 # Makefile for Interpretable-CDSS (CPU-Only Research Prototype, §4)
 PYTHON ?= python
 
-.PHONY: setup data train explain evaluate app test check docs docs-check ui exe all clean
+.PHONY: setup data train explain evaluate app streamlit-app test test-int check docs docs-check ui exe docker-build docker-run all clean
 
 setup:
 	$(PYTHON) -m pip install -e ".[dev]"
@@ -24,17 +24,23 @@ explain:
 evaluate:
 	$(PYTHON) -m src.models.section3_ablations
 	$(PYTHON) -m src.models.ed_triage_audit
-	$(PYTHON) -c "import sys; sys.path.insert(0, 'src'); from cdss.eval.ablations import run_all_p6_ablations; from cdss.eval.reporting import export_all_p5_p6_tables_and_figures; run_all_p6_ablations(); export_all_p5_p6_tables_and_figures()"
+	$(PYTHON) -c "import sys; sys.path.insert(0, 'src'); from cdss.eval.ablations import run_all_p6_ablations; from cdss.eval.reporting import export_all_p5_p6_tables_and_figures; from cdss.eval.robustness import run_p10_robustness_suite; run_all_p6_ablations(); export_all_p5_p6_tables_and_figures(); run_p10_robustness_suite()"
 
 app:
 	uvicorn ml_pipeline.server:app --host 127.0.0.1 --port 8000
 
+streamlit-app:
+	$(PYTHON) -m streamlit run src/cdss/app/streamlit_app.py --server.port 8501
+
 test:
 	$(PYTHON) -m pytest tests/ --cov=src/cdss --cov-report=term-missing
 
+test-int:
+	$(PYTHON) -m pytest tests/test_p0_p3_gates.py tests/test_p4_to_p6_gates.py tests/test_p7_explainability.py tests/test_p8_p9_governance.py tests/test_p10_robustness.py tests/test_p11_streamlit_app.py tests/test_p12_qa_and_determinism.py tests/test_end_to_end_cdss.py tests/test_api.py -v
+
 check:
 	$(PYTHON) -m ruff check src tests ml_pipeline scripts tools desktop
-	$(PYTHON) -m black --check src/cdss desktop tests/test_cdss_package.py tests/test_p0_p3_gates.py tests/test_p4_to_p6_gates.py tests/test_p7_explainability.py tests/test_p8_p9_governance.py
+	$(PYTHON) -m black --check src/cdss desktop tools/build_docx.py tools/capture_p11_screenshots.py tests/test_cdss_package.py tests/test_p0_p3_gates.py tests/test_p4_to_p6_gates.py tests/test_p7_explainability.py tests/test_p8_p9_governance.py tests/test_p10_robustness.py tests/test_p11_streamlit_app.py tests/test_p12_qa_and_determinism.py
 	$(PYTHON) -m mypy src desktop --ignore-missing-imports
 	$(PYTHON) -m pytest tests/ --cov=src/cdss --cov-fail-under=85 --cov-report=term-missing
 	$(PYTHON) scripts/make_pipeline.py check-only
@@ -50,6 +56,12 @@ ui:
 
 exe: ui
 	$(PYTHON) -m PyInstaller --clean --noconfirm Interpretable-CDSS.spec
+
+docker-build:
+	docker build -t interpretable-cdss:1.0.0 .
+
+docker-run:
+	docker run --rm -p 8501:8501 -p 8000:8000 interpretable-cdss:1.0.0
 
 all: data train ui check docs
 	@echo "Reproducible build (all) completed."

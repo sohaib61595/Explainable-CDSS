@@ -1,0 +1,29 @@
+dataset_key,synthetic_cohort,scenario,mcar_dropout_rate,labs_masked,roc_auc,brier_score,ece,log_loss,compliance_gate_fallback_pct
+heart_failure,False,MCAR 0%,0.0,False,0.7814,0.1698,0.069,0.5147,0.0
+heart_failure,False,MCAR 10%,0.1,False,0.7713,0.1758,0.0898,0.528,1.25
+heart_failure,False,MCAR 20%,0.2,False,0.7173,0.1857,0.0836,0.5554,5.0
+heart_failure,False,MCAR 30%,0.3,False,0.7172,0.1865,0.0694,0.5583,8.75
+heart_failure,False,MCAR 40%,0.4,False,0.7094,0.1896,0.0832,0.5661,26.25
+heart_failure,False,MCAR 50%,0.5,False,0.6652,0.2025,0.1036,0.5985,46.25
+heart_failure,False,Labs Missing / Vitals Present,0.0,True,0.5822,0.2266,0.1368,0.663,0.0
+diabetes_early,False,MCAR 0%,0.0,False,0.9913,0.0344,0.0465,0.1319,0.0
+diabetes_early,False,MCAR 10%,0.1,False,0.967,0.0653,0.0198,0.2253,1.25
+diabetes_early,False,MCAR 20%,0.2,False,0.9465,0.0896,0.0392,0.2936,5.0
+diabetes_early,False,MCAR 30%,0.3,False,0.9248,0.1103,0.0551,0.3538,8.75
+diabetes_early,False,MCAR 40%,0.4,False,0.869,0.1544,0.1104,0.5007,26.25
+diabetes_early,False,MCAR 50%,0.5,False,0.8392,0.1813,0.1464,0.5807,46.25
+diabetes_early,False,Labs Missing / Vitals Present,0.0,True,0.9913,0.0344,0.0465,0.1319,0.0
+ckd,False,MCAR 0%,0.0,False,0.9997,0.0051,0.0076,0.0232,0.0
+ckd,False,MCAR 10%,0.1,False,0.9977,0.0145,0.0139,0.0545,1.25
+ckd,False,MCAR 20%,0.2,False,0.9983,0.0161,0.0167,0.0568,5.0
+ckd,False,MCAR 30%,0.3,False,0.9927,0.0284,0.0265,0.1017,8.75
+ckd,False,MCAR 40%,0.4,False,0.9875,0.0448,0.0421,0.1464,26.25
+ckd,False,MCAR 50%,0.5,False,0.9735,0.0688,0.0644,0.2125,46.25
+ckd,False,Labs Missing / Vitals Present,0.0,True,0.8676,0.2065,0.2186,0.5606,0.0
+ed_triage [SYNTHETIC],True,MCAR 0%,0.0,False,0.9083,0.1282,0.0768,0.4082,0.0
+ed_triage [SYNTHETIC],True,MCAR 10%,0.1,False,0.8729,0.1475,0.055,0.455,1.25
+ed_triage [SYNTHETIC],True,MCAR 20%,0.2,False,0.8357,0.1669,0.0491,0.5009,5.0
+ed_triage [SYNTHETIC],True,MCAR 30%,0.3,False,0.8113,0.1808,0.0672,0.5378,8.75
+ed_triage [SYNTHETIC],True,MCAR 40%,0.4,False,0.7748,0.2008,0.0946,0.5866,26.25
+ed_triage [SYNTHETIC],True,MCAR 50%,0.5,False,0.7299,0.225,0.1282,0.6482,46.25
+ed_triage [SYNTHETIC],True,Labs Missing / Vitals Present,0.0,True,0.8215,0.1711,0.0231,0.5086,0.0

@@ -45,9 +45,12 @@ REQUIRED_METRICS = [
     "p7_worked_examples.json",
     "p8_evidence_eval.json",
     "p9_governance_audit.json",
+    "p10_robustness_summary.json",
+    "p12_hardware_profile.json",
 ]
 
 REQUIRED_DOCS = [
+    "CITATION.cff",
     "docs/source/00_execution_and_runtime_log.md",
     "docs/source/01_data_cards.md",
     "data_cards/heart_failure.md",
@@ -67,9 +70,12 @@ REQUIRED_DOCS = [
     "docs/source/05_formal_rule_verification.md",
     "docs/source/05_module_reference.md",
     "docs/source/07_decision_log.md",
+    "docs/source/08_future_work.md",
     "docs/source/09_regulatory_disclaimer.md",
     "docs/source/10_open_questions.md",
     "docs/CDSS_Project_Documentation.docx",
+    "docs/CDSS_Project_Documentation.pdf",
+    "reports/appendix/APPENDIX_INDEX.md",
 ]
 
 
@@ -124,6 +130,11 @@ def main():
                 "tests/test_p4_to_p6_gates.py",
                 "tests/test_p7_explainability.py",
                 "tests/test_p8_p9_governance.py",
+                "tests/test_p10_robustness.py",
+                "tests/test_p11_streamlit_app.py",
+                "tests/test_p12_qa_and_determinism.py",
+                "tools/build_docx.py",
+                "tools/capture_p11_screenshots.py",
                 "desktop",
             ],
             cwd=BASE_DIR,

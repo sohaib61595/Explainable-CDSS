@@ -1,59 +1,79 @@
-# Interpretable-CDSS: Research Prototype (v2.5-RESEARCH)
+# Interpretable-CDSS: Offline CPU-Only Research Prototype (`v1.0.0` Docs / `v2.5.1` Runtime Bundles)
 
-An offline, CPU-only, leakage-free clinical decision support system engineered for primary care & Basic Health Units (BHUs) without GPUs, cloud dependencies, or paid APIs. Traced explicitly to Chapter 2 Literature Findings **L1–L11** ([`docs/source/02_literature_basis.md`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/docs/source/02_literature_basis.md)).
+An offline, CPU-only, leakage-free clinical decision support system engineered for primary care & Basic Health Units (BHUs) without GPUs, cloud dependencies, or paid APIs. Traced end-to-end across Chapter 2 Literature Findings **L1–L11** ([`docs/source/08_future_work.md`](docs/source/08_future_work.md)).
 
 > [!CAUTION]
 > **RESEARCH PROTOTYPE ONLY — NOT A CERTIFIED MEDICAL DEVICE (§9)**  
-> This software is an experimental academic prototype. It makes **no treatment recommendations** and no autonomous diagnostic claims; it supplies calibrated risk estimates, uncertainty intervals, local TreeSHAP explanations, formally verified surrogate rules, and non-prescriptive evidence pointers for a clinician to evaluate.
+> This software is an experimental academic prototype. It makes **no treatment recommendations** and no autonomous diagnostic claims. Only Heart Failure (`n = 299`, Faisalabad 2015) is Pakistani data; Early-Stage Diabetes is from Sylhet, Bangladesh, CKD is from Apollo Hospitals, Tamil Nadu, India, and the 4,000-row ED triage table is a **SYNTHETIC/AUGMENTED** expansion of 222 MIMIC-IV-ED demo stays (`NEVER` cited as clinical efficacy).
 
 ---
 
-## 1. Quick Start: Windows Standalone Desktop Application (`.exe`)
+## 1. Quick Start (≤ 10 Commands)
 
-- **Executable Path:** [`dist/Interpretable-CDSS/Interpretable-CDSS.exe`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/dist/Interpretable-CDSS/Interpretable-CDSS.exe)
-- Launches a native Windows desktop window (`pywebview` / Edge WebView2) paired with an embedded FastAPI inference, XAI, evidence retrieval, and SHA-256 audit server.
-
----
-
-## 2. Verified Empirical Performance (`reports/metrics/all_models_summary.json`)
-
-Evaluated via **Repeated Stratified K-Fold CV ($5 \times 3 = 15$ independent folds)** + **1,000-resample Bootstrap 95% CIs**, zero SMOTE, and train-fold-only imputation/filtering:
-
-| Target Condition ($N$) | Selected Primary Tree Ensemble (`L1`) | ROC-AUC [95% CI] | Brier Score [95% CI] | ECE | Accuracy | CPU Inference (ms/pt) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Chronic Kidney Disease** (400) | `LightGBM` (`L3 <=25% Filter + Ind`) | **0.9998** [0.9994–1.0] | **0.0044** [0.0011–0.0093] | 0.0123 | 0.9950 | 0.1250 ms |
-| **Early-Stage Diabetes** (520) | `XGBoost` | **0.9925** [0.9866–0.9969] | **0.0297** [0.0205–0.0398] | 0.0450 | 0.9692 | 0.0974 ms |
-| **Pakistan Heart Failure** (299) | `CatBoost` | **0.7967** [0.7368–0.8517] | **0.1635** [0.1415–0.1857] | 0.0621 | 0.7391 | 0.0463 ms |
-| **ED Triage Acuity `[SYNTHETIC]`** (3,827; orig `n=207`) | `LightGBM` (`L3 <=25% Filter + Ind`, ungrouped naive CV) | **0.9031** `[SYNTHETIC]` *(GroupKFold: 0.7607; real n=207: 0.6621)* | **0.1344** [0.1299–0.1391] | 0.0838 | 0.8147 | 0.0135 ms |
-
-**Governance Proxies (`L7`: [`reports/metrics/governance_proxies.json`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/reports/metrics/governance_proxies.json)):**
-- Explainability Rate (`ER`) Proxy: **`0.9659`** (mean out-of-sample depth-3 surrogate fidelity **`0.9318`**; `0` rule conflicts; `1.0` domain completeness)
-- Security/Privacy Rate (`SR`) Proxy: **`1.0000`** (aspect PII redaction, SHA-256 tamper detection, compliance gate)
-
----
-
-## 3. Reproducible Verification & Build Commands
-
-Run full §5 verification suite (`ruff`, `black --check`, `mypy`, `pytest` 40 tests + `>=85%` `src/cdss` coverage + artifact/doc/privacy checks):
 ```powershell
+# 1. Install package + Streamlit + dev tooling
+pip install -e ".[streamlit_alt,dev]"
+
+# 2. Validate config & inspect registered disjoint datasets
+python -m cdss.cli check-config
+
+# 3. Launch P11 9-page offline Streamlit clinician workspace (http://127.0.0.1:8501)
+python -m streamlit run src/cdss/app/streamlit_app.py --server.port 8501
+
+# 4. Run full QA verification suite (ruff, black, mypy, pytest >= 85% coverage, docs/artifact checks)
 python scripts/make_pipeline.py check
+
+# 5. Export FYP handover appendix CSVs/PNGs + hardware profile
+python -m cdss.cli report
+
+# 6. Build living documentation DOCX + PDF submission copy
+python tools/build_docx.py
+
+# 7. (Alternative) Launch FastAPI + React desktop API server (port 8000)
+uvicorn ml_pipeline.server:app --host 127.0.0.1 --port 8000
+
+# 8. (Optional) CPU-only Docker container (requires Docker CLI; not installed on build host)
+docker build -t interpretable-cdss:1.0.0 .
+docker run --rm -p 8501:8501 -p 8000:8000 interpretable-cdss:1.0.0
 ```
-Full rebuild from raw CSV data (profiling + benchmarking + training + figures + React build + tests):
-```powershell
-python scripts/make_pipeline.py all
-```
-*(A GNU [`Makefile`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/Makefile) with `setup`, `data`, `train`, `explain`, `evaluate`, `app`, `test`, `check`, `docs`, `docs-check`, `ui`, `exe`, and `all` targets alongside [`Dockerfile`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/Dockerfile) and [`CHANGELOG.md`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/CHANGELOG.md) is also included.)*
+
+- **Windows Standalone Desktop App (`.exe`):** [`dist/Interpretable-CDSS/Interpretable-CDSS.exe`](dist/Interpretable-CDSS/Interpretable-CDSS.exe) (Edge WebView2 + embedded FastAPI server).
+- **GNU `Makefile` Targets:** `setup`, `data`, `train`, `explain`, `evaluate`, `app`, `streamlit-app`, `test`, `test-int`, `check`, `docs`, `docs-check`, `ui`, `exe`, `docker-build`, `docker-run`, `all`.
 
 ---
 
-## 4. Documentation Index (`docs/source/`)
+## 2. Verified Empirical Performance & Hardware Profile
 
-- [`00_execution_and_runtime_log.md`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/docs/source/00_execution_and_runtime_log.md) — Chronological execution ledger, schema/architecture changes, and runtime failure/fix log.
-- [`01_data_cards.md`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/docs/source/01_data_cards.md) — Verified schemas, `L3` missingness audit, and `L2` Spearman correlation audit.
-- [`02_literature_basis.md`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/docs/source/02_literature_basis.md) — **Chapter 2 Literature Traceability Matrix (`L1`–`L11`)** & `L10` FL/DP scope boundary.
-- [`02_model_card.md`](file:///c:/Users/rajan/OneDrive\Desktop\cdss/docs/source/02_model_card.md) — Model Card, **AI Care Label** (`L8`), `L1` multi-model benchmarks, `L4` calibration/DCA, `§6 P7.6` Clinical Expectation Sanity Checks, `§6 P4.5` Too-Good-to-Be-True audit, and `L8` robustness & subgroup bias audits.
-- [`04_requirements_and_governance.md`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/docs/source/04_requirements_and_governance.md) — GORE goals, Fault-Tree Analysis, `ER`/`SR` proxies (`L7`), and FIXAIH 6-guideline checklist (`L9`).
-- [`05_formal_rule_verification.md`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/docs/source/05_formal_rule_verification.md) — Scoped surrogate rule tree completeness, consistency, and fidelity verification (`L6`).
-- [`07_decision_log.md`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/docs/source/07_decision_log.md) — Engineering ADRs (`ADR-001`–`ADR-007`) & Scope/Architecture Decisions (`D-001`–`D-016`).
-- [`09_regulatory_disclaimer.md`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/docs/source/09_regulatory_disclaimer.md) — Section §9 safety boundary & compliance checklist.
-- [`10_open_questions.md`](file:///c:/Users/rajan/OneDrive/Desktop/cdss/docs/source/10_open_questions.md) — Unverified items marked `TODO-VERIFY` (DOI completion for Ch. 2 studies, prospective BHU validation).
+- **Build Host Hardware Profile (`reports/metrics/p12_hardware_profile.json`):** `Windows-11-10.0.26300-SP0`, `AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD`, `12` logical CPUs, **`7.41` GB RAM**, Python `3.13.14`, process RSS `~169.7 MB` at idle import, **`gpu_required: false`**.
+- **Environment Tooling Note:** `docker`, `libreoffice`/`soffice`, and `pandoc` CLIs are absent on the Windows build host; DOCX builds via `python-docx` and PDF export falls back automatically to MS Word COM (`ExportAsFixedFormat`).
+- **Pre-Selected P5 Nested-CV / 1-SE Bundles (`models/<key>/v2.5.1/`, `D-018`):**
+  - `heart_failure` (`n = 299`, Faisalabad 2015, no `time` leak): `rf` (`log_loss 0.5043`, `AUC 0.7973`)
+  - `diabetes_early` (`n = 520`, Sylhet Bangladesh, GroupKFold): `catboost` (`log_loss 0.2214`, `AUC 0.9708`; prior-shift adjustable)
+  - `ckd` (`n = 400`, Apollo India, circularity caveat): `lr_l1` (`log_loss 0.0058`, `AUC 1.0000`)
+  - `ed_triage` `[SYNTHETIC]` (`4,000` expanded from `222` MIMIC-IV-ED stays): `xgb` (`log_loss 0.4233`, `AUC 0.8913 [SYNTHETIC]`)
+- **Governance Proxies (`L7`):** Project-defined `ER` / `SR` proxies audited in `reports/metrics/p9_governance_audit.json` & `reports/metrics/governance_proxies.json`.
+
+---
+
+## 3. Dataset Licenses & Citation (`CITATION.cff`)
+
+See [`CITATION.cff`](CITATION.cff) for software citation metadata and dataset attribution:
+- **Heart Failure (UCI #519):** `CC-BY-4.0` (Chicco & Jurman, 2020; Faisalabad, Pakistan).
+- **Early-Stage Diabetes (UCI #529):** `CC-BY-4.0` (Sylhet Diabetes Hospital, Bangladesh).
+- **Chronic Kidney Disease (UCI #336):** `CC-BY-4.0` (Apollo Hospitals, Tamil Nadu, India).
+- **MIMIC-IV / MIMIC-IV-ED Demo:** `ODbL-1.0` (US hospital demo; 4,000-row ED file is synthetic/augmented — pipeline & latency test only).
+
+*Raw data files and trained binary model weights are excluded from git via `.gitignore`; reproduce locally via `Makefile` / `scripts/make_pipeline.py`.*
+
+---
+
+## 4. Key Documentation & FYP Handover (`docs/source/`, `reports/appendix/`)
+
+- [`reports/appendix/APPENDIX_INDEX.md`](reports/appendix/APPENDIX_INDEX.md) — Curated CSV tables + PNG figures drop-in guide for FYP chapters.
+- [`docs/source/00_execution_and_runtime_log.md`](docs/source/00_execution_and_runtime_log.md) — Chronological execution & failure/fix log.
+- [`docs/source/02_literature_basis.md`](docs/source/02_literature_basis.md) — Literature Review basis (`L1`–`L11`).
+- [`docs/source/04_requirements_and_governance.md`](docs/source/04_requirements_and_governance.md) — GORE goals, Fault Tree, FIXAIH checklist, ER/SR proxies.
+- [`docs/source/05_module_reference.md`](docs/source/05_module_reference.md) — Full `P0`–`P13` status table & `src/cdss/` inventory.
+- [`docs/source/07_decision_log.md`](docs/source/07_decision_log.md) — `ADR-001`–`ADR-007` & Decisions `D-001`–`D-022`.
+- [`docs/source/08_future_work.md`](docs/source/08_future_work.md) — End-to-end traceability matrix & Future Work roadmap.
+- [`docs/source/09_regulatory_disclaimer.md`](docs/source/09_regulatory_disclaimer.md) & [`docs/source/10_open_questions.md`](docs/source/10_open_questions.md) — §9 disclaimer & `TODO-VERIFY` items.

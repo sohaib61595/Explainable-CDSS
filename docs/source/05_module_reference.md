@@ -1,11 +1,11 @@
 # Module Reference & Phased Execution Status Table (`docs/source/05_module_reference.md`)
 
-**System Version:** Interpretable-CDSS (`docs/VERSION`: `2.5.1`)  
-**Scope:** §6 Phased Implementation Status Tracker (`P0`–`P9`) + Canonical `src/cdss/` Module Inventory
+**System Version:** Interpretable-CDSS (Documentation Handover `docs/VERSION`: `1.0.0`; Runtime Bundles: `v2.5.1`)  
+**Scope:** §6 Phased Implementation Status Tracker (`P0`–`P13`) + Canonical `src/cdss/` Module Inventory
 
 ---
 
-## 1. Phase Execution Status (`P0`–`P9`)
+## 1. Phase Execution Status (`P0`–`P13`)
 
 | Phase ID | Title & Gate | Checklist Items Completed | Status | Verified Artifact / Evidence |
 | :--- | :--- | :--- | :---: | :--- |
@@ -19,6 +19,10 @@
 | **P7** | **Explainability Engine, Verification, Faithfulness, Sparsity, Stability & Latency (`GATE G5`)** | Dual TreeSHAP (`tree_path_dependent` + `interventional`, additivity `<= 1e-6`), global Bar/Beeswarm/Dependence PNGs, `\|rho\| > 0.80` cluster grouping + Ortigossa caveats, LIME 20-repeat stability + EBM + tri-explainer Spearman/Kendall/Top-3 agreement, clinical-expectation concordance % preserving `REVIEW_NEEDED`, depth-<=4 CART verification (`accuracy`, `AUROC`, leaf coverage, non-CP-Net disclaimer), deletion/insertion AUC faithfulness, bounded perturbation stability, 80%-mass Sparsity Index, EN/UR deterministic templates (`Clinician`/`Patient`/`Auditor`), 1,000-patient CPU latency (`p95 <= 50 ms`), 12 worked examples | **Done** | `reports/metrics/p7_explainability_summary.json`, `reports/metrics/p7_worked_examples.json`, `reports/figures/*_shap_*.png` |
 | **P8** | **Offline Evidence Grounding & Spot-Check Review** | Curated `src/cdss/evidence/kb/*.yaml` (`<= 40`-word paraphrased citations + 3 Pakistan `TODO-VERIFY` stubs), deterministic BM25+TF-IDF+synonym top-8 driver retriever with `linked_features` exact fallback, mandatory `"pending clinician review"` badges, `91.67%` keyword concordance & blank-supervisor `p8_spot_check_table.csv` | **Done** | `src/cdss/evidence/kb/*.yaml`, `reports/metrics/p8_evidence_eval.json`, `reports/tables/p8_spot_check_table.csv` |
 | **P9** | **Governance, Security & Auditability (`GATE G6`)** | GORE goal graph (`R-001`..`R-016`), 4 aspect decorators, `CanonicalAuditLedger` (`SHA256(prev \|\| canonical_json)` + `verify_chain()`), `GovernanceKillSwitch` (`OOD` range+Mahalanobis+IsolationForest, model hash integrity, module feature flags -> exact fallback string), data-driven Model Cards & 1-page AI Care Labels, adapted Schwarz (2025) 3-family audit + FIXAIH checklist, FTA diagram `p9_fault_tree.png`, project ER/SR proxies (`1.0`/`1.0`), Regulatory Alignment (`09_regulatory_disclaimer.md`) | **Done** | `reports/metrics/p9_governance_audit.json`, `reports/governance/*.{json,md}`, `reports/figures/p9_fault_tree.png`, [`tests/test_p8_p9_governance.py`](../../tests/test_p8_p9_governance.py) |
+| **P10** | **Robustness & Stress Testing** | `0–50%` MCAR & `Labs Missing / Vitals Present` stress curves, unit-error injection (`mg/dL <-> umol/L`, `°C <-> °F`), Diabetes prior-shift adjustment (`5%`, `10%`, `25%`), noise robustness summary, cross-model/seed spread, structured 7-item limitations table | **Done** | `reports/metrics/p10_robustness_summary.json`, `reports/tables/robustness_*.csv`, `reports/figures/p10_*.png`, [`tests/test_p10_robustness.py`](../../tests/test_p10_robustness.py) |
+| **P11** | **9-Page Offline Streamlit Clinician App & FHIR R4 (`GATE G7`)** | Schema-driven EN/Urdu RTL pages `(a)`–`(i)`, Okabe-Ito symbols, `@st.cache_resource` (`<1s` warm CPU), Kill-Switch score suppression, Patient-role redaction, FHIR R4 `RiskAssessment` + contained `Observation` serializer (`TODO-VERIFY` official schema), `AppTest` suite, cold-checkout `sys.path` bootstrap, live Chrome PNG screenshots | **Done** | `src/cdss/app/streamlit_app.py`, `src/cdss/interop/fhir.py`, `reports/figures/app_*.png`, [`tests/test_p11_streamlit_app.py`](../../tests/test_p11_streamlit_app.py) |
+| **P12** | **Quality Assurance & Packaging (`GATE G8`)** | Bitwise identical-seed determinism test (`heart_failure`), metric mutation-style spot checks, Hypothesis property tests, `make test-int`, CPU-only `Dockerfile` (`8501`/`8000`), `CITATION.cff` (`CC-BY-4.0`/`ODbL-1.0`), `README.md` (`<=10`-cmd quickstart + measured hardware/latency profile) | **Done** | `CITATION.cff`, `Dockerfile`, `reports/metrics/p12_hardware_profile.json`, [`tests/test_p12_qa_and_determinism.py`](../../tests/test_p12_qa_and_determinism.py) |
+| **P13** | **Final Handover, Appendices, Traceability & PDF (`GATE G9`)** | `reports/appendix/` CSV/PNG indices + FYP chapter drop-in guide, full `L1–L11 -> D-001–D-022` traceability matrix, Future Work chapter (`08_future_work.md`), `docs/VERSION` `1.0.0`, DOCX + PDF export (`soffice` -> MS Word COM fallback) | **Done** | `reports/appendix/APPENDIX_INDEX.md`, `docs/source/08_future_work.md`, `docs/CDSS_Project_Documentation.{docx,pdf}` |
 
 ---
 

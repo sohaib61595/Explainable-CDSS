@@ -1,0 +1,6 @@
+dataset_key,fold_id,n_train,n_val,train_pos_rate,val_pos_rate,index_overlap,group_overlap
+ed_triage,0,3061,766,0.558,0.5574,0,0
+ed_triage,1,3061,766,0.558,0.5574,0,0
+ed_triage,2,3062,765,0.5578,0.5582,0,0
+ed_triage,3,3062,765,0.5578,0.5582,0,0
+ed_triage,4,3062,765,0.5578,0.5582,0,0

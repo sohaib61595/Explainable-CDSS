@@ -1,0 +1,17 @@
+dataset_key,protocol,noise_sigma,binary_flip_prob,prediction_flip_rate,mean_abs_prob_delta,top3_shap_jaccard_stability,attribution_spearman_rho
+heart_failure,P7 Physiologic-Bounded Noise + Binary Flip,0.05,0.02,0.0375,0.0343,0.7931,0.859
+heart_failure,Legacy Gaussian Audit (sigma_0.05),0.05,0.0,0.0189,0.0188,0.9047,
+heart_failure,Legacy Gaussian Audit (sigma_0.10),0.1,0.0,0.0489,0.0312,0.8464,
+heart_failure,Legacy Gaussian Audit (sigma_0.20),0.2,0.0,0.1011,0.0545,0.7598,
+diabetes_early,P7 Physiologic-Bounded Noise + Binary Flip,0.05,0.02,0.0219,0.0214,0.9641,0.9729
+diabetes_early,Legacy Gaussian Audit (sigma_0.05),0.05,0.0,0.1667,0.1805,0.7364,
+diabetes_early,Legacy Gaussian Audit (sigma_0.10),0.1,0.0,0.1611,0.1847,0.7367,
+diabetes_early,Legacy Gaussian Audit (sigma_0.20),0.2,0.0,0.1689,0.1845,0.7359,
+ckd,P7 Physiologic-Bounded Noise + Binary Flip,0.05,0.02,0.0,0.0039,0.9141,0.9975
+ckd,Legacy Gaussian Audit (sigma_0.05),0.05,0.0,0.0033,0.0065,0.9189,
+ckd,Legacy Gaussian Audit (sigma_0.10),0.1,0.0,0.0022,0.008,0.905,
+ckd,Legacy Gaussian Audit (sigma_0.20),0.2,0.0,0.01,0.0158,0.8808,
+ed_triage [SYNTHETIC],P7 Physiologic-Bounded Noise + Binary Flip,0.05,0.02,0.0375,0.0248,0.8906,0.9643
+ed_triage [SYNTHETIC],Legacy Gaussian Audit (sigma_0.05),0.05,0.0,0.0022,0.0104,0.9361,
+ed_triage [SYNTHETIC],Legacy Gaussian Audit (sigma_0.10),0.1,0.0,0.0144,0.0252,0.8511,
+ed_triage [SYNTHETIC],Legacy Gaussian Audit (sigma_0.20),0.2,0.0,0.1011,0.0809,0.6026,

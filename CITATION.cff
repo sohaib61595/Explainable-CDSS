@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this research prototype in academic work, please cite it using this metadata."
+title: "Interpretable-CDSS: Leakage-Free, Calibrated, Explainable Tree-Ensemble CDSS for CPU-Only Primary Care"
+version: "1.0.0"
+date-released: "2026-12-19"
+repository-code: "https://github.com/sohaib61595/Explainable-CDSS"
+url: "https://github.com/sohaib61595/Explainable-CDSS"
+abstract: >-
+  An offline, CPU-only, research-grade Clinical Decision Support System prototype combining
+  four disjoint tabular clinical cohorts (Pakistan Heart Failure UCI #519, Bangladesh
+  Early-Stage Diabetes UCI #529, India Chronic Kidney Disease UCI #336, and synthetic/augmented
+  ED triage rows derived from the MIMIC-IV-ED demo). Implements nested CV calibration,
+  TreeSHAP/LIME/EBM explainability audits, offline guideline evidence cards, cryptographic
+  hash-chained audit logging, HL7 FHIR R4 RiskAssessment serialization, a 9-page Streamlit
+  clinician workspace, and a FastAPI + React Windows desktop package. Research prototype only;
+  not a certified medical device.
+keywords:
+  - clinical decision support system
+  - explainable AI
+  - TreeSHAP
+  - calibration
+  - decision curve analysis
+  - primary care
+  - CPU-only inference
+  - FHIR R4
+authors:
+  - family-names: "Nisar"
+    given-names: "Muhammad Sohaib"
+    email: "rajanisar389@gmail.com"
+license: "NOASSERTION"
+references:
+  - type: dataset
+    title: "Heart Failure Clinical Records (UCI Machine Learning Repository #519)"
+    year: 2020
+    license: "CC-BY-4.0"
+    notes: "Faisalabad Institute of Cardiology & Allied Hospital, Punjab, Pakistan (n=299). Chicco & Jurman, BMC Med Inform Decis Mak, 2020."
+  - type: dataset
+    title: "Early Stage Diabetes Risk Prediction Dataset (UCI Machine Learning Repository #529)"
+    year: 2020
+    license: "CC-BY-4.0"
+    notes: "Sylhet Diabetes Hospital, Bangladesh (n=520). Hospital questionnaire sample (~62% positive prevalence)."
+  - type: dataset
+    title: "Chronic Kidney Disease Dataset (UCI Machine Learning Repository #336)"
+    year: 2015
+    license: "CC-BY-4.0"
+    notes: "Apollo Hospitals, Tamil Nadu, India (n=400)."
+  - type: dataset
+    title: "MIMIC-IV Clinical Database Demo & MIMIC-IV-ED Demo"
+    license: "ODbL-1.0"
+    notes: "US hospital demo (Open Data Commons Open Database License 1.0). The 4,000-row ED triage table is a synthetic/augmented expansion for pipeline & latency testing only — never clinical efficacy claims."
