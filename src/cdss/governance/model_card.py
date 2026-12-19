@@ -121,6 +121,7 @@ def generate_per_module_model_cards(out_dir: Optional[Path] = None) -> Dict[str,
                 "Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with "
                 "domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged."
             ),
+            "mandatory_disclaimer": MANDATORY_DISCLAIMER_S9,
         }
 
     if out_dir is not None:
@@ -130,12 +131,21 @@ def generate_per_module_model_cards(out_dir: Optional[Path] = None) -> Dict[str,
     return cards
 
 
+MANDATORY_DISCLAIMER_S9: str = (
+    "Research prototype for educational and decision-support research purposes. Not a medical device. "
+    "Not validated for clinical use. It does not diagnose, treat, or replace clinical judgement. "
+    "Predictions come from models trained on small, non-Pakistani-primary-care datasets "
+    "(see each module's training population) and may be inaccurate for your patient. "
+    "Explanations show how the model reached a score, not why the patient is ill."
+)
+
+
 def export_model_cards_markdown(cards: Dict[str, Any], out_path: Path) -> Path:
     """Render structured Model Cards dictionary into human-readable Markdown document."""
     lines = [
         "# Generated Per-Module Model Cards (Auto-Rendered From Metrics JSONs)",
         "",
-        "> **Regulatory Notice (§9):** Academic research prototype only — NOT a certified medical device.",
+        f"> **Mandatory Disclaimer (§9):** {MANDATORY_DISCLAIMER_S9}",
         "",
     ]
     for k, c in cards.items():
@@ -171,12 +181,13 @@ def build_model_card_summary() -> Dict[str, Any]:
     summary = json.loads(path.read_text(encoding="utf-8"))
     return {
         "version": (PROJECT_ROOT / "docs" / "VERSION").read_text(encoding="utf-8").strip(),
-        "regulatory_status": "RESEARCH PROTOTYPE ONLY — NOT A CERTIFIED MEDICAL DEVICE (§9)",
+        "regulatory_status": MANDATORY_DISCLAIMER_S9,
         "models": summary,
     }
 
 
 __all__ = [
+    "MANDATORY_DISCLAIMER_S9",
     "build_model_card_summary",
     "export_model_cards_markdown",
     "generate_per_module_model_cards",

@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.1] - 2026-12-19 (Verbatim §9 Mandatory Disclaimer Audit Patch)
+- Replaced paraphrased disclaimers with the **exact verbatim §9 Mandatory Disclaimer** across all required surfaces: every Streamlit UI page (`src/cdss/app/i18n/en.yaml`), HL7 FHIR R4 `RiskAssessment` note & extension (`src/cdss/interop/fhir.py`), Model Cards (`src/cdss/governance/model_card.py`), AI Care Labels (`src/cdss/governance/care_label.py`), regenerated `reports/governance/*.{json,md}`, `docs/source/09_regulatory_disclaimer.md`, and the Word/PDF title page (`tools/build_docx.py`).
+- Bumped `docs/VERSION` (`1.1.0 → 1.1.1`), synchronized `tests/test_cdss_package.py`, verified `docs-check` freshness, and added verbatim §9 assertion check in `tests/test_p11_streamlit_app.py`.
+
 ## [1.1.0] - 2026-12-19 (Living Documentation Protocol Upgrade, §7)
 - Added `docs/templates/module_doc_template.md`, `tools/export_run_records.py` (`42` canonical §7.5 JSON experiment records in `reports/metrics/runs/`), `tools/run_doc_worked_examples.py` (real executed outputs in `docs/generated/worked_examples.json`), and `tools/generate_module_reference.py` (`70`-module §7.2 coverage in `05_module_reference.md`).
 - Added §7.3 chapters: `01_overview.md`, `04_architecture.md`, `06_experiments.md` (with `<!-- AUTO_EXPERIMENT_TABLES -->` + §7.5b captions), `08_validation_and_limitations.md`, `09_maintenance_protocol.md`, `10_changelog.md`, `11_open_questions.md`, and `99_glossary_references.md`.

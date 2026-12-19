@@ -3,7 +3,7 @@
     "module_key": "heart_failure",
     "synthetic_cohort": false,
     "display_name": "Heart Failure Clinical Records (Faisalabad, Pakistan)",
-    "version": "2.5.1",
+    "version": "1.1.1",
     "intended_use": "Offline CPU-only clinician screening & interpretable risk triage decision support; requires physician verification.",
     "out_of_scope": [
       "Autonomous medical diagnosis without bedside clinician examination",
@@ -118,13 +118,14 @@
       "cpu_p95_latency_ms": 5.7672
     },
     "limitations": "Small cohort (N=299, 96 events); leakage variable 'time' excluded; HF age < 45 (n=18) underpowered (INSUFFICIENT_EVIDENCE).",
-    "ethical_considerations": "Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged."
+    "ethical_considerations": "Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged.",
+    "mandatory_disclaimer": "Research prototype for educational and decision-support research purposes. Not a medical device. Not validated for clinical use. It does not diagnose, treat, or replace clinical judgement. Predictions come from models trained on small, non-Pakistani-primary-care datasets (see each module's training population) and may be inaccurate for your patient. Explanations show how the model reached a score, not why the patient is ill."
   },
   "diabetes_early": {
     "module_key": "diabetes_early",
     "synthetic_cohort": false,
     "display_name": "Early-Stage Diabetes Screening (Sylhet, Bangladesh)",
-    "version": "2.5.1",
+    "version": "1.1.1",
     "intended_use": "Offline CPU-only clinician screening & interpretable risk triage decision support; requires physician verification.",
     "out_of_scope": [
       "Autonomous medical diagnosis without bedside clinician examination",
@@ -246,13 +247,14 @@
       "cpu_p95_latency_ms": 12.1152
     },
     "limitations": "High hospital prevalence (61.54%) requires community prior-shift slider; 269 exact duplicate profiles; observed negative age-SHAP flagged REVIEW_NEEDED.",
-    "ethical_considerations": "Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged."
+    "ethical_considerations": "Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged.",
+    "mandatory_disclaimer": "Research prototype for educational and decision-support research purposes. Not a medical device. Not validated for clinical use. It does not diagnose, treat, or replace clinical judgement. Predictions come from models trained on small, non-Pakistani-primary-care datasets (see each module's training population) and may be inaccurate for your patient. Explanations show how the model reached a score, not why the patient is ill."
   },
   "ckd": {
     "module_key": "ckd",
     "synthetic_cohort": false,
     "display_name": "Chronic Kidney Disease Progression (Apollo Hospitals, India)",
-    "version": "2.5.1",
+    "version": "1.1.1",
     "intended_use": "Offline CPU-only clinician screening & interpretable risk triage decision support; requires physician verification.",
     "out_of_scope": [
       "Autonomous medical diagnosis without bedside clinician examination",
@@ -348,13 +350,14 @@
       "cpu_p95_latency_ms": 19.8208
     },
     "limitations": "Nearly separable cohort (ROC-AUC ~1.0 -> Too-Good-to-Be-True audit flagged); missing biological sex column (CKD-EPI eGFR omitted).",
-    "ethical_considerations": "Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged."
+    "ethical_considerations": "Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged.",
+    "mandatory_disclaimer": "Research prototype for educational and decision-support research purposes. Not a medical device. Not validated for clinical use. It does not diagnose, treat, or replace clinical judgement. Predictions come from models trained on small, non-Pakistani-primary-care datasets (see each module's training population) and may be inaccurate for your patient. Explanations show how the model reached a score, not why the patient is ill."
   },
   "ed_triage": {
     "module_key": "ed_triage",
     "synthetic_cohort": true,
     "display_name": "ED Triage Critical Acuity ESI<=2 [SYNTHETIC]",
-    "version": "2.5.1",
+    "version": "1.1.1",
     "intended_use": "SYNTHETIC pipeline verification, UI responsiveness, and batch load testing only \u2014 NOT for clinical performance claims.",
     "out_of_scope": [
       "Autonomous medical diagnosis without bedside clinician examination",
@@ -414,6 +417,7 @@
       "cpu_p95_latency_ms": 11.9562
     },
     "limitations": "Synthetic/augmented data; lacks sex/age demographics; edstays disposition missing; co-missing vital indicators drive ESI-1/2 priority.",
-    "ethical_considerations": "Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged."
+    "ethical_considerations": "Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged.",
+    "mandatory_disclaimer": "Research prototype for educational and decision-support research purposes. Not a medical device. Not validated for clinical use. It does not diagnose, treat, or replace clinical judgement. Predictions come from models trained on small, non-Pakistani-primary-care datasets (see each module's training population) and may be inaccurate for your patient. Explanations show how the model reached a score, not why the patient is ill."
   }
 }

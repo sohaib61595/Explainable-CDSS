@@ -1,8 +1,10 @@
 # AI Care Labels — Per-Module Plain-Language Fact Sheets (Schwarz 2025)
 
+> **Mandatory Disclaimer (§9):** Research prototype for educational and decision-support research purposes. Not a medical device. Not validated for clinical use. It does not diagnose, treat, or replace clinical judgement. Predictions come from models trained on small, non-Pakistani-primary-care datasets (see each module's training population) and may be inaccurate for your patient. Explanations show how the model reached a score, not why the patient is ill.
+
 > Auto-generated from verified P5/P6/P7 metrics JSONs (`Rule #1`: zero hand-typed performance figures).
 
-## Care Label: `heart_failure` (v2.5.1 | Updated `2026-12-08`)
+## Care Label: `heart_failure` (v1.1.1 | Updated `2026-12-08`)
 
 | Care Label Field | Verified Disclosure |
 | :--- | :--- |
@@ -12,7 +14,7 @@
 | **When NOT to use it** | Do NOT use as sole prognosis verdict or under missing/corrupted creatinine & LVEF labs; underpowered below age 45. |
 | **Oversight & Compute** | Offline CPU-only laptop; clinician reviews risk, top drivers, and guideline cards marked 'pending clinician review'. |
 
-## Care Label: `diabetes_early` (v2.5.1 | Updated `2026-12-08`)
+## Care Label: `diabetes_early` (v1.1.1 | Updated `2026-12-08`)
 
 | Care Label Field | Verified Disclosure |
 | :--- | :--- |
@@ -22,7 +24,7 @@
 | **When NOT to use it** | Do NOT use without confirmatory lab FPG/HbA1c; hospital prevalence differs from general BHU screening without prior-shift slider. |
 | **Oversight & Compute** | Offline CPU-only laptop; clinician reviews risk, top drivers, and guideline cards marked 'pending clinician review'. |
 
-## Care Label: `ckd` (v2.5.1 | Updated `2026-12-08`)
+## Care Label: `ckd` (v1.1.1 | Updated `2026-12-08`)
 
 | Care Label Field | Verified Disclosure |
 | :--- | :--- |
@@ -32,7 +34,7 @@
 | **When NOT to use it** | Do NOT infer CKD-EPI eGFR where sex is unrecorded; confirm >3-month chronicity clinically rather than relying on cross-sectional separability. |
 | **Oversight & Compute** | Offline CPU-only laptop; clinician reviews risk, top drivers, and guideline cards marked 'pending clinician review'. |
 
-## Care Label: `ed_triage` [SYNTHETIC] (v2.5.1 | Updated `2026-12-08`)
+## Care Label: `ed_triage` [SYNTHETIC] (v1.1.1 | Updated `2026-12-08`)
 
 | Care Label Field | Verified Disclosure |
 | :--- | :--- |

@@ -7,7 +7,9 @@
 ---
 
 > [!CAUTION]
-> ### MANDATORY REGULATORY STATEMENT
+> ### MANDATORY DISCLAIMER (§9 — VERBATIM)
+> Research prototype for educational and decision-support research purposes. Not a medical device. Not validated for clinical use. It does not diagnose, treat, or replace clinical judgement. Predictions come from models trained on small, non-Pakistani-primary-care datasets (see each module's training population) and may be inaccurate for your patient. Explanations show how the model reached a score, not why the patient is ill.
+>
 > **THIS SOFTWARE IS AN ACADEMIC AND CLINICAL INFORMATICS RESEARCH PROTOTYPE. IT IS NOT A CERTIFIED MEDICAL DEVICE.**
 >
 > It has **NOT** received clearance, approval, or CE-mark certification from:

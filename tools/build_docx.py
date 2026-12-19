@@ -444,7 +444,13 @@ def build_docx_with_python_docx(
     doc.add_heading("Interpretable-CDSS", level=0)
     doc.add_heading("Living Project Documentation & Technical Handover", level=2)
     doc.add_paragraph(
-        "RESEARCH PROTOTYPE ONLY — NOT A CERTIFIED MEDICAL DEVICE (§9). "
+        "Research prototype for educational and decision-support research purposes. Not a medical device. "
+        "Not validated for clinical use. It does not diagnose, treat, or replace clinical judgement. "
+        "Predictions come from models trained on small, non-Pakistani-primary-care datasets "
+        "(see each module's training population) and may be inaccurate for your patient. "
+        "Explanations show how the model reached a score, not why the patient is ill."
+    )
+    doc.add_paragraph(
         "Generated reproducibly by `python tools/build_docx.py`; never edit this `.docx` by hand."
     )
     _render_word_table(

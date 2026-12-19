@@ -35,7 +35,13 @@ def build_fhir_risk_assessment(
     key_inputs: Optional[Sequence[Dict[str, Any]]] = None,
     top_shap_drivers: Optional[Sequence[Dict[str, Any]]] = None,
     model_version: str = "v2.5.1",
-    disclaimer: str = "RESEARCH PROTOTYPE ONLY — NOT A CERTIFIED MEDICAL DEVICE (§9).",
+    disclaimer: str = (
+        "Research prototype for educational and decision-support research purposes. Not a medical device. "
+        "Not validated for clinical use. It does not diagnose, treat, or replace clinical judgement. "
+        "Predictions come from models trained on small, non-Pakistani-primary-care datasets "
+        "(see each module's training population) and may be inaccurate for your patient. "
+        "Explanations show how the model reached a score, not why the patient is ill."
+    ),
 ) -> Dict[str, Any]:
     """Serialize an offline HL7 FHIR R4 `RiskAssessment` with contained Observations & SHAP extensions."""
     if not str(patient_id).strip():

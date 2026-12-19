@@ -63,7 +63,7 @@ from cdss.seeds import get_global_seed, set_global_seed
 
 def test_config_seeds_logging_and_cli() -> None:
     """Verify config loading, missing config errors, deterministic seeds, PII-free logging, and CLI."""
-    assert __version__ == "1.1.0"
+    assert __version__ == "1.1.1"
     cfg = get_global_config()
     assert cfg["reproducibility"]["seed"] == 42
     assert "concepts" in get_canonical_schema()
@@ -234,7 +234,7 @@ def test_models_explain_governance_eval_interop_and_app(tmp_path: Path) -> None:
 
     assert len(load_evidence_cards()) >= 5
     mc = build_model_card_summary()
-    assert "NOT A CERTIFIED MEDICAL DEVICE" in mc["regulatory_status"]
+    assert "Not a medical device. Not validated for clinical use." in mc["regulatory_status"]
     care = get_ai_care_label("ed_triage", "LightGBM", is_synthetic=True)
     assert care["is_synthetic_cohort"] is True
     fixaih = evaluate_fixaih_checklist()

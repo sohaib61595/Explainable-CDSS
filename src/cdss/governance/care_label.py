@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 from cdss.config import PROJECT_ROOT
-from cdss.governance.model_card import COHORT_DATA_METADATA
+from cdss.governance.model_card import COHORT_DATA_METADATA, MANDATORY_DISCLAIMER_S9
 
 PLAIN_PURPOSE_MAP: Dict[str, str] = {
     "heart_failure": "Estimates short-term heart failure decompensation risk from 11 bedside clinical variables and lab values.",
@@ -72,6 +72,7 @@ def generate_per_module_ai_care_labels(out_dir: Optional[Path] = None) -> Dict[s
             ),
             "when_not_to_use_it": CONTRAINDICATIONS_MAP[ds_key],
             "human_oversight_and_hardware": "Offline CPU-only laptop; clinician reviews risk, top drivers, and guideline cards marked 'pending clinician review'.",
+            "mandatory_disclaimer": MANDATORY_DISCLAIMER_S9,
         }
 
     if out_dir is not None:
@@ -85,6 +86,8 @@ def export_ai_care_labels_markdown(labels: Dict[str, Any], out_path: Path) -> Pa
     """Export one-page AI Care Labels per disease module to clean Markdown boxes."""
     lines = [
         "# AI Care Labels — Per-Module Plain-Language Fact Sheets (Schwarz 2025)",
+        "",
+        f"> **Mandatory Disclaimer (§9):** {MANDATORY_DISCLAIMER_S9}",
         "",
         "> Auto-generated from verified P5/P6/P7 metrics JSONs (`Rule #1`: zero hand-typed performance figures).",
         "",
@@ -123,6 +126,7 @@ def get_ai_care_label(disease_id: str, selected_family: str, is_synthetic: bool 
             "Medication prescribing or dosing",
             "Replacing emergency bedside triage examination",
         ],
+        "mandatory_disclaimer": MANDATORY_DISCLAIMER_S9,
     }
 
 

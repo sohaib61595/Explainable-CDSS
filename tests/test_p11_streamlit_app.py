@@ -120,6 +120,14 @@ def test_fhir_r4_risk_assessment_and_bundle_structure() -> None:
     assert risk_res["prediction"][1]["probabilityDecimal"] == pytest.approx(0.31, abs=1e-4)
     assert len(risk_res["contained"]) == 2
     assert [b["reference"] for b in risk_res["basis"]] == ["#obs-1", "#obs-2"]
+    assert (
+        "Explanations show how the model reached a score, not why the patient is ill."
+        in risk_res["note"][0]["text"]
+    )
+    assert (
+        "Explanations show how the model reached a score, not why the patient is ill."
+        in risk_res["note"][0]["text"]
+    )
 
 
 def test_fhir_validator_catches_invalid_structures() -> None:

@@ -1,9 +1,9 @@
 # Generated Per-Module Model Cards (Auto-Rendered From Metrics JSONs)
 
-> **Regulatory Notice (§9):** Academic research prototype only — NOT a certified medical device.
+> **Mandatory Disclaimer (§9):** Research prototype for educational and decision-support research purposes. Not a medical device. Not validated for clinical use. It does not diagnose, treat, or replace clinical judgement. Predictions come from models trained on small, non-Pakistani-primary-care datasets (see each module's training population) and may be inaccurate for your patient. Explanations show how the model reached a score, not why the patient is ill.
 
 ## Heart Failure Clinical Records (Faisalabad, Pakistan) (`heart_failure`)
-- **Version:** `2.5.1` | **Synthetic Cohort:** `False`
+- **Version:** `1.1.1` | **Synthetic Cohort:** `False`
 - **Intended Use:** Offline CPU-only clinician screening & interpretable risk triage decision support; requires physician verification.
 - **Out of Scope:** Autonomous medical diagnosis without bedside clinician examination; Medication prescribing, dosage titration, or emergency bypass decisions; Unsupervised community deployment prior to prospective Pakistani external validation
 - **Data (`n=299`):** Faisalabad Institute of Cardiology & Allied Hospital, Punjab, Pakistan (2015; UCI #519). (`sha256=335c390332bfe671...`)
@@ -14,7 +14,7 @@
 - **Limitations & Ethics:** Small cohort (N=299, 96 events); leakage variable 'time' excluded; HF age < 45 (n=18) underpowered (INSUFFICIENT_EVIDENCE). | Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged.
 
 ## Early-Stage Diabetes Screening (Sylhet, Bangladesh) (`diabetes_early`)
-- **Version:** `2.5.1` | **Synthetic Cohort:** `False`
+- **Version:** `1.1.1` | **Synthetic Cohort:** `False`
 - **Intended Use:** Offline CPU-only clinician screening & interpretable risk triage decision support; requires physician verification.
 - **Out of Scope:** Autonomous medical diagnosis without bedside clinician examination; Medication prescribing, dosage titration, or emergency bypass decisions; Unsupervised community deployment prior to prospective Pakistani external validation
 - **Data (`n=520`):** Sylhet Diabetes Hospital outpatient survey, Bangladesh (regional South-Asian proxy, not Pakistani). (`sha256=cbc2011de394ce74...`)
@@ -25,7 +25,7 @@
 - **Limitations & Ethics:** High hospital prevalence (61.54%) requires community prior-shift slider; 269 exact duplicate profiles; observed negative age-SHAP flagged REVIEW_NEEDED. | Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged.
 
 ## Chronic Kidney Disease Progression (Apollo Hospitals, India) (`ckd`)
-- **Version:** `2.5.1` | **Synthetic Cohort:** `False`
+- **Version:** `1.1.1` | **Synthetic Cohort:** `False`
 - **Intended Use:** Offline CPU-only clinician screening & interpretable risk triage decision support; requires physician verification.
 - **Out of Scope:** Autonomous medical diagnosis without bedside clinician examination; Medication prescribing, dosage titration, or emergency bypass decisions; Unsupervised community deployment prior to prospective Pakistani external validation
 - **Data (`n=400`):** Apollo Hospitals, Tamil Nadu, India (regional South-Asian benchmark; UCI #336). (`sha256=cd558eff8dc13265...`)
@@ -36,7 +36,7 @@
 - **Limitations & Ethics:** Nearly separable cohort (ROC-AUC ~1.0 -> Too-Good-to-Be-True audit flagged); missing biological sex column (CKD-EPI eGFR omitted). | Regional non-Pakistani datasets (Bangladesh/India/US) must not be conflated with domestic validation. Patient view hides numeric biomarkers/SHAP internals; zero direct PII logged.
 
 ## ED Triage Critical Acuity ESI<=2 [SYNTHETIC] (`ed_triage`)
-- **Version:** `2.5.1` | **Synthetic Cohort:** `True`
+- **Version:** `1.1.1` | **Synthetic Cohort:** `True`
 - **Intended Use:** SYNTHETIC pipeline verification, UI responsiveness, and batch load testing only — NOT for clinical performance claims.
 - **Out of Scope:** Autonomous medical diagnosis without bedside clinician examination; Medication prescribing, dosage titration, or emergency bypass decisions; Unsupervised community deployment prior to prospective Pakistani external validation
 - **Data (`n=3827`):** SYNTHETIC/AUGMENTED 4,000-row expansion over 222 MIMIC-IV-ED US demo stays — never quote as clinical performance claims. (`sha256=da358b6e12d06d0a...`)

@@ -2,6 +2,11 @@
 
 All notable changes are recorded in reverse-chronological **Keep-a-Changelog** format. Synchronized with root `CHANGELOG.md` and `docs/VERSION`. Historical entries are preserved verbatim; superseded decisions are explicitly marked.
 
+## [1.1.1] - 2026-12-19 — Verbatim §9 Mandatory Disclaimer Audit Patch
+### Fixed
+- Replaced paraphrased notices with the **exact verbatim §9 Mandatory Disclaimer** on every Streamlit UI page (`en.yaml`), FHIR R4 export note & extension (`fhir.py`), Model Cards (`model_card.py`), AI Care Labels (`care_label.py`), regenerated `reports/governance/*.{json,md}`, `09_regulatory_disclaimer.md`, and the docs title page (`tools/build_docx.py`).
+- Bumped `docs/VERSION` (`1.1.0 → 1.1.1`) and updated `tests/test_cdss_package.py` + `tests/test_p11_streamlit_app.py`.
+
 ## [1.1.0] - 2026-12-19 — Living Documentation Protocol Upgrade (§7)
 ### Added
 - `docs/templates/module_doc_template.md` implementing the 11-section §7.2 module narrative template.
