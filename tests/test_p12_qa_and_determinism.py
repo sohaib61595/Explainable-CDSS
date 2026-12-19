@@ -173,3 +173,41 @@ def test_p12_packaging_citation_dockerfile_and_readme() -> None:
         "clean:",
     ):
         assert target in makefile_txt, f"Missing Appendix D Make target: {target}"
+
+
+def test_qa_regressions_pii_temp_and_empty_api_payload(tmp_path) -> None:
+    """Lock in SQA defect fixes: email/mrn PII redaction, temp=37.2°C gate, empty POST /api/predict."""
+    from fastapi.testclient import TestClient
+
+    from cdss.governance.audit_log import CanonicalAuditLedger
+    from ml_pipeline.server import app
+    from src.data.missingness import check_data_compliance
+
+    comp = check_data_compliance({"age": 50, "sys": 120, "dia": 80, "hr": 75, "spo2": 98, "temp": 37.2})
+    assert comp["compliant"] is False
+
+    lp = tmp_path / "qa_reg.jsonl"
+    led = CanonicalAuditLedger(lp)
+    led.append_record(
+        role="clinician",
+        module="heart_failure",
+        model_version="v2.5.1",
+        model_hash="h",
+        raw_inputs={
+            "age": 50,
+            "email": "secret@example.pk",
+            "mrn": "MRN-999",
+            "passport": "AB123456",
+        },
+        prediction=0.2,
+        band="low",
+        top_k_drivers=[],
+    )
+    raw = lp.read_text(encoding="utf-8")
+    for tok in ("secret@example.pk", "MRN-999", "AB123456"):
+        assert tok not in raw
+
+    client = TestClient(app)
+    r_empty = client.post("/api/predict", json={})
+    assert r_empty.status_code == 200
+    assert r_empty.json()["data"]["safe_fallback_active"] is True

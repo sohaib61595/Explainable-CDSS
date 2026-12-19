@@ -53,33 +53,33 @@ FIGURES_DIR = os.path.join(BASE_DIR, "reports", "figures")
 class PatientData(BaseModel):
     model_config = ConfigDict(extra="allow")
 
-    id: Optional[str] = "PK-BHU-2024-8841"
-    name: Optional[str] = "Tariq Mahmood"
-    nameUrdu: Optional[str] = "طارق محمود"
-    sex: Optional[str] = "Male"
-    age: Optional[float] = 58
-    weight: Optional[float] = 74
-    height: Optional[float] = 170
-    sys: Optional[float] = 142
-    dia: Optional[float] = 88
-    hr: Optional[float] = 84
-    spo2: Optional[float] = 97
-    rr: Optional[float] = 18
-    temp: Optional[float] = 98.4
-    creatinine: Optional[float] = 1.8
-    lvef: Optional[float] = 35
-    fbg: Optional[float] = 154
-    hba1c: Optional[float] = 8.4
-    uacr: Optional[float] = 180
-    na: Optional[float] = 136
-    k: Optional[float] = 4.4
-    platelets: Optional[float] = 240
-    dyspnea: Optional[bool] = True
-    edema: Optional[bool] = True
-    fatigue: Optional[bool] = True
-    polyuria: Optional[bool] = True
-    chestTightness: Optional[bool] = False
-    smoking: Optional[bool] = False
+    id: Optional[str] = None
+    name: Optional[str] = None
+    nameUrdu: Optional[str] = None
+    sex: Optional[str] = None
+    age: Optional[float] = None
+    weight: Optional[float] = None
+    height: Optional[float] = None
+    sys: Optional[float] = None
+    dia: Optional[float] = None
+    hr: Optional[float] = None
+    spo2: Optional[float] = None
+    rr: Optional[float] = None
+    temp: Optional[float] = None
+    creatinine: Optional[float] = None
+    lvef: Optional[float] = None
+    fbg: Optional[float] = None
+    hba1c: Optional[float] = None
+    uacr: Optional[float] = None
+    na: Optional[float] = None
+    k: Optional[float] = None
+    platelets: Optional[float] = None
+    dyspnea: Optional[bool] = None
+    edema: Optional[bool] = None
+    fatigue: Optional[bool] = None
+    polyuria: Optional[bool] = None
+    chestTightness: Optional[bool] = None
+    smoking: Optional[bool] = None
     viewerRole: Optional[str] = "clinician"
     killSwitchActive: Optional[bool] = False
     expectedDiabetesPrevalence: Optional[float] = 0.6154
@@ -170,7 +170,11 @@ def get_audit_chain():
 @app.post("/api/predict")
 def predict_endpoint(patient: PatientData):
     try:
-        data = patient.model_dump() if hasattr(patient, "model_dump") else patient.dict()
+        data = (
+            patient.model_dump(exclude_none=True)
+            if hasattr(patient, "model_dump")
+            else patient.dict(exclude_none=True)
+        )
         result = predict_patient(data)
         return {
             "success": True,

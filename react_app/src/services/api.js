@@ -5,8 +5,11 @@
  */
 
 export const getApiBase = () => {
-  if (typeof window !== "undefined" && window.location && window.location.port === "8000") {
-    return "";
+  if (typeof window !== "undefined" && window.location) {
+    const port = window.location.port;
+    if (port !== "5173" && port !== "4173") {
+      return "";
+    }
   }
   return "http://127.0.0.1:8000";
 };

@@ -63,7 +63,7 @@ from cdss.seeds import get_global_seed, set_global_seed
 
 def test_config_seeds_logging_and_cli() -> None:
     """Verify config loading, missing config errors, deterministic seeds, PII-free logging, and CLI."""
-    assert __version__ == "1.2.0"
+    assert __version__ == "1.2.1"
     cfg = get_global_config()
     assert cfg["reproducibility"]["seed"] == 42
     assert "concepts" in get_canonical_schema()

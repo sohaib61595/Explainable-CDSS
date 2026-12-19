@@ -43,7 +43,7 @@ def _sample_patient_payload() -> Dict[str, Any]:
         "hr": 84,
         "rr": 18,
         "spo2": 96,
-        "temp": 36.8,
+        "temp": 98.4,
         "pain": 2,
         "creatinine": 1.6,
         "lvef": 34,

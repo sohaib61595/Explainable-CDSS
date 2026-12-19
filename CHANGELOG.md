@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1] - 2026-12-19 (Deep SQA Defect Remediation & Overfit/UI Audit)
+- **CRITICAL Fix (`src/audit/privacy_aspect.py`):** Added missing direct PII keys (`email`, `email_address`, `emailaddress`, `mobile`, `passport`, `mrn`, `ssn`, `patient_name`, `full_name`) to `DIRECT_PII_FIELDS` after live QA caught `email` leaking into SHA-256 audit JSONL snapshots.
+- **CRITICAL Fix (`ml_pipeline/server.py`):** Removed silent fabricated adult patient defaults (`"Tariq Mahmood"`, `age=58`, `lvef=35`, `hba1c=8.4`, etc.) from `PatientData` and used `exclude_none=True` so empty `POST /api/predict {}` now activates `safe_fallback_active: true` instead of returning a risk score.
+- **HIGH Fix (`src/data/missingness.py`):** Added `"temp": (90.0, 109.0)` alias to `PLAUSIBILITY_RANGES` so Celsius inputs (`temp=37.2`) trigger the Compliance Gate & Kill-Switch across UI/API payloads.
+- **MEDIUM UI Fixes (`src/cdss/app/streamlit_app.py`, `react_app/src/services/api.js`):** Added immediate `st.rerun()` on language change + `!important` RTL CSS scoping LTR back onto `stSlider`/`stJson`; fixed `getApiBase()` to use same-origin outside Vite dev ports (`5173`/`4173`) and rebuilt `react_app/dist/`.
+- Added permanent QA regression test `test_qa_regressions_pii_temp_and_empty_api_payload` in `tests/test_p12_qa_and_determinism.py`, plus full live QA reports in `reports/qa/`.
+
 ## [1.2.0] - 2026-12-19 (Appendices A–D Alignment)
 - **Appendix A (`configs/global.yaml`):** Added `ece_primary_binning: equal_frequency`, `ece_secondary_binning: equal_width`, `thresholds`, `explain`, and `latency_budget_ms` blocks while updating `disclaimer` to the exact verbatim §9 text.
 - **Appendix C (`ECE` Equal-Frequency + Equal-Width):** Added `expected_calibration_error_equal_frequency()` (`src/models/calibration_and_dca.py`) and updated `compute_comprehensive_predictive_metrics()` (`src/cdss/eval/metrics.py`) to report `ece` (`equal_frequency` primary), `ece_equal_frequency`, and `ece_equal_width` with hand-computed verification.

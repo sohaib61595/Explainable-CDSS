@@ -39,6 +39,7 @@ PLAUSIBILITY_RANGES = {
     "k": (1.5, 10.0),
     "pot": (1.5, 10.0),
     "platelets": (5.0, 1500.0),
+    "temp": (90.0, 109.0),
     "temperature": (90.0, 109.0),
 }
 

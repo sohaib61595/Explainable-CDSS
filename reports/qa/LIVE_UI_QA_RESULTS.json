@@ -1,0 +1,64 @@
+{
+  "streamlit_live_qa": {
+    "checks": {
+      "page_a_verbatim_s9_disclaimer": true,
+      "page_a_all_4_cohorts": true,
+      "page_b_shows_cv_intervals": true,
+      "page_b_shows_fhir_expander": false,
+      "page_b_under_1000ms_caption": true,
+      "page_b_unit_error_180_warns_and_blocks": true,
+      "page_c_lime_ebm_table_shown": true,
+      "page_c_urdu_pending_notice": true,
+      "page_c_patient_redacts_dev_fields": true,
+      "page_h_patient_denied_audit": true,
+      "page_d_not_causal_warning": true,
+      "page_e_pending_review_badges": true,
+      "page_e_body_excerpt": "Offline Clinical Evidence Grounding (src/cdss/evidence/kb/*.yaml)\n\n[EV-CKD-01] Chronic Kidney Disease Evaluation \u2014 eGFR & uACR Stratification \u2014 Pending clinician review\n\nEvaluate both race-free creatinine-based eGFR and urine albumin-to-creatinine ratio (uACR) to stage CKD progression risk, confirm ",
+      "page_f_synthetic_banner": true,
+      "page_f_dataframe_mounted": true,
+      "page_g_all_4_cards": true,
+      "page_i_urdu_rtl_computed": true,
+      "page_i_manual_killswitch_suppresses_b": true
+    },
+    "all_checks_passed": false,
+    "console_errors": [],
+    "page_errors": [],
+    "streamlit_exceptions": []
+  },
+  "fastapi_and_react_live_qa": {
+    "api_checks": {
+      "health": 200,
+      "adapters": 200,
+      "canonical_schema": 200,
+      "predict_ok_status": 200,
+      "predict_ok_has_diseases": true,
+      "prior_shift_10pct_lt_61pct": true,
+      "prior_shift_values": {
+        "prev_10pct": 92,
+        "prev_61_5pct": 99
+      },
+      "killswitch_suppresses": true,
+      "unit_error_180_handled_safely": true,
+      "empty_payload_handled_safely": true,
+      "malformed_json_returns_4xx": true,
+      "xss_sqli_does_not_500": true
+    },
+    "react_spa": {
+      "http_loaded": true,
+      "backend_connected_not_unreachable": true,
+      "body_len": 2294,
+      "console_errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "page_errors": []
+    }
+  },
+  "desktop_exe_check": {
+    "exists": true,
+    "path": "dist\\Interpretable-CDSS\\Interpretable-CDSS.exe",
+    "size_bytes": 78401877,
+    "valid_pe_mz_header": true,
+    "interactive_gui_launched_in_headless_qa": false,
+    "note": "Checked static PE validity; skipped spawning native WebView2 window in headless QA run."
+  }
+}

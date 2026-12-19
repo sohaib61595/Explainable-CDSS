@@ -464,7 +464,9 @@ def _render_page_settings(resources: Dict[str, Any]) -> None:
         index=0 if st.session_state["lang"] == "en" else 1,
         key="settings_lang",
     )
-    st.session_state["lang"] = lang
+    if lang != st.session_state["lang"]:
+        st.session_state["lang"] = lang
+        st.rerun()
     i18n = resources["i18n_ur"] if lang == "ur" else resources["i18n_en"]
     st.info(i18n.get("urdu_review_notice", "Urdu clinical wording pending native-speaker review."))
 
@@ -495,7 +497,10 @@ def render_streamlit_app() -> None:
     i18n = resources["i18n_ur"] if st.session_state["lang"] == "ur" else resources["i18n_en"]
     if st.session_state["lang"] == "ur":
         st.markdown(
-            "<style>[data-testid='stAppViewContainer'] { direction: rtl; text-align: right; }</style>",
+            "<style>"
+            "[data-testid='stAppViewContainer'], [data-testid='stMain'] { direction: rtl !important; text-align: right; } "
+            "[data-testid='stSlider'], [data-testid='stJson'] { direction: ltr !important; text-align: left; }"
+            "</style>",
             unsafe_allow_html=True,
         )
 

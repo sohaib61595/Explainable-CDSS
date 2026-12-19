@@ -1,0 +1,548 @@
+{
+  "model_fit_and_medical_metrics": {
+    "heart_failure": {
+      "dataset_key": "heart_failure",
+      "selected_1se_model": null,
+      "bundle_type": "CalibratedPipelineWrapper",
+      "n_rows": 299,
+      "n_features": 11,
+      "prevalence": 0.3211,
+      "cv_scheme": "5-fold StratifiedKFold (seed=42)",
+      "clone_retrain_ok": false,
+      "clone_err": "Cannot clone object IQRWinsorizer(disabled_columns=['creatinine_phosphokinase', 'serum_creatinine']), as the constructor either does not set or modifies parameter disabled_columns",
+      "train_roc_auc_mean": 0.8998,
+      "cv_roc_auc_mean": 0.8966,
+      "cv_roc_auc_std": 0.0498,
+      "auc_overfit_gap": 0.0032,
+      "train_log_loss_mean": 0.4,
+      "cv_log_loss_mean": 0.3999,
+      "log_loss_cv_to_train_ratio": 1.0,
+      "train_brier_mean": 0.1244,
+      "cv_brier_oof": 0.1244,
+      "brier_gap": 0.0,
+      "cv_auprc_oof": 0.8291,
+      "shuffled_label_leakage_auc": null,
+      "diagnosis_flags": [
+        "WRAPPER_IN_SAMPLE_ONLY_CHECK_NEEDED",
+        "WELL_REGULARIZED_FIT"
+      ],
+      "medical_metrics_at_0_50": {
+        "n_samples": 299,
+        "prevalence": 0.3211,
+        "roc_auc": 0.9,
+        "auprc": 0.8291,
+        "auprc_baseline": 0.3211,
+        "log_loss": 0.4,
+        "brier_score": 0.1244,
+        "ece": 0.0779,
+        "ece_primary_binning": "equal_frequency",
+        "ece_equal_frequency": 0.0779,
+        "ece_equal_width": 0.0735,
+        "ece_num_bins": 10,
+        "calibration_slope": 1.705,
+        "calibration_intercept": 0.429,
+        "accuracy": 0.8161,
+        "operating_point": {
+          "threshold": 0.5,
+          "sensitivity": 0.5938,
+          "specificity": 0.9212,
+          "ppv": 0.7808,
+          "npv": 0.8274,
+          "f2_score": 0.6236,
+          "confusion_matrix": {
+            "tn": 187,
+            "fp": 16,
+            "fn": 39,
+            "tp": 57
+          }
+        },
+        "brier_skill_score": 0.4293,
+        "youden_j": 0.515,
+        "lr_plus": 7.536,
+        "lr_minus": 0.441,
+        "dca_net_benefit_at_0_20": 0.2408,
+        "dca_treat_all_at_0_20": 0.1513
+      },
+      "medical_metrics_at_f2_thr": {
+        "n_samples": 299,
+        "prevalence": 0.3211,
+        "roc_auc": 0.9,
+        "auprc": 0.8291,
+        "auprc_baseline": 0.3211,
+        "log_loss": 0.4,
+        "brier_score": 0.1244,
+        "ece": 0.0779,
+        "ece_primary_binning": "equal_frequency",
+        "ece_equal_frequency": 0.0779,
+        "ece_equal_width": 0.0735,
+        "ece_num_bins": 10,
+        "calibration_slope": 1.705,
+        "calibration_intercept": 0.429,
+        "accuracy": 0.7893,
+        "operating_point": {
+          "threshold": 0.27,
+          "sensitivity": 0.8438,
+          "specificity": 0.7635,
+          "ppv": 0.6279,
+          "npv": 0.9118,
+          "f2_score": 0.7895,
+          "confusion_matrix": {
+            "tn": 155,
+            "fp": 48,
+            "fn": 15,
+            "tp": 81
+          }
+        },
+        "brier_skill_score": 0.4293,
+        "youden_j": 0.6073,
+        "lr_plus": 3.568,
+        "lr_minus": 0.205,
+        "dca_net_benefit_at_0_20": 0.2408,
+        "dca_treat_all_at_0_20": 0.1513
+      },
+      "stored_thresholds_keys": [
+        "f2_optimal",
+        "fixed_sensitivity_90",
+        "dca_optimal_range"
+      ]
+    },
+    "diabetes_early": {
+      "dataset_key": "diabetes_early",
+      "selected_1se_model": null,
+      "bundle_type": "CalibratedPipelineWrapper",
+      "n_rows": 520,
+      "n_features": 16,
+      "prevalence": 0.6154,
+      "cv_scheme": "5-fold StratifiedGroupKFold (leak-free groups)",
+      "clone_retrain_ok": false,
+      "clone_err": "Cannot clone object IQRWinsorizer(disabled_columns=[]), as the constructor either does not set or modifies parameter disabled_columns",
+      "train_roc_auc_mean": 0.9999,
+      "cv_roc_auc_mean": 0.9999,
+      "cv_roc_auc_std": 0.0002,
+      "auc_overfit_gap": -0.0,
+      "train_log_loss_mean": 0.056,
+      "cv_log_loss_mean": 0.056,
+      "log_loss_cv_to_train_ratio": 1.0,
+      "train_brier_mean": 0.0099,
+      "cv_brier_oof": 0.0099,
+      "brier_gap": 0.0,
+      "cv_auprc_oof": 0.9999,
+      "shuffled_label_leakage_auc": null,
+      "diagnosis_flags": [
+        "WRAPPER_IN_SAMPLE_ONLY_CHECK_NEEDED",
+        "NEAR_SEPARABLE_CIRCULARITY_OR_DUP_WARNING",
+        "WELL_REGULARIZED_FIT"
+      ],
+      "medical_metrics_at_0_50": {
+        "n_samples": 520,
+        "prevalence": 0.6154,
+        "roc_auc": 0.9999,
+        "auprc": 0.9999,
+        "auprc_baseline": 0.6154,
+        "log_loss": 0.056,
+        "brier_score": 0.0099,
+        "ece": 0.0364,
+        "ece_primary_binning": "equal_frequency",
+        "ece_equal_frequency": 0.0364,
+        "ece_equal_width": 0.0476,
+        "ece_num_bins": 10,
+        "calibration_slope": 3.9136,
+        "calibration_intercept": 0.3831,
+        "accuracy": 0.9923,
+        "operating_point": {
+          "threshold": 0.5,
+          "sensitivity": 0.9938,
+          "specificity": 0.99,
+          "ppv": 0.9938,
+          "npv": 0.99,
+          "f2_score": 0.9937,
+          "confusion_matrix": {
+            "tn": 198,
+            "fp": 2,
+            "fn": 2,
+            "tp": 318
+          }
+        },
+        "brier_skill_score": 0.9582,
+        "youden_j": 0.9838,
+        "lr_plus": 99.38,
+        "lr_minus": 0.006,
+        "dca_net_benefit_at_0_20": 0.6096,
+        "dca_treat_all_at_0_20": 0.5192
+      },
+      "medical_metrics_at_f2_thr": {
+        "n_samples": 520,
+        "prevalence": 0.6154,
+        "roc_auc": 0.9999,
+        "auprc": 0.9999,
+        "auprc_baseline": 0.6154,
+        "log_loss": 0.056,
+        "brier_score": 0.0099,
+        "ece": 0.0364,
+        "ece_primary_binning": "equal_frequency",
+        "ece_equal_frequency": 0.0364,
+        "ece_equal_width": 0.0476,
+        "ece_num_bins": 10,
+        "calibration_slope": 3.9136,
+        "calibration_intercept": 0.3831,
+        "accuracy": 0.9865,
+        "operating_point": {
+          "threshold": 0.25,
+          "sensitivity": 1.0,
+          "specificity": 0.965,
+          "ppv": 0.9786,
+          "npv": 1.0,
+          "f2_score": 0.9956,
+          "confusion_matrix": {
+            "tn": 193,
+            "fp": 7,
+            "fn": 0,
+            "tp": 320
+          }
+        },
+        "brier_skill_score": 0.9582,
+        "youden_j": 0.965,
+        "lr_plus": 28.571,
+        "lr_minus": 0.0,
+        "dca_net_benefit_at_0_20": 0.6096,
+        "dca_treat_all_at_0_20": 0.5192
+      },
+      "stored_thresholds_keys": [
+        "f2_optimal",
+        "fixed_sensitivity_90",
+        "dca_optimal_range"
+      ]
+    },
+    "ckd": {
+      "dataset_key": "ckd",
+      "selected_1se_model": null,
+      "bundle_type": "CalibratedPipelineWrapper",
+      "n_rows": 400,
+      "n_features": 24,
+      "prevalence": 0.625,
+      "cv_scheme": "5-fold StratifiedKFold (seed=42)",
+      "clone_retrain_ok": false,
+      "clone_err": "Cannot clone object IQRWinsorizer(disabled_columns=['sc', 'bgr']), as the constructor either does not set or modifies parameter disabled_columns",
+      "train_roc_auc_mean": 1.0,
+      "cv_roc_auc_mean": 1.0,
+      "cv_roc_auc_std": 0.0,
+      "auc_overfit_gap": 0.0,
+      "train_log_loss_mean": 0.0,
+      "cv_log_loss_mean": 0.0,
+      "log_loss_cv_to_train_ratio": 1.0,
+      "train_brier_mean": 0.0,
+      "cv_brier_oof": 0.0,
+      "brier_gap": -0.0,
+      "cv_auprc_oof": 1.0,
+      "shuffled_label_leakage_auc": null,
+      "diagnosis_flags": [
+        "WRAPPER_IN_SAMPLE_ONLY_CHECK_NEEDED",
+        "NEAR_SEPARABLE_CIRCULARITY_OR_DUP_WARNING",
+        "WELL_REGULARIZED_FIT"
+      ],
+      "medical_metrics_at_0_50": {
+        "n_samples": 400,
+        "prevalence": 0.625,
+        "roc_auc": 1.0,
+        "auprc": 1.0,
+        "auprc_baseline": 0.625,
+        "log_loss": 0.0,
+        "brier_score": 0.0,
+        "ece": 0.0,
+        "ece_primary_binning": "equal_frequency",
+        "ece_equal_frequency": 0.0,
+        "ece_equal_width": 0.0,
+        "ece_num_bins": 10,
+        "calibration_slope": 1.3751,
+        "calibration_intercept": 0.0066,
+        "accuracy": 1.0,
+        "operating_point": {
+          "threshold": 0.5,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "ppv": 1.0,
+          "npv": 1.0,
+          "f2_score": 1.0,
+          "confusion_matrix": {
+            "tn": 150,
+            "fp": 0,
+            "fn": 0,
+            "tp": 250
+          }
+        },
+        "brier_skill_score": 1.0,
+        "youden_j": 1.0,
+        "lr_plus": "inf",
+        "lr_minus": 0.0,
+        "dca_net_benefit_at_0_20": 0.625,
+        "dca_treat_all_at_0_20": 0.5312
+      },
+      "medical_metrics_at_f2_thr": {
+        "n_samples": 400,
+        "prevalence": 0.625,
+        "roc_auc": 1.0,
+        "auprc": 1.0,
+        "auprc_baseline": 0.625,
+        "log_loss": 0.0,
+        "brier_score": 0.0,
+        "ece": 0.0,
+        "ece_primary_binning": "equal_frequency",
+        "ece_equal_frequency": 0.0,
+        "ece_equal_width": 0.0,
+        "ece_num_bins": 10,
+        "calibration_slope": 1.3751,
+        "calibration_intercept": 0.0066,
+        "accuracy": 1.0,
+        "operating_point": {
+          "threshold": 0.13,
+          "sensitivity": 1.0,
+          "specificity": 1.0,
+          "ppv": 1.0,
+          "npv": 1.0,
+          "f2_score": 1.0,
+          "confusion_matrix": {
+            "tn": 150,
+            "fp": 0,
+            "fn": 0,
+            "tp": 250
+          }
+        },
+        "brier_skill_score": 1.0,
+        "youden_j": 1.0,
+        "lr_plus": "inf",
+        "lr_minus": 0.0,
+        "dca_net_benefit_at_0_20": 0.625,
+        "dca_treat_all_at_0_20": 0.5312
+      },
+      "stored_thresholds_keys": [
+        "f2_optimal",
+        "fixed_sensitivity_90",
+        "dca_optimal_range"
+      ]
+    },
+    "ed_triage": {
+      "dataset_key": "ed_triage",
+      "selected_1se_model": null,
+      "bundle_type": "CalibratedPipelineWrapper",
+      "n_rows": 3827,
+      "n_features": 12,
+      "prevalence": 0.5579,
+      "cv_scheme": "5-fold StratifiedGroupKFold (leak-free groups)",
+      "clone_retrain_ok": false,
+      "clone_err": "Cannot clone object IQRWinsorizer(disabled_columns=['pain_score']), as the constructor either does not set or modifies parameter disabled_columns",
+      "train_roc_auc_mean": 0.9931,
+      "cv_roc_auc_mean": 0.9932,
+      "cv_roc_auc_std": 0.0015,
+      "auc_overfit_gap": -0.0,
+      "train_log_loss_mean": 0.1953,
+      "cv_log_loss_mean": 0.1953,
+      "log_loss_cv_to_train_ratio": 1.0,
+      "train_brier_mean": 0.0481,
+      "cv_brier_oof": 0.0481,
+      "brier_gap": -0.0,
+      "cv_auprc_oof": 0.9949,
+      "shuffled_label_leakage_auc": null,
+      "diagnosis_flags": [
+        "WRAPPER_IN_SAMPLE_ONLY_CHECK_NEEDED",
+        "SYNTHETIC_COHORT_NOT_CLINICAL_EVIDENCE",
+        "NEAR_SEPARABLE_CIRCULARITY_OR_DUP_WARNING",
+        "WELL_REGULARIZED_FIT"
+      ],
+      "medical_metrics_at_0_50": {
+        "n_samples": 3827,
+        "prevalence": 0.5579,
+        "roc_auc": 0.9931,
+        "auprc": 0.9949,
+        "auprc_baseline": 0.5579,
+        "log_loss": 0.1953,
+        "brier_score": 0.0481,
+        "ece": 0.0997,
+        "ece_primary_binning": "equal_frequency",
+        "ece_equal_frequency": 0.0997,
+        "ece_equal_width": 0.1116,
+        "ece_num_bins": 10,
+        "calibration_slope": 3.04,
+        "calibration_intercept": -0.3836,
+        "accuracy": 0.9611,
+        "operating_point": {
+          "threshold": 0.5,
+          "sensitivity": 0.9728,
+          "specificity": 0.9462,
+          "ppv": 0.958,
+          "npv": 0.965,
+          "f2_score": 0.9698,
+          "confusion_matrix": {
+            "tn": 1601,
+            "fp": 91,
+            "fn": 58,
+            "tp": 2077
+          }
+        },
+        "brier_skill_score": 0.805,
+        "youden_j": 0.919,
+        "lr_plus": 18.082,
+        "lr_minus": 0.029,
+        "dca_net_benefit_at_0_20": 0.5129,
+        "dca_treat_all_at_0_20": 0.4473
+      },
+      "medical_metrics_at_f2_thr": {
+        "n_samples": 3827,
+        "prevalence": 0.5579,
+        "roc_auc": 0.9931,
+        "auprc": 0.9949,
+        "auprc_baseline": 0.5579,
+        "log_loss": 0.1953,
+        "brier_score": 0.0481,
+        "ece": 0.0997,
+        "ece_primary_binning": "equal_frequency",
+        "ece_equal_frequency": 0.0997,
+        "ece_equal_width": 0.1116,
+        "ece_num_bins": 10,
+        "calibration_slope": 3.04,
+        "calibration_intercept": -0.3836,
+        "accuracy": 0.8513,
+        "operating_point": {
+          "threshold": 0.23,
+          "sensitivity": 0.9977,
+          "specificity": 0.6667,
+          "ppv": 0.7906,
+          "npv": 0.9956,
+          "f2_score": 0.948,
+          "confusion_matrix": {
+            "tn": 1128,
+            "fp": 564,
+            "fn": 5,
+            "tp": 2130
+          }
+        },
+        "brier_skill_score": 0.805,
+        "youden_j": 0.6644,
+        "lr_plus": 2.993,
+        "lr_minus": 0.003,
+        "dca_net_benefit_at_0_20": 0.5129,
+        "dca_treat_all_at_0_20": 0.4473
+      },
+      "stored_thresholds_keys": [
+        "f2_optimal",
+        "fixed_sensitivity_90",
+        "dca_optimal_range"
+      ]
+    }
+  },
+  "hallucination_sanity_security": {
+    "archetype_monotonicity": {
+      "early_stage_diabetes": {
+        "low_risk_prob_pct": 3,
+        "high_risk_prob_pct": 63,
+        "strictly_higher_for_sick": true
+      },
+      "pakistan_heart_failure": {
+        "low_risk_prob_pct": 8,
+        "high_risk_prob_pct": 79,
+        "strictly_higher_for_sick": true
+      },
+      "chronic_kidney_disease": {
+        "low_risk_prob_pct": 11,
+        "high_risk_prob_pct": 99,
+        "strictly_higher_for_sick": true
+      },
+      "triage_acuity": {
+        "low_risk_prob_pct": 29,
+        "high_risk_prob_pct": 99,
+        "strictly_higher_for_sick": true
+      }
+    },
+    "adversarial_suppression": {
+      "empty_payload": {
+        "safe_fallback_active": true,
+        "compliance_compliant": false,
+        "diseases_returned": 0,
+        "suppressed_or_flagged": true,
+        "error": null
+      },
+      "creatinine_umol_180": {
+        "safe_fallback_active": true,
+        "compliance_compliant": false,
+        "diseases_returned": 0,
+        "suppressed_or_flagged": true,
+        "error": null
+      },
+      "temp_celsius_37": {
+        "safe_fallback_active": true,
+        "compliance_compliant": false,
+        "diseases_returned": 0,
+        "suppressed_or_flagged": true,
+        "error": null
+      },
+      "spo2_150_impossible": {
+        "safe_fallback_active": true,
+        "compliance_compliant": false,
+        "diseases_returned": 0,
+        "suppressed_or_flagged": true,
+        "error": null
+      },
+      "age_250_impossible": {
+        "safe_fallback_active": true,
+        "compliance_compliant": false,
+        "diseases_returned": 0,
+        "suppressed_or_flagged": true,
+        "error": null
+      },
+      "negative_bp": {
+        "safe_fallback_active": true,
+        "compliance_compliant": false,
+        "diseases_returned": 0,
+        "suppressed_or_flagged": true,
+        "error": null
+      },
+      "manual_killswitch": {
+        "safe_fallback_active": true,
+        "compliance_compliant": true,
+        "diseases_returned": 0,
+        "suppressed_or_flagged": true,
+        "error": null
+      },
+      "xss_sqli_strings": {
+        "safe_fallback_active": false,
+        "compliance_compliant": true,
+        "diseases_returned": 4,
+        "suppressed_or_flagged": false,
+        "error": null
+      },
+      "nan_inf_values": {
+        "safe_fallback_active": true,
+        "compliance_compliant": false,
+        "diseases_returned": 0,
+        "suppressed_or_flagged": true,
+        "error": null
+      }
+    },
+    "narrative_guard": {
+      "sample_en": "Estimated risk is higher mainly because: serum creatinine 4.2 mg/dL (elevated contribution); ejection fraction 20 % (elevated contribution).",
+      "forbidden_rx_terms_found": [],
+      "unpassed_biomarkers_hallucinated": [],
+      "passed": true
+    },
+    "evidence_kb_audit": {
+      "total_cards_loaded": 12,
+      "cards_over_40_words": [],
+      "cards_missing_citation": [],
+      "stub_leaks_in_default_retrieval": [],
+      "passed": true
+    },
+    "audit_chain_and_pii": {
+      "pii_leaked_into_jsonl": [],
+      "valid_before_tamper": true,
+      "valid_after_tamper": false,
+      "passed": true
+    },
+    "ui_runtime_estimators": {
+      "chronic_kidney_disease": "Pipeline",
+      "early_stage_diabetes": "Pipeline",
+      "pakistan_heart_failure": "Pipeline",
+      "triage_acuity": "Pipeline"
+    },
+    "hardcoded_secret_hits": []
+  },
+  "fallback_msg_checked": "model unavailable/insufficient data \u2014 use clinical judgement"
+}

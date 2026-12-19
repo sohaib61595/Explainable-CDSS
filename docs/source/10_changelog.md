@@ -2,6 +2,13 @@
 
 All notable changes are recorded in reverse-chronological **Keep-a-Changelog** format. Synchronized with root `CHANGELOG.md` and `docs/VERSION`. Historical entries are preserved verbatim; superseded decisions are explicitly marked.
 
+## [1.2.1] - 2026-12-19 — Deep SQA Defect Remediation
+### Fixed
+- **Privacy (`src/audit/privacy_aspect.py`):** Added `email`, `mobile`, `passport`, `mrn`, `ssn`, `patient_name`, `full_name` to `DIRECT_PII_FIELDS`.
+- **API Safety (`ml_pipeline/server.py`):** Removed silent fabricated clinical defaults from `PatientData` (`exclude_none=True`), so empty `POST /api/predict {}` triggers safe fallback.
+- **Compliance Gate (`src/data/missingness.py`):** Added `"temp": (90.0, 109.0)` alias catching `temp=37.2°C` inputs.
+- **UI (`streamlit_app.py`, `react_app/src/services/api.js`):** Immediate RTL rerun + LTR scoping for sliders/JSON; dynamic same-origin API base outside Vite dev ports (`5173`/`4173`); rebuilt `react_app/dist/`.
+
 ## [1.2.0] - 2026-12-19 — Appendices A–D Alignment
 ### Added / Changed
 - **Appendix A:** Updated `configs/global.yaml` with `ece_primary_binning`, `ece_secondary_binning`, `thresholds`, `explain`, `latency_budget_ms`, and verbatim §9 `disclaimer`.
