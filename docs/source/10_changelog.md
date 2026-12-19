@@ -2,6 +2,26 @@
 
 All notable changes are recorded in reverse-chronological **Keep-a-Changelog** format. Synchronized with root `CHANGELOG.md` and `docs/VERSION`. Historical entries are preserved verbatim; superseded decisions are explicitly marked.
 
+## [1.2.2] - 2026-12-19 — Complete Test & Verification Results Log
+### Automated CI & Pytest Suites
+- `ruff check`: `All checks passed!` | `black --check`: `92 files would be left unchanged.` | `mypy src desktop --ignore-missing-imports`: `Success: no issues found in 114 source files`.
+- `python scripts/make_pipeline.py check` (84 tests): `82 passed, 2 failed, 43 warnings in 351.25s` (`src/cdss` coverage **`86.74%`**); both failures were the old `temp: 36.8°C` test fixture caught by `QA-BUG-03`. After updating the fixture to `98.4°F`, `pytest tests/test_p11_streamlit_app.py -v` passed (**`8 passed, 35 warnings in 23.43s`**) and `check-only` passed (`docs-check freshness PASSED.`, `Governance ER Proxy: 0.9659 | SR Proxy: 1.0`, `ALL CHECKS PASSED CLEANLY.`).
+- Prior suite runs: `test_p10_robustness.py` (`4 passed in 8.23s`), `test_p12_qa_and_determinism.py` (`5 passed in 10.60s`), `v1.2.0` 5-file batch (`38 passed in 184.02s`), `v1.0.0` full run (`83 passed in 339.48s`, `86.88%` coverage).
+
+### Model Fit, Overfitting/Underfitting & Leakage (`reports/qa/TRUE_OVERFIT_AUDIT.json`)
+- Underfitting: `0 / 11` | Target leakage: `0 / 11` (all shuffled-label AUCs `0.4679–0.5450`).
+- `heart_failure`: `rf` (1-SE) `tr=0.9096 / cv=0.7980 (+0.1116, LL ×1.24, slope 1.283)` & `lgbm` `0.8880 / 0.7980 (+0.0901)` show small-n variance; `lr_l1` `0.8118 / 0.7790 (+0.0328, ECE_ef 0.0291, slope 0.993)` is well-fitted.
+- `diabetes_early`: `catboost` (1-SE) `1.0000 / 0.9774 (LL ×3.34, slope 1.063)` & `lgbm` `0.9986 / 0.9595 (LL ×2.97)` show train-LL memorization; `lr_l1` `0.9820 / 0.9618 (LL ×1.42)` mild gap.
+- `ckd`: `lr_l1` (1-SE) `1.0000 / 1.0000 (slope 9.553)` & `lgbm` `1.0000 / 0.9996 (LL ×5.65)` confirm near-separable label circularity.
+- `ed_triage [SYNTHETIC]`: `xgb` (1-SE) `0.9946 / 0.8859 (+0.1087, LL ×2.51)` & `lgbm` `0.9935 / 0.8832 (+0.1103)` overfit synthetic interactions; `lr_l1` `0.8104 / 0.7590 (+0.0515)` mild gap.
+
+### Hallucination, Security, Live UI, API & `.exe` (`reports/qa/QA_AUDIT_RESULTS.json`, `LIVE_UI_QA_RESULTS.json`)
+- Archetype monotonicity: `4 / 4` PASS (`HF 8%→79%`, `DM @10% 3%→63%`, `CKD 11%→99%`, `ED [SYN] 29%→99%`).
+- Adversarial/unit-error suppression: `8 / 8` blocked safely (`empty`, `creatinine=180`, `temp=37.2`, `spo2=150`, `age=250`, negative BP, kill-switch, `NaN/Inf`); XSS/SQLi no `500`.
+- Narrative Rx/fabrication guard: PASS | Evidence KB citation/stub guard: PASS | Secrets scan: `0` hits | Audit/PII guard: PASS post-`QA-BUG-01` (`0` leaks, tamper detected).
+- Streamlit live Chrome: `0` console/page errors or exceptions; 1 timing-sensitive assertion (`page_b_shows_fhir_expander`) returned `false` on the last run while mounting (passed earlier and in `test_p11_streamlit_app.py`).
+- FastAPI (`127.0.0.1:8019`): `12 / 12` PASS (incl. `empty_payload_handled_safely: true`, prior-shift `10% → 92` vs `61.5% → 99`). React SPA loaded (`page_errors: []`, 1 harmless `/favicon.ico` `404`). `.exe`: `78,401,877` bytes, valid PE `MZ` header (GUI not launched in headless QA; rebuild via `make exe` for `QA-BUG-02`/`05`).
+
 ## [1.2.1] - 2026-12-19 — Deep SQA Defect Remediation
 ### Fixed
 - **Privacy (`src/audit/privacy_aspect.py`):** Added `email`, `mobile`, `passport`, `mrn`, `ssn`, `patient_name`, `full_name` to `DIRECT_PII_FIELDS`.

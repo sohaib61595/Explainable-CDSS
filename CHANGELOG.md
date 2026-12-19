@@ -1,5 +1,53 @@
 # Changelog
 
+## [1.2.2] - 2026-12-19 (Complete Test & Verification Results Log)
+Recorded verbatim test results across all SQA, model-fit, hallucination, security, live UI, and CI verification suites (raw artifacts in `reports/qa/`):
+
+### 1. Automated CI, Static Checks & Pytest Pyramid
+- **`ruff check src tests ml_pipeline scripts tools desktop`:** `All checks passed!` (`d27f162` / `v1.2.1`).
+- **`black --check`:** `92 files would be left unchanged.`
+- **`mypy src desktop --ignore-missing-imports`:** `Success: no issues found in 114 source files`.
+- **`python scripts/make_pipeline.py check` (84 tests, `task-3054`):** `82 passed, 2 failed, 43 warnings in 351.25s (0:05:51)`, `src/cdss` coverage **`86.74%`** (`>= 85%` gate passed). Both failures were caused by the old `temp: 36.8` (°C) test fixture in `tests/test_p11_streamlit_app.py`, newly caught by the `QA-BUG-03` `"temp": (90.0, 109.0)` fix.
+- **Re-run after fixture fix (`temp: 98.4°F`):** `pytest tests/test_p11_streamlit_app.py -v` → **`8 passed, 35 warnings in 23.43s`**; `python scripts/make_pipeline.py check-only` → **`docs-check freshness PASSED.`**, **`DOCS CHECK PASSED CLEANLY.`**, `Governance ER Proxy: 0.9659 | SR Proxy: 1.0`, **`ALL CHECKS PASSED CLEANLY.`**
+- **Targeted Historical Suite Runs:**
+  - `tests/test_p10_robustness.py` → `4 passed in 8.23s`.
+  - `tests/test_p11_streamlit_app.py` (pre-fixture-update & post-fix) → `8 passed in 9.47s` / `8 passed in 23.43s`.
+  - `tests/test_p12_qa_and_determinism.py` → `5 passed in 10.60s` (later expanded with `test_qa_regressions_pii_temp_and_empty_api_payload`).
+  - `v1.2.0` batch (`test_cdss_package`, `test_p12_qa_and_determinism`, `test_xai_and_governance`, `test_adapters_and_audits`, `test_p4_to_p6_gates`) → `38 passed, 9 warnings in 184.02s`.
+  - `v1.0.0` full run (`fe17bcb`) → `83 passed, 57 warnings in 339.48s`, coverage `86.88%`.
+
+### 2. True Out-of-Fold Model Fit, Overfitting/Underfitting & Leakage Tests (`reports/qa/TRUE_OVERFIT_AUDIT.json`)
+5-fold Stratified / StratifiedGroupKFold CV (`seed=42`) + shuffled-label leakage check:
+- `heart_failure` `rf` *(1-SE)*: Train AUC `0.9096` | CV AUC `0.7980` (`+0.1116` gap) | Train LL `0.4124` → CV LL `0.5098` (`×1.24`) | Shuf AUC `0.4679` | BSS `0.232` | `ECE_ef` `0.0573` | Slope `1.283` → **Small-n overfit / high variance**.
+- `heart_failure` `lgbm`: Train AUC `0.8880` | CV AUC `0.7980` (`+0.0901` gap) | Train LL `0.4240` → CV LL `0.5046` (`×1.19`) | Shuf AUC `0.5201` | BSS `0.241` | `ECE_ef` `0.0486` | Slope `1.167` → **Small-n overfit / high variance**.
+- `heart_failure` `lr_l1`: Train AUC `0.8118` | CV AUC `0.7790` (`+0.0328` gap) | Train LL `0.4883` → CV LL `0.5266` (`×1.08`) | Shuf AUC `0.5013` | BSS `0.200` | `ECE_ef` `0.0291` | Slope `0.993` → **Well-fitted** *(saga `ConvergenceWarning`)*.
+- `diabetes_early` `catboost` *(1-SE)*: Train AUC `1.0000` | CV AUC `0.9774` (`+0.0225` gap) | Train LL `0.0641` → CV LL `0.2140` (`×3.34`) | Shuf AUC `0.4868` | BSS `0.721` | `ECE_ef` `0.0155` | Slope `1.063` → **Train-LL memorization**.
+- `diabetes_early` `lgbm`: Train AUC `0.9986` | CV AUC `0.9595` (`+0.0391` gap) | Train LL `0.0887` → CV LL `0.2636` (`×2.97`) | Shuf AUC `0.4863` | BSS `0.670` | `ECE_ef` `0.0262` | Slope `0.885` → **Train-LL memorization**.
+- `diabetes_early` `lr_l1`: Train AUC `0.9820` | CV AUC `0.9618` (`+0.0202` gap) | Train LL `0.1734` → CV LL `0.2459` (`×1.42`) | Shuf AUC `0.5114` | BSS `0.667` | `ECE_ef` `0.0353` | Slope `0.965` → **Mild overfit gap**.
+- `ckd` `lr_l1` *(1-SE)*: Train AUC `1.0000` | CV AUC `1.0000` (`+0.0000` gap) | Train LL `0.0037` → CV LL `0.0157` (`×4.23`) | Shuf AUC `0.5450` | BSS `0.982` | `ECE_ef` `0.0065` | Slope **`9.553`** → **Near-separable / label circularity**.
+- `ckd` `lgbm`: Train AUC `1.0000` | CV AUC `0.9996` (`+0.0004` gap) | Train LL `0.0031` → CV LL `0.0177` (`×5.65`) | Shuf AUC `0.5449` | BSS `0.984` | `ECE_ef` `0.0031` | Slope `1.269` → **Near-separable / label circularity**.
+- `ed_triage [SYNTHETIC]` `xgb` *(1-SE)*: Train AUC `0.9946` | CV AUC `0.8859` (`+0.1087` gap) | Train LL `0.1672` → CV LL `0.4196` (`×2.51`) | Shuf AUC `0.5108` | BSS `0.455` | `ECE_ef` `0.0201` | Slope `1.006` → **Overfit on synthetic**.
+- `ed_triage [SYNTHETIC]` `lgbm`: Train AUC `0.9935` | CV AUC `0.8832` (`+0.1103` gap) | Train LL `0.1745` → CV LL `0.4245` (`×2.43`) | Shuf AUC `0.5140` | BSS `0.445` | `ECE_ef` `0.0237` | Slope `0.979` → **Overfit on synthetic**.
+- `ed_triage [SYNTHETIC]` `lr_l1`: Train AUC `0.8104` | CV AUC `0.7590` (`+0.0515` gap) | Train LL `0.5305` → CV LL `0.5887` (`×1.11`) | Shuf AUC `0.4963` | BSS `0.194` | `ECE_ef` `0.0384` | Slope `0.885` → **Mild overfit gap**.
+- **Summary:** Underfitting: `0 / 11`. Target leakage: `0 / 11` (all shuffled-label AUCs `0.4679–0.5450`).
+
+### 3. Hallucination, Sanity, Evidence & Security Tests (`reports/qa/QA_AUDIT_RESULTS.json`)
+- **Archetype Monotonicity (`4 / 4` PASS):** `pakistan_heart_failure` `8% → 79%`, `early_stage_diabetes` (@ `10%` community prior) `3% → 63%`, `chronic_kidney_disease` `11% → 99%`, `triage_acuity [SYNTHETIC]` `29% → 99%`.
+- **Adversarial / Unit-Error Suppression (`8 / 8` blocked safely):** `empty_payload`, `creatinine_umol_180`, `temp_celsius_37` *(failed initially, fixed in `QA-BUG-03`)*, `spo2_150_impossible`, `age_250_impossible`, `negative_bp`, `manual_killswitch`, `nan_inf_values`. Valid-vitals XSS/SQLi payload ran without `500` crash.
+- **Narrative Prescription/Fabrication Guard:** PASS (`0` forbidden Rx terms, `0` unpassed biomarkers).
+- **Evidence KB Integrity & Stub Guard:** PASS (`0` cards `> 40` words, `0` missing citations, `0` stub leaks into default retrieval).
+- **Audit Chain & PII Guard:** Initial run FAIL (`email` `patient@example.pk` leaked); post-fix `QA-BUG-01` → **PASS** (`0` PII tokens, `valid_before_tamper=True`, `valid_after_tamper=False`).
+- **Hardcoded Secrets Scan (`src/`, `ml_pipeline/`, `configs/`):** PASS (`0` hits).
+
+### 4. Live Browser UI, API & `.exe` Tests (`reports/qa/LIVE_UI_QA_RESULTS.json`)
+- **Streamlit 9-Page App (Live Chrome):** `console_errors: []`, `page_errors: []`, `streamlit_exceptions: []`. Verified live: verbatim §9 disclaimer, all 4 cohorts, `<1,000 ms` caption, `creatinine=180` kill-switch fallback, LIME/EBM toggle, Urdu pending notice, Patient redaction, Audit Log RBAC denial, What-If `"NOT CAUSAL"`, Evidence `"Pending clinician review"`, ED Triage `SYNTHETIC DATA ONLY` banner & dataframe, Model Cards, Urdu RTL (`direction: rtl` with slider/JSON kept LTR, `qa_st_urdu_rtl.png`), manual kill-switch suppression. *(One timing-sensitive assertion `page_b_shows_fhir_expander` returned `false` on the last script run while mounting; passed earlier and in `test_p11_streamlit_app.py`.)*
+- **FastAPI Live (`127.0.0.1:8019`):** `12 / 12` PASS (`health=200`, `adapters=200`, `canonical_schema=200`, `predict=200` w/ 4 diseases, prior-shift `10% → 92` vs `61.5% → 99`, `killswitch`, `unit_error_180`, `empty_payload_handled_safely: true` *(fixed in `QA-BUG-02`)*, malformed JSON `4xx`, XSS/SQLi no `500`).
+- **React SPA (`127.0.0.1:8019`):** Loaded (`body_len=2294`, `page_errors: []`, backend connected, `ERR_CONNECTION_REFUSED` fixed in `QA-BUG-05`; `1` harmless `/favicon.ico` `404`).
+- **Windows `.exe`:** `dist/Interpretable-CDSS/Interpretable-CDSS.exe` (`78,401,877` bytes, valid PE `MZ` header; native GUI window not launched in headless QA; rebuild with `make exe` to embed `QA-BUG-02` / `QA-BUG-05` fixes).
+
+### 5. Build Artifacts & Open Environment Notes
+- `docs/CDSS_Project_Documentation.{docx,pdf}` rebuilt cleanly via `tools/build_docx.py` (`ms_word_com` PDF fallback; `docker`, `libreoffice`, `pandoc` absent on host).
+
 ## [1.2.1] - 2026-12-19 (Deep SQA Defect Remediation & Overfit/UI Audit)
 - **CRITICAL Fix (`src/audit/privacy_aspect.py`):** Added missing direct PII keys (`email`, `email_address`, `emailaddress`, `mobile`, `passport`, `mrn`, `ssn`, `patient_name`, `full_name`) to `DIRECT_PII_FIELDS` after live QA caught `email` leaking into SHA-256 audit JSONL snapshots.
 - **CRITICAL Fix (`ml_pipeline/server.py`):** Removed silent fabricated adult patient defaults (`"Tariq Mahmood"`, `age=58`, `lvef=35`, `hba1c=8.4`, etc.) from `PatientData` and used `exclude_none=True` so empty `POST /api/predict {}` now activates `safe_fallback_active: true` instead of returning a risk score.
