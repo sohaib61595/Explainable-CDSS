@@ -5,10 +5,10 @@ import PatientDirectory from "./components/PatientDirectory";
 import PatientIntake from "./components/PatientIntake";
 import PrimaryRiskSummary from "./components/PrimaryRiskSummary";
 import AllDiseasesOverview from "./components/AllDiseasesOverview";
-import AboutModel from "./components/AboutModel";
-import ClinicalGuidelines from "./components/ClinicalGuidelines";
-import PatientCounselling from "./components/PatientCounselling";
-import AuditHistory from "./components/AuditHistory";
+import EvaluationMetrics from "./components/EvaluationMetrics";
+import GovernanceMetrics from "./components/GovernanceMetrics";
+import DatasetsAndModels from "./components/DatasetsAndModels";
+import UsageGuideAndNotice from "./components/UsageGuideAndNotice";
 import { INITIAL_PATIENTS, predictCDSS, exportFHIRBundle } from "./services/api";
 
 export default function App() {
@@ -134,15 +134,13 @@ export default function App() {
               />
             )}
 
-            {activeView === "about" && <AboutModel />}
+            {activeView === "metrics" && <EvaluationMetrics />}
 
-            {activeView === "guidelines" && <ClinicalGuidelines />}
+            {activeView === "governance" && <GovernanceMetrics />}
 
-            {activeView === "counselling" && (
-              <PatientCounselling patient={selectedPatient} prediction={prediction} />
-            )}
+            {activeView === "datasets" && <DatasetsAndModels />}
 
-            {activeView === "audit" && <AuditHistory />}
+            {activeView === "usage_notice" && <UsageGuideAndNotice />}
           </div>
         </main>
       </div>

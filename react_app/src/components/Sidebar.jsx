@@ -4,10 +4,10 @@ import {
   ClipboardList,
   Activity,
   LayoutGrid,
-  BookOpen,
-  Mic,
+  BarChart3,
   ShieldCheck,
-  Award
+  Database,
+  AlertTriangle
 } from "lucide-react";
 
 export default function Sidebar({ activeView, setActiveView, offlineCount = 3, killSwitchActive = false }) {
@@ -19,10 +19,10 @@ export default function Sidebar({ activeView, setActiveView, offlineCount = 3, k
   ];
 
   const secondaryItems = [
-    { id: "about", label: "About Model & Care Label", icon: Award },
-    { id: "guidelines", label: "Evidence Protocols", icon: BookOpen },
-    { id: "counselling", label: "Patient Counselling", icon: Mic },
-    { id: "audit", label: "Audit Chain (SHA-256)", icon: ShieldCheck },
+    { id: "metrics", label: "Evaluation Metrics", icon: BarChart3 },
+    { id: "governance", label: "Governance & Audit", icon: ShieldCheck },
+    { id: "datasets", label: "Datasets & Models", icon: Database },
+    { id: "usage_notice", label: "Usage Guide & Notice", icon: AlertTriangle },
   ];
 
   return (

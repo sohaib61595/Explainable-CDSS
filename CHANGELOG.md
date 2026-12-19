@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.0] - 2026-12-19 (Replaced React Sidebar Info Tabs With Real Metrics, Governance, Datasets & Usage Notice)
+- **Replaced 4 old React sidebar components** (`AboutModel.jsx`, `ClinicalGuidelines.jsx`, `PatientCounselling.jsx`, `AuditHistory.jsx` removed cleanly) under `GOVERNANCE, EVIDENCE & SAFETY` while preserving the exact layout:
+  1. `EvaluationMetrics.jsx` (`Evaluation Metrics`) — live `/api/models-info` table of all 11 OOF Train vs. CV overfit/underfit rows (`TRUE_OVERFIT_AUDIT.json`), shuffled-label leakage check, unit-error gate (`6/6`), MCAR 50% fallback (`46.25%`), Diabetes prior-shift recalibration, P7 1,000-patient CPU latency, and Appendix C metric formulas.
+  2. `GovernanceMetrics.jsx` (`Governance & Audit`) — live P9/legacy `ER` & `SR` proxies, adapted Schwarz (2025) 3-family checklist (`9/11`), FIXAIH 6 guidelines, EU AI Act / FDA CDS / DRAP regulatory summaries, and live redacted SHA-256 Audit Chain entries (`entry_id`, `timestamp_utc`, `model_id`, `current_hash`).
+  3. `DatasetsAndModels.jsx` (`Datasets & Models`) — provenance caveat banner, all 5 cohorts (`heart_failure`, `diabetes_early`, `ckd`, `ed_triage [SYNTHETIC]`, `mimic_demo`), licenses, SHA-256 prefixes, known traps, 1-SE winners, live AI Care Labels, and CPU-only runtime profile.
+  4. `UsageGuideAndNotice.jsx` (`Usage Guide & Notice`) — verbatim §9 Mandatory Disclaimer + bold **"DO NOT rely on this tool as a medical professional"** notice, 5-step prescribed safe-use protocol, Do's/Don'ts grid, and referenced offline guidelines tagged `Pending clinician review`.
+- **Backend API (`ml_pipeline/server.py`):** Enriched `/api/models-info` with `dataset_profiles`, `p5_model_selection`, `p7_explainability_summary`, `p8_evidence_eval`, `p9_governance_audit`, `p10_robustness_summary`, `p12_hardware_profile`, `model_cards`, `care_labels`, `true_overfit_audit`, and `qa_audit_results`; added `204` `/favicon.ico` route eliminating browser `404` console error.
+- **Verified Live (`react_app/dist/` rebuilt in `5.07s`):** All 4 tabs passed headless Chrome Playwright checks with `0` console errors and `0` page errors; screenshots saved in `reports/qa/screenshots/qa_react_tab_*.png`. *(Note: rebuild `Interpretable-CDSS.exe` via `make exe` to embed the updated SPA and `server.py` fixes into the standalone Windows binary.)*
+
 ## [1.2.2] - 2026-12-19 (Complete Test & Verification Results Log)
 Recorded verbatim test results across all SQA, model-fit, hallucination, security, live UI, and CI verification suites (raw artifacts in `reports/qa/`):
 

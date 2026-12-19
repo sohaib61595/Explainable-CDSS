@@ -14,7 +14,7 @@ import os
 import sys
 from typing import Optional
 import yaml
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
@@ -121,6 +121,19 @@ def get_canonical_schema():
     return {"concepts": {}}
 
 
+def _read_rel_json(rel_path: str):
+    path = os.path.join(BASE_DIR, rel_path)
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return None
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return Response(status_code=204)
+
+
 @app.get("/api/models-info")
 def get_models_info():
     adapters_meta = get_combined_ui_form_metadata(load_all_adapters(base_dir=BASE_DIR))
@@ -145,6 +158,17 @@ def get_models_info():
         "section3_ablations": _read_metric_json("section3_ablations.json"),
         "ckd_cleaning_log": _read_metric_json("ckd_cleaning_log.json"),
         "ed_triage_synthetic_audit": _read_metric_json("ed_triage_synthetic_audit.json"),
+        "dataset_profiles": _read_metric_json("dataset_profiles.json"),
+        "p5_model_selection": _read_metric_json("p5_model_selection.json"),
+        "p7_explainability_summary": _read_metric_json("p7_explainability_summary.json"),
+        "p8_evidence_eval": _read_metric_json("p8_evidence_eval.json"),
+        "p9_governance_audit": _read_metric_json("p9_governance_audit.json"),
+        "p10_robustness_summary": _read_metric_json("p10_robustness_summary.json"),
+        "p12_hardware_profile": _read_metric_json("p12_hardware_profile.json"),
+        "model_cards": _read_rel_json(os.path.join("reports", "governance", "model_cards_v2.5.1.json")),
+        "care_labels": _read_rel_json(os.path.join("reports", "governance", "ai_care_labels_v2.5.1.json")),
+        "true_overfit_audit": _read_rel_json(os.path.join("reports", "qa", "TRUE_OVERFIT_AUDIT.json")),
+        "qa_audit_results": _read_rel_json(os.path.join("reports", "qa", "QA_AUDIT_RESULTS.json")),
         "provenance_caveat": cdss_engine.PROVENANCE_CAVEAT,
     }
 

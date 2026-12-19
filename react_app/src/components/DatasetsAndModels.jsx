@@ -1,0 +1,172 @@
+import React, { useEffect, useState } from "react";
+import { Database, AlertTriangle, Cpu } from "lucide-react";
+import { fetchModelsInfo } from "../services/api";
+
+const DATASETS_META = [
+  {
+    key: "heart_failure",
+    title: "Heart Failure Clinical Records (UCI #519)",
+    origin: "Faisalabad Institute of Cardiology & Allied Hospital, Punjab, Pakistan (2015)",
+    pakistani: true,
+    synthetic: false,
+    license: "CC-BY-4.0",
+    rows: "299 rows · 11 deployable features (96 deaths, 32.1%)",
+    target: "DEATH_EVENT (binary)",
+    traps: "Follow-up duration 'time' causes fatal outcome leakage — excluded from deployable models (retained only in a non-deployable comparison ablation). Small n (~96 events) limits tree depth.",
+  },
+  {
+    key: "diabetes_early",
+    title: "Early-Stage Diabetes Risk Prediction (UCI #529)",
+    origin: "Sylhet Diabetes Hospital, Bangladesh",
+    pakistani: false,
+    synthetic: false,
+    license: "CC-BY-4.0",
+    rows: "520 rows · 16 symptom/demographic features (~61.5% positive)",
+    target: "class (Positive / Negative)",
+    traps: "Hospital sample (not population prevalence) → requires Bayes prior-shift slider for primary care. Contains 269 exact duplicate feature profiles → duplicate-group StratifiedGroupKFold enforced.",
+  },
+  {
+    key: "ckd",
+    title: "Chronic Kidney Disease (UCI #336)",
+    origin: "Apollo Hospitals, Tamil Nadu, India (2015)",
+    pakistani: false,
+    synthetic: false,
+    license: "CC-BY-4.0",
+    rows: "400 rows · 24 clinical/lab features (250 ckd, 62.5%)",
+    target: "class (ckd / notckd expert label)",
+    traps: "Dirty strings ('\\tno', '?') cleaned deterministically. Heavy missingness (up to ~38%). Near-definitional renal markers (sc, bu, sg, al, su) cause label circularity. No 'sex' column ⇒ CKD-EPI eGFR cannot be computed.",
+  },
+  {
+    key: "ed_triage",
+    title: "ED Triage Acuity — Expanded Demo [SYNTHETIC]",
+    origin: "User-expanded from ~222 US MIMIC-IV-ED demo stays",
+    pakistani: false,
+    synthetic: true,
+    license: "ODbL-1.0 (source demo)",
+    rows: "4,000 augmented rows · triage vitals & chief complaint",
+    target: "ED-B: High acuity ESI 1–2 (without using acuity as input)",
+    traps: "SYNTHETIC/AUGMENTED — pipeline, queue & latency testing ONLY; never cite as clinical efficacy. Lineage-group CV prevents copies straddling train/test. Missing edstays.csv (ED-A admission target) and original expansion script (OQ-005).",
+  },
+  {
+    key: "mimic_demo",
+    title: "MIMIC-IV Clinical Database Demo (Relational Reference)",
+    origin: "Beth Israel Deaconess Medical Center, US (100 patients)",
+    pakistani: false,
+    synthetic: false,
+    license: "ODbL-1.0",
+    rows: "Relational CSVs currently absent from data/raw/mimic_demo/ (OQ-006)",
+    target: "None (no headline model trained)",
+    traps: "Adapter pattern, lab/ICD-10 dictionary & FHIR R4 realism tests only — never trained on.",
+  },
+];
+
+export default function DatasetsAndModels() {
+  const [info, setInfo] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchModelsInfo().then((data) => {
+      setInfo(data);
+      setLoading(false);
+    });
+  }, []);
+
+  if (loading) {
+    return <div className="p-8 text-sm text-on-surface-variant">Loading datasets, model cards &amp; AI care labels...</div>;
+  }
+
+  const p5 = info?.p5_model_selection || {};
+  const modelCards = info?.model_cards || {};
+  const careLabels = info?.care_labels || {};
+  const hw = info?.p12_hardware_profile || {};
+
+  return (
+    <div className="space-y-6">
+      <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5">
+        <div className="flex items-center gap-2 text-primary font-bold text-lg">
+          <Database className="w-5 h-5" />
+          <span>Datasets, Provenance, Model Cards &amp; AI Care Labels</span>
+        </div>
+        <p className="text-xs text-on-surface-variant mt-1">
+          All four predictive modules are trained independently on <strong>disjoint cohorts</strong> (zero patient overlap across datasets — no joint multi-label pooling).
+        </p>
+        <div className="mt-3 flex items-start gap-2 text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded p-3">
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
+          <span>
+            <strong>Provenance Caveat:</strong> {info?.provenance_caveat || "Only the Heart Failure dataset (Faisalabad, n = 299) is Pakistani data. Diabetes is from Bangladesh, CKD is from India, and ED Triage is expanded from US MIMIC-IV-ED demo stays."}
+          </span>
+        </div>
+      </div>
+
+      {/* 5 Datasets */}
+      <div className="grid grid-cols-1 gap-4">
+        {DATASETS_META.map((ds) => {
+          const card = modelCards[ds.key];
+          const lbl = careLabels[ds.key];
+          const p5Entry = p5[ds.key]?.selection || {};
+          const winKey = p5Entry.selected_model_key || card?.metrics_with_cis?.selected_1se_model;
+          const shaPrefix = card?.data?.data_sha256 ? card.data.data_sha256.slice(0, 16) : null;
+          return (
+            <div key={ds.key} className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div className="font-bold text-sm text-on-surface">{ds.title}</div>
+                <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant">{ds.license}</span>
+                  {ds.pakistani && <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">PAKISTAN COHORT</span>}
+                  {ds.synthetic && <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-200">SYNTHETIC ONLY</span>}
+                  {winKey && <span className="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">1-SE: {winKey}</span>}
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div className="space-y-1">
+                  <div><strong>Origin:</strong> {ds.origin}</div>
+                  <div><strong>Size &amp; Target:</strong> {ds.rows} — <code>{ds.target}</code></div>
+                  {shaPrefix && <div><strong>Verified Raw SHA-256:</strong> <code>{shaPrefix}...</code></div>}
+                  <div className="text-on-surface-variant"><strong>Known Traps:</strong> {ds.traps}</div>
+                </div>
+                {lbl ? (
+                  <div className="bg-surface-container-low/60 border border-outline-variant rounded p-3 space-y-1">
+                    <div className="text-[11px] font-bold text-primary uppercase">AI Care Label (v{lbl.version} · {lbl.update_date})</div>
+                    <div><strong>What it does:</strong> {lbl.what_it_does}</div>
+                    <div><strong>Performance:</strong> {lbl.performance_plain_words}</div>
+                    <div><strong>When NOT to use:</strong> {lbl.when_not_to_use_it}</div>
+                  </div>
+                ) : (
+                  <div className="bg-surface-container-low/60 border border-outline-variant rounded p-3 text-on-surface-variant">
+                    <strong>Model Role:</strong> Reference adapter only — no predictive model trained or deployed on this cohort.
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Hardware & Runtime Profile */}
+      <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5">
+        <div className="flex items-center gap-2 font-bold text-sm text-on-surface mb-2">
+          <Cpu className="w-4 h-4 text-primary" />
+          <span>Model Architecture &amp; Offline CPU Runtime Profile</span>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+          <div className="border border-outline-variant rounded p-2.5 bg-surface-container-low/40">
+            <div className="text-[10px] uppercase font-bold text-outline">Compute</div>
+            <div className="font-semibold mt-0.5">{hw.gpu_required ? "GPU" : "CPU-Only (Zero GPU)"}</div>
+          </div>
+          <div className="border border-outline-variant rounded p-2.5 bg-surface-container-low/40">
+            <div className="text-[10px] uppercase font-bold text-outline">Host CPUs / RAM</div>
+            <div className="font-semibold mt-0.5">{hw.logical_cpu_count ?? 12} CPUs · {hw.total_system_ram_gb ?? 7.41} GB</div>
+          </div>
+          <div className="border border-outline-variant rounded p-2.5 bg-surface-container-low/40">
+            <div className="text-[10px] uppercase font-bold text-outline">Python / Idle RSS</div>
+            <div className="font-semibold mt-0.5">{hw.python_version ?? "3.13"} · {hw.process_rss_mb ?? "—"} MB</div>
+          </div>
+          <div className="border border-outline-variant rounded p-2.5 bg-surface-container-low/40">
+            <div className="text-[10px] uppercase font-bold text-outline">Candidate Families</div>
+            <div className="font-semibold mt-0.5">LR-L1, CART, EBM, RF, LGBM, XGB, CatBoost, MLP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

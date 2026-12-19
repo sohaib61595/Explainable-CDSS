@@ -2,6 +2,12 @@
 
 All notable changes are recorded in reverse-chronological **Keep-a-Changelog** format. Synchronized with root `CHANGELOG.md` and `docs/VERSION`. Historical entries are preserved verbatim; superseded decisions are explicitly marked.
 
+## [1.3.0] - 2026-12-19 — Replaced React Sidebar Info Tabs With Real Metrics, Governance, Datasets & Usage Notice
+### Changed / Removed
+- Removed clunky `AboutModel.jsx`, `ClinicalGuidelines.jsx`, `PatientCounselling.jsx`, and `AuditHistory.jsx`; replaced them cleanly (same layout) with `EvaluationMetrics.jsx`, `GovernanceMetrics.jsx`, `DatasetsAndModels.jsx`, and `UsageGuideAndNotice.jsx`.
+- Enriched FastAPI `/api/models-info` with live P5/P7/P8/P9/P10/P12, Model Cards, AI Care Labels, and QA overfit audit JSONs; added `204` `/favicon.ico` route (`0` console errors, `0` page errors in live Chrome).
+- Bumped `docs/VERSION` (`1.2.2 → 1.3.0`) and updated `tests/test_cdss_package.py`.
+
 ## [1.2.2] - 2026-12-19 — Complete Test & Verification Results Log
 ### Automated CI & Pytest Suites
 - `ruff check`: `All checks passed!` | `black --check`: `92 files would be left unchanged.` | `mypy src desktop --ignore-missing-imports`: `Success: no issues found in 114 source files`.
