@@ -1,13 +1,15 @@
 # Makefile for Interpretable-CDSS (CPU-Only Research Prototype, §4)
 PYTHON ?= python
 
-.PHONY: setup data train explain evaluate app streamlit-app test test-int check docs docs-check ui exe docker-build docker-run all clean
+.PHONY: setup data-profile data train explain evaluate robustness app streamlit-app test test-int lint typecheck check docs docs-check ui exe docker-build docker-run all clean
 
 setup:
-	$(PYTHON) -m pip install -e ".[dev]"
+	$(PYTHON) -m pip install -e ".[streamlit_alt,dev]"
 
-data:
+data-profile:
 	$(PYTHON) -m src.data.profiling
+
+data: data-profile
 	$(PYTHON) -c "import sys; sys.path.insert(0, 'src'); from cdss.data.leakage_audit import run_all_leakage_audits; run_all_leakage_audits()"
 	$(PYTHON) -m src.models.section3_ablations
 	$(PYTHON) -m src.models.ed_triage_audit
@@ -20,6 +22,9 @@ train:
 explain:
 	$(PYTHON) -m src.models.plug_in_audits
 	$(PYTHON) -c "import sys; sys.path.insert(0, 'src'); from cdss.explain.p7_runner import run_p7_explainability_suite; run_p7_explainability_suite()"
+
+robustness:
+	$(PYTHON) -c "import sys; sys.path.insert(0, 'src'); from cdss.eval.robustness import run_p10_robustness_suite; run_p10_robustness_suite()"
 
 evaluate:
 	$(PYTHON) -m src.models.section3_ablations
@@ -38,10 +43,14 @@ test:
 test-int:
 	$(PYTHON) -m pytest tests/test_p0_p3_gates.py tests/test_p4_to_p6_gates.py tests/test_p7_explainability.py tests/test_p8_p9_governance.py tests/test_p10_robustness.py tests/test_p11_streamlit_app.py tests/test_p12_qa_and_determinism.py tests/test_end_to_end_cdss.py tests/test_api.py -v
 
-check:
+lint:
 	$(PYTHON) -m ruff check src tests ml_pipeline scripts tools desktop
-	$(PYTHON) -m black --check src/cdss desktop tools/build_docx.py tools/capture_p11_screenshots.py tests/test_cdss_package.py tests/test_p0_p3_gates.py tests/test_p4_to_p6_gates.py tests/test_p7_explainability.py tests/test_p8_p9_governance.py tests/test_p10_robustness.py tests/test_p11_streamlit_app.py tests/test_p12_qa_and_determinism.py
+	$(PYTHON) -m black --check src/cdss desktop tools/build_docx.py tools/capture_p11_screenshots.py tools/export_run_records.py tools/run_doc_worked_examples.py tools/generate_module_reference.py tests/test_cdss_package.py tests/test_p0_p3_gates.py tests/test_p4_to_p6_gates.py tests/test_p7_explainability.py tests/test_p8_p9_governance.py tests/test_p10_robustness.py tests/test_p11_streamlit_app.py tests/test_p12_qa_and_determinism.py
+
+typecheck:
 	$(PYTHON) -m mypy src desktop --ignore-missing-imports
+
+check: lint typecheck
 	$(PYTHON) -m pytest tests/ --cov=src/cdss --cov-fail-under=85 --cov-report=term-missing
 	$(PYTHON) scripts/make_pipeline.py check-only
 

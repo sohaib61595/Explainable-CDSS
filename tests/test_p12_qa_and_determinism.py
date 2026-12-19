@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import numpy as np
 import pytest
 import yaml
@@ -78,6 +76,10 @@ def test_metric_functions_hand_computed_and_mutation_spot_checks() -> None:
     assert m_full["auprc"] == pytest.approx(1.0, abs=1e-4)
     assert m_full["auprc_baseline"] == pytest.approx(0.5, abs=1e-4)
     assert m_full["brier_score"] == pytest.approx(0.085, abs=1e-4)
+    assert m_full["ece_primary_binning"] == "equal_frequency"
+    assert m_full["ece"] == m_full["ece_equal_frequency"]
+    assert m_full["ece_equal_frequency"] == pytest.approx(0.25, abs=1e-4)
+    assert m_full["ece_equal_width"] == pytest.approx(0.25, abs=1e-4)
     assert m_full["operating_point"]["confusion_matrix"]["tp"] == 2
     assert m_full["operating_point"]["confusion_matrix"]["tn"] == 2
 
@@ -148,4 +150,26 @@ def test_p12_packaging_citation_dockerfile_and_readme() -> None:
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
     assert "CITATION.cff" in readme
     assert "RESEARCH PROTOTYPE ONLY" in readme
-    assert Path(PROJECT_ROOT / "Makefile").exists()
+    makefile_txt = (PROJECT_ROOT / "Makefile").read_text(encoding="utf-8")
+    for target in (
+        "setup:",
+        "data-profile:",
+        "data:",
+        "train:",
+        "evaluate:",
+        "explain:",
+        "robustness:",
+        "app:",
+        "test:",
+        "test-int:",
+        "lint:",
+        "typecheck:",
+        "check:",
+        "docs:",
+        "docs-check:",
+        "docker-build:",
+        "docker-run:",
+        "all:",
+        "clean:",
+    ):
+        assert target in makefile_txt, f"Missing Appendix D Make target: {target}"

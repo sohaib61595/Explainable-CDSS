@@ -19,7 +19,11 @@ from sklearn.metrics import (
 )
 
 from cdss.models.thresholds import compute_threshold_confusion_metrics
-from src.models.calibration_and_dca import calibration_slope_intercept, expected_calibration_error
+from src.models.calibration_and_dca import (
+    calibration_slope_intercept,
+    expected_calibration_error,
+    expected_calibration_error_equal_frequency,
+)
 from src.models.evaluate import evaluate_repeated_cv
 
 
@@ -52,7 +56,8 @@ def compute_comprehensive_predictive_metrics(
     auprc = float(average_precision_score(y_arr, p_arr))
     ll = float(log_loss(y_arr, p_arr))
     brier = float(brier_score_loss(y_arr, p_arr))
-    ece = expected_calibration_error(y_arr, p_arr, n_bins=ece_bins)
+    ece_eq_freq = expected_calibration_error_equal_frequency(y_arr, p_arr, n_bins=ece_bins)
+    ece_eq_width = expected_calibration_error(y_arr, p_arr, n_bins=ece_bins, binning="equal_width")
     slope_int = calibration_slope_intercept(y_arr, p_arr)
     thr_metrics = compute_threshold_confusion_metrics(y_arr, p_arr, threshold=threshold, beta=2.0)
 
@@ -68,7 +73,10 @@ def compute_comprehensive_predictive_metrics(
         "auprc_baseline": round(prevalence, 4),
         "log_loss": round(ll, 4),
         "brier_score": round(brier, 4),
-        "ece": round(ece, 4),
+        "ece": round(ece_eq_freq, 4),
+        "ece_primary_binning": "equal_frequency",
+        "ece_equal_frequency": round(ece_eq_freq, 4),
+        "ece_equal_width": round(ece_eq_width, 4),
         "ece_num_bins": int(ece_bins),
         "calibration_slope": slope_int["slope"],
         "calibration_intercept": slope_int["intercept"],

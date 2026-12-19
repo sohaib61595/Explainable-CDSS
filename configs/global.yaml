@@ -64,7 +64,23 @@ missingness_and_compliance:
 calibration_and_dca:
   use_smote_by_default: false
   ece_num_bins: 10
+  ece_primary_binning: "equal_frequency"
+  ece_secondary_binning: "equal_width"
   dca_thresholds: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90]
+
+thresholds:
+  fbeta: 2.0
+  min_sensitivity: 0.90
+
+explain:
+  shap_mode: "tree_path_dependent"
+  top_k: 8
+  noise_levels: [0.01, 0.02, 0.05]
+  lime_repeats: 20
+
+latency_budget_ms:
+  attribution: 50
+  end_to_end: 1000
 
 robustness_and_bias:
   noise_sigmas: [0.05, 0.10, 0.20]
@@ -109,4 +125,4 @@ governance:
   ood_isolation_contamination: 0.02
   max_snapshot_fields: 24
 
-disclaimer: "NOT A MEDICAL DEVICE. Research and triage simulation prototype only. No treatment recommendations; only calibrated risk estimates, explainability factors, and evidence pointers for clinician evaluation (§9)."
+disclaimer: "Research prototype for educational and decision-support research purposes. Not a medical device. Not validated for clinical use. It does not diagnose, treat, or replace clinical judgement. Predictions come from models trained on small, non-Pakistani-primary-care datasets (see each module's training population) and may be inaccurate for your patient. Explanations show how the model reached a score, not why the patient is ill."

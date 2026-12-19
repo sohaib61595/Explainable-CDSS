@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.0] - 2026-12-19 (Appendices A–D Alignment)
+- **Appendix A (`configs/global.yaml`):** Added `ece_primary_binning: equal_frequency`, `ece_secondary_binning: equal_width`, `thresholds`, `explain`, and `latency_budget_ms` blocks while updating `disclaimer` to the exact verbatim §9 text.
+- **Appendix C (`ECE` Equal-Frequency + Equal-Width):** Added `expected_calibration_error_equal_frequency()` (`src/models/calibration_and_dca.py`) and updated `compute_comprehensive_predictive_metrics()` (`src/cdss/eval/metrics.py`) to report `ece` (`equal_frequency` primary), `ece_equal_frequency`, and `ece_equal_width` with hand-computed verification.
+- **Appendix D (`Makefile`):** Added missing minimum targets `data-profile`, `robustness`, `lint`, and `typecheck`, covering all 19 required targets (`setup`, `data-profile`, `data`, `train`, `evaluate`, `explain`, `robustness`, `app`, `test`, `test-int`, `lint`, `typecheck`, `check`, `docs`, `docs-check`, `docker-build`, `docker-run`, `all`, `clean`).
+
 ## [1.1.1] - 2026-12-19 (Verbatim §9 Mandatory Disclaimer Audit Patch)
 - Replaced paraphrased disclaimers with the **exact verbatim §9 Mandatory Disclaimer** across all required surfaces: every Streamlit UI page (`src/cdss/app/i18n/en.yaml`), HL7 FHIR R4 `RiskAssessment` note & extension (`src/cdss/interop/fhir.py`), Model Cards (`src/cdss/governance/model_card.py`), AI Care Labels (`src/cdss/governance/care_label.py`), regenerated `reports/governance/*.{json,md}`, `docs/source/09_regulatory_disclaimer.md`, and the Word/PDF title page (`tools/build_docx.py`).
 - Bumped `docs/VERSION` (`1.1.0 → 1.1.1`), synchronized `tests/test_cdss_package.py`, verified `docs-check` freshness, and added verbatim §9 assertion check in `tests/test_p11_streamlit_app.py`.

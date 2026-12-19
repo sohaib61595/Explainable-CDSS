@@ -2,6 +2,13 @@
 
 All notable changes are recorded in reverse-chronological **Keep-a-Changelog** format. Synchronized with root `CHANGELOG.md` and `docs/VERSION`. Historical entries are preserved verbatim; superseded decisions are explicitly marked.
 
+## [1.2.0] - 2026-12-19 — Appendices A–D Alignment
+### Added / Changed
+- **Appendix A:** Updated `configs/global.yaml` with `ece_primary_binning`, `ece_secondary_binning`, `thresholds`, `explain`, `latency_budget_ms`, and verbatim §9 `disclaimer`.
+- **Appendix C:** Added `expected_calibration_error_equal_frequency()` and exposed `ece` (`equal_frequency` primary) alongside `ece_equal_width` in `src/cdss/eval/metrics.py`.
+- **Appendix D:** Added `data-profile`, `robustness`, `lint`, and `typecheck` targets to `Makefile` (all 19 Appendix D targets verified in `tests/test_p12_qa_and_determinism.py`).
+- Bumped `docs/VERSION` (`1.1.1 → 1.2.0`) and synchronized `tests/test_cdss_package.py`.
+
 ## [1.1.1] - 2026-12-19 — Verbatim §9 Mandatory Disclaimer Audit Patch
 ### Fixed
 - Replaced paraphrased notices with the **exact verbatim §9 Mandatory Disclaimer** on every Streamlit UI page (`en.yaml`), FHIR R4 export note & extension (`fhir.py`), Model Cards (`model_card.py`), AI Care Labels (`care_label.py`), regenerated `reports/governance/*.{json,md}`, `09_regulatory_disclaimer.md`, and the docs title page (`tools/build_docx.py`).

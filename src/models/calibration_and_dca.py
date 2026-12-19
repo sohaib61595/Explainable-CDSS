@@ -8,10 +8,37 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss
 
 
-def expected_calibration_error(y_true, y_prob, n_bins: int = 10) -> float:
+def expected_calibration_error_equal_frequency(y_true, y_prob, n_bins: int = 10) -> float:
     """
-    Computes Expected Calibration Error (ECE) over equal-width bins in [0, 1].
+    Computes Expected Calibration Error (ECE) over equal-frequency (quantile) bins (Appendix C primary).
     """
+    y_true = np.asarray(y_true, dtype=float)
+    y_prob = np.asarray(y_prob, dtype=float)
+    n = len(y_true)
+    if n == 0:
+        return 0.0
+
+    order = np.argsort(y_prob, kind="mergesort")
+    bins = np.array_split(order, min(int(n_bins), n))
+    ece = 0.0
+    for idx in bins:
+        if len(idx) == 0:
+            continue
+        bin_acc = float(np.mean(y_true[idx]))
+        bin_conf = float(np.mean(y_prob[idx]))
+        ece += (len(idx) / n) * abs(bin_acc - bin_conf)
+    return round(float(ece), 4)
+
+
+def expected_calibration_error(
+    y_true, y_prob, n_bins: int = 10, binning: str = "equal_width"
+) -> float:
+    """
+    Computes Expected Calibration Error (ECE) over equal-width or equal-frequency bins (Appendix C).
+    """
+    if binning == "equal_frequency":
+        return expected_calibration_error_equal_frequency(y_true, y_prob, n_bins=n_bins)
+
     y_true = np.asarray(y_true, dtype=float)
     y_prob = np.asarray(y_prob, dtype=float)
     n = len(y_true)
