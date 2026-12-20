@@ -65,6 +65,7 @@ ui:
 
 exe: ui
 	$(PYTHON) -m PyInstaller --clean --noconfirm Interpretable-CDSS.spec
+	$(PYTHON) -c "import shutil; shutil.copy2('dist/Interpretable-CDSS.exe', 'Interpretable-CDSS.exe')"
 
 docker-build:
 	docker build -t interpretable-cdss:1.0.0 .

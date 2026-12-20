@@ -2,6 +2,12 @@
 
 All notable changes are recorded in reverse-chronological **Keep-a-Changelog** format. Synchronized with root `CHANGELOG.md` and `docs/VERSION`. Historical entries are preserved verbatim; superseded decisions are explicitly marked.
 
+## [1.3.1] - 2026-12-19 — Root Single-File `.exe` & Live React Resolution
+### Changed
+- Added `_resolve_live_or_bundled()` in `ml_pipeline/server.py` so `npm run build` updates display immediately inside `Interpretable-CDSS.exe` on next launch, with standalone `_MEIPASS` fallback.
+- Switched `Interpretable-CDSS.spec` to single-file `--onefile` placing `Interpretable-CDSS.exe` directly at the project root (`dist/Interpretable-CDSS.exe` copy; `/*.exe` gitignored) and bundled `reports/governance` + `reports/qa`.
+- Updated `desktop/main_desktop.py` error log path, `Makefile` `exe:` target, `README.md`, `docs/VERSION` (`1.3.0 → 1.3.1`), and `tests/test_cdss_package.py`.
+
 ## [1.3.0] - 2026-12-19 — Replaced React Sidebar Info Tabs With Real Metrics, Governance, Datasets & Usage Notice
 ### Changed / Removed
 - Removed clunky `AboutModel.jsx`, `ClinicalGuidelines.jsx`, `PatientCounselling.jsx`, and `AuditHistory.jsx`; replaced them cleanly (same layout) with `EvaluationMetrics.jsx`, `GovernanceMetrics.jsx`, `DatasetsAndModels.jsx`, and `UsageGuideAndNotice.jsx`.

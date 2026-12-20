@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.3.1] - 2026-12-19 (Root Single-File `.exe` + Live `react_app/dist/` Resolution)
+- **Live-First Asset Loading (`ml_pipeline/server.py`):** Added `_resolve_live_or_bundled()` so `Interpretable-CDSS.exe` loads live `react_app/dist/`, `reports/metrics/`, `reports/figures/`, `reports/governance/`, and `reports/qa/` next to the `.exe` (or repo root) first — meaning any `npm run build` displays **instantly** on the next launch without waiting for PyInstaller — while falling back to the internal `_MEIPASS` bundle for standalone distribution.
+- **Single-File Root Launcher (`Interpretable-CDSS.spec`, `Makefile`, `.gitignore`):** Switched PyInstaller from `--onedir` (`dist/Interpretable-CDSS/`) to a single-file `--onefile` binary placed directly at the project root (`Interpretable-CDSS.exe`, mirrored in `dist/Interpretable-CDSS.exe`, excluded from git via `/*.exe`). Added `reports/governance` and `reports/qa` to bundled `datas` so all 4 new `v1.3.0` sidebar tabs work offline even when moved away from the repo.
+- **Frozen Error Logging (`desktop/main_desktop.py`):** Writes `desktop_backend_error.log` beside `sys.executable` instead of ephemeral `_MEIPASS`.
+
 ## [1.3.0] - 2026-12-19 (Replaced React Sidebar Info Tabs With Real Metrics, Governance, Datasets & Usage Notice)
 - **Replaced 4 old React sidebar components** (`AboutModel.jsx`, `ClinicalGuidelines.jsx`, `PatientCounselling.jsx`, `AuditHistory.jsx` removed cleanly) under `GOVERNANCE, EVIDENCE & SAFETY` while preserving the exact layout:
   1. `EvaluationMetrics.jsx` (`Evaluation Metrics`) — live `/api/models-info` table of all 11 OOF Train vs. CV overfit/underfit rows (`TRUE_OVERFIT_AUDIT.json`), shuffled-label leakage check, unit-error gate (`6/6`), MCAR 50% fallback (`46.25%`), Diabetes prior-shift recalibration, P7 1,000-patient CPU latency, and Appendix C metric formulas.

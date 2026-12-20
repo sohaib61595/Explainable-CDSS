@@ -37,7 +37,7 @@ docker build -t interpretable-cdss:1.0.0 .
 docker run --rm -p 8501:8501 -p 8000:8000 interpretable-cdss:1.0.0
 ```
 
-- **Windows Standalone Desktop App (`.exe`):** [`dist/Interpretable-CDSS/Interpretable-CDSS.exe`](dist/Interpretable-CDSS/Interpretable-CDSS.exe) (Edge WebView2 + embedded FastAPI server).
+- **Windows Standalone Desktop App (`.exe`):** [`Interpretable-CDSS.exe`](Interpretable-CDSS.exe) (single-file launcher right in the project root — Edge WebView2 + embedded FastAPI server; run `make exe` to regenerate via `dist/Interpretable-CDSS.exe`). Rebuilding `react_app/` (`npm run build`) updates the UI **instantly** on the next `.exe` launch via live-first resolution (`_resolve_live_or_bundled`), while keeping a fresh bundled copy inside the `.exe` for standalone USB/offline use.
 - **GNU `Makefile` Targets:** `setup`, `data`, `train`, `explain`, `evaluate`, `app`, `streamlit-app`, `test`, `test-int`, `check`, `docs`, `docs-check`, `ui`, `exe`, `docker-build`, `docker-run`, `all`.
 
 ---

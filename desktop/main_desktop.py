@@ -73,7 +73,12 @@ def main():
             time.sleep(0.1)
 
     if backend_errors:
-        log_dest = Path(BASE_DIR) / "desktop_backend_error.log"
+        err_root = (
+            os.path.dirname(os.path.abspath(sys.executable))
+            if getattr(sys, "frozen", False)
+            else str(BASE_DIR)
+        )
+        log_dest = Path(err_root) / "desktop_backend_error.log"
         try:
             log_dest.write_text("\n".join(backend_errors), encoding="utf-8")
         except OSError:

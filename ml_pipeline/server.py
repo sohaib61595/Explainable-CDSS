@@ -46,8 +46,23 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-METRICS_DIR = os.path.join(BASE_DIR, "reports", "metrics")
-FIGURES_DIR = os.path.join(BASE_DIR, "reports", "figures")
+def _resolve_live_or_bundled(rel_path: str) -> str:
+    """Prefer live workspace files next to the .exe (so React rebuilds appear instantly), else bundled _MEIPASS."""
+    candidates = []
+    if getattr(sys, "frozen", False):
+        exe_dir = os.path.dirname(os.path.abspath(sys.executable))
+        candidates.append(os.path.join(exe_dir, rel_path))
+        candidates.append(os.path.join(os.path.dirname(exe_dir), rel_path))
+    candidates.append(os.path.join(os.getcwd(), rel_path))
+    candidates.append(os.path.join(BASE_DIR, rel_path))
+    for cand in candidates:
+        if os.path.exists(cand):
+            return cand
+    return os.path.join(BASE_DIR, rel_path)
+
+
+METRICS_DIR = _resolve_live_or_bundled(os.path.join("reports", "metrics"))
+FIGURES_DIR = _resolve_live_or_bundled(os.path.join("reports", "figures"))
 
 
 class PatientData(BaseModel):
@@ -122,7 +137,7 @@ def get_canonical_schema():
 
 
 def _read_rel_json(rel_path: str):
-    path = os.path.join(BASE_DIR, rel_path)
+    path = _resolve_live_or_bundled(rel_path)
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
@@ -211,10 +226,7 @@ def predict_endpoint(patient: PatientData):
 if os.path.exists(FIGURES_DIR):
     app.mount("/figures", StaticFiles(directory=FIGURES_DIR), name="figures")
 
-DIST_DIR = os.path.join(BASE_DIR, "react_app", "dist")
-if not os.path.exists(DIST_DIR):
-    DIST_DIR = os.path.join(os.getcwd(), "react_app", "dist")
-
+DIST_DIR = _resolve_live_or_bundled(os.path.join("react_app", "dist"))
 if os.path.exists(DIST_DIR):
     app.mount("/", StaticFiles(directory=DIST_DIR, html=True), name="static_react")
 

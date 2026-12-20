@@ -48,6 +48,9 @@ venv/
 build/
 dist/
 *.spec
+/*.exe
+/*.zip
+release/
 
 # Node / React artifacts
 react_app/node_modules/
