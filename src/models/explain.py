@@ -8,9 +8,6 @@ Literature trace:
 import os
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import shap
 from scipy.stats import spearmanr
 
@@ -54,6 +51,11 @@ def save_shap_beeswarm_plot(model, X_sample, feature_names, model_id: str, out_d
     """
     Generates global SHAP Beeswarm summary plot (L11: Aiosa 2023) saved cleanly to disk.
     """
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
     os.makedirs(out_dir, exist_ok=True)
     X_arr = np.asarray(X_sample, dtype=float)
     explainer = shap.TreeExplainer(model)

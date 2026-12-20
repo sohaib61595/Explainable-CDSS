@@ -180,6 +180,30 @@ export default function AllDiseasesOverview({
           const isCritical = item.prob >= 70;
           const tgAudit = modelsInfo?.too_good_to_be_true_audit?.[item.id];
           const expAudit = modelsInfo?.clinical_expectation_audit?.[item.id];
+          const canonicalMap = {
+            pakistan_heart_failure: "heart_failure",
+            early_stage_diabetes: "diabetes_early",
+            chronic_kidney_disease: "ckd",
+            triage_acuity: "ed_triage",
+          };
+          const familyToP5Key = {
+            lightgbm: "lgbm",
+            lgbm: "lgbm",
+            xgboost: "xgb",
+            xgb: "xgb",
+            catboost: "catboost",
+            randomforest: "rf",
+            rf: "rf",
+          };
+          const cKey = canonicalMap[item.id] || item.id;
+          const p5Sel = modelsInfo?.p5_model_selection?.[cKey];
+          const p5WinKey = p5Sel?.selection?.selected_model_key;
+          const p5Win = p5WinKey ? p5Sel?.models?.[p5WinKey] : null;
+          const depKey = familyToP5Key[(item.model_family || "").toLowerCase()];
+          const p5Dep = depKey ? p5Sel?.models?.[depKey] : null;
+          const qaWin = (modelsInfo?.true_overfit_audit || []).find(
+            (r) => r.dataset === cKey && r.is_1se_winner
+          );
 
           return (
             <div
@@ -228,6 +252,25 @@ export default function AllDiseasesOverview({
                 </div>
 
                 <h3 className="text-base font-bold text-on-surface">{item.name}</h3>
+                {(p5Dep || p5Win) && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+                    {p5Dep && (
+                      <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 border border-emerald-200 font-bold">
+                        AUC-ROC ({depKey}): {Number(p5Dep.nested_cv_roc_auc_mean).toFixed(4)} [{Number(p5Dep.roc_auc_95ci?.[0] ?? 0).toFixed(3)}–{Number(p5Dep.roc_auc_95ci?.[1] ?? 0).toFixed(3)}]
+                      </span>
+                    )}
+                    {p5Win && p5WinKey !== depKey && (
+                      <span className="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant">
+                        P5 1-SE ({p5WinKey}): {Number(p5Win.nested_cv_roc_auc_mean).toFixed(4)}
+                      </span>
+                    )}
+                    {qaWin && (
+                      <span className="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant">
+                        5F QA AUC: {Number(qaWin.cv_auc).toFixed(4)}
+                      </span>
+                    )}
+                  </div>
+                )}
 
                 <div className="my-4">
                   <div className="flex items-baseline justify-between mb-1.5">

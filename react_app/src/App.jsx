@@ -6,9 +6,7 @@ import PatientIntake from "./components/PatientIntake";
 import PrimaryRiskSummary from "./components/PrimaryRiskSummary";
 import AllDiseasesOverview from "./components/AllDiseasesOverview";
 import EvaluationMetrics from "./components/EvaluationMetrics";
-import GovernanceMetrics from "./components/GovernanceMetrics";
 import DatasetsAndModels from "./components/DatasetsAndModels";
-import UsageGuideAndNotice from "./components/UsageGuideAndNotice";
 import { INITIAL_PATIENTS, predictCDSS, exportFHIRBundle } from "./services/api";
 
 export default function App() {
@@ -37,6 +35,11 @@ export default function App() {
   const handleUpdatePatient = (updated) => {
     setSelectedPatient(updated);
     setPatients((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+  };
+
+  const handleAddNewPatient = () => {
+    setActiveView("directory");
+    setIsRegisterOpen(true);
   };
 
   const handleRegisterPatient = (newPatient) => {
@@ -84,6 +87,7 @@ export default function App() {
       <Sidebar
         activeView={activeView}
         setActiveView={setActiveView}
+        onAddNewPatient={handleAddNewPatient}
         offlineCount={patients.length}
         killSwitchActive={killSwitchActive}
       />
@@ -134,13 +138,9 @@ export default function App() {
               />
             )}
 
-            {activeView === "metrics" && <EvaluationMetrics />}
+            {activeView === "model_care" && <DatasetsAndModels />}
 
-            {activeView === "governance" && <GovernanceMetrics />}
-
-            {activeView === "datasets" && <DatasetsAndModels />}
-
-            {activeView === "usage_notice" && <UsageGuideAndNotice />}
+            {activeView === "metrics_governance" && <EvaluationMetrics />}
           </div>
         </main>
       </div>

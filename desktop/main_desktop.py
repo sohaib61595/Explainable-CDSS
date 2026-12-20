@@ -30,8 +30,27 @@ ML_DIR = os.path.join(BASE_DIR, "ml_pipeline")
 if str(ML_DIR) not in sys.path:
     sys.path.insert(0, str(ML_DIR))
 
+import traceback
 import uvicorn
-from ml_pipeline.server import app
+
+
+def _write_error_log(text: str) -> None:
+    err_root = (
+        os.path.dirname(os.path.abspath(sys.executable))
+        if getattr(sys, "frozen", False)
+        else str(BASE_DIR)
+    )
+    try:
+        (Path(err_root) / "desktop_backend_error.log").write_text(text, encoding="utf-8")
+    except OSError:
+        pass
+
+
+try:
+    from ml_pipeline.server import app
+except BaseException as exc:
+    _write_error_log(f"Startup import failed: {type(exc).__name__}: {exc}\n{traceback.format_exc()}")
+    raise
 
 
 def is_port_in_use(port: int, host: str = "127.0.0.1") -> bool:

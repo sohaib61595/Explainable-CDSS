@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -14,7 +14,7 @@ import {
   GitBranch,
   BarChart2
 } from "lucide-react";
-import { getApiBase } from "../services/api";
+import { getApiBase, fetchModelsInfo } from "../services/api";
 
 export default function PrimaryRiskSummary({
   patient,
@@ -27,6 +27,17 @@ export default function PrimaryRiskSummary({
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [speechLang, setSpeechLang] = useState("ur");
   const [xaiTab, setXaiTab] = useState("waterfall"); // "waterfall" | "beeswarm"
+  const [modelsInfo, setModelsInfo] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchModelsInfo().then((m) => {
+      if (active && m) setModelsInfo(m);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   if (!prediction || !patient) {
     return (
@@ -193,6 +204,36 @@ export default function PrimaryRiskSummary({
                 Model: {primaryDisease.model_family}
               </span>
             )}
+            {(() => {
+              const cmap = {
+                pakistan_heart_failure: "heart_failure",
+                early_stage_diabetes: "diabetes_early",
+                chronic_kidney_disease: "ckd",
+                triage_acuity: "ed_triage",
+              };
+              const fmap = { lightgbm: "lgbm", lgbm: "lgbm", xgboost: "xgb", xgb: "xgb", catboost: "catboost", randomforest: "rf", rf: "rf" };
+              const cKey = cmap[primaryDisease?.id] || primaryDisease?.id;
+              const p5Sel = modelsInfo?.p5_model_selection?.[cKey];
+              const depKey = fmap[(primaryDisease?.model_family || "").toLowerCase()];
+              const p5Dep = depKey ? p5Sel?.models?.[depKey] : null;
+              const wk = p5Sel?.selection?.selected_model_key;
+              const pw = wk ? p5Sel?.models?.[wk] : null;
+              const primary = p5Dep || pw;
+              const labelKey = p5Dep ? depKey : wk;
+              if (!primary) return null;
+              return (
+                <>
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 border border-emerald-200 font-bold">
+                    AUC-ROC ({labelKey}): {Number(primary.nested_cv_roc_auc_mean).toFixed(4)} [{Number(primary.roc_auc_95ci?.[0] ?? 0).toFixed(3)}–{Number(primary.roc_auc_95ci?.[1] ?? 0).toFixed(3)}]
+                  </span>
+                  {pw && wk !== labelKey && (
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant">
+                      1-SE ({wk}): {Number(pw.nested_cv_roc_auc_mean).toFixed(4)}
+                    </span>
+                  )}
+                </>
+              );
+            })()}
             {primaryDisease?.is_synthetic && (
               <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-300 font-bold">
                 SYNTHETIC (§3.4 Pipeline Test Cohort)

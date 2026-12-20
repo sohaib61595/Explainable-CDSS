@@ -6,7 +6,6 @@ training folds without leakage or tuning to chase arbitrary global AUROC cutoffs
 
 from typing import Any, Callable, Dict, Optional, Type
 import numpy as np
-import optuna
 from pydantic import BaseModel, Field
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.neural_network import MLPClassifier
@@ -16,8 +15,6 @@ from xgboost import XGBClassifier
 from catboost import CatBoostClassifier
 
 from src.config import SEED
-
-optuna.logging.set_verbosity(optuna.logging.WARNING)
 
 
 class ModelSpec(BaseModel):
@@ -121,11 +118,15 @@ def tune_spec_inner_cv(
     if not spec.search_space or n_trials <= 1:
         return dict(spec.fixed_params)
 
+    import optuna
+
+    optuna.logging.set_verbosity(optuna.logging.WARNING)
+
     sampler = optuna.samplers.TPESampler(seed=seed)
     study = optuna.create_study(direction="maximize", sampler=sampler)
     inner_cv = StratifiedKFold(n_splits=3, shuffle=True, random_state=seed)
 
-    def objective(trial: optuna.Trial) -> float:
+    def objective(trial: Any) -> float:
         cand_params: Dict[str, Any] = {}
         for pname, pspec in spec.search_space.items():
             ptype, low, high = pspec

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { BarChart3, AlertTriangle, CheckCircle2, Activity, Gauge } from "lucide-react";
-import { fetchModelsInfo } from "../services/api";
+import { BarChart3, AlertTriangle, CheckCircle2, Activity, Gauge, ShieldCheck, Lock } from "lucide-react";
+import { fetchModelsInfo, fetchAuditChain } from "../services/api";
 
 const METRIC_DEFINITIONS = [
   { name: "ROC-AUC", formula: "Rank probability P(score+ > score-)", role: "Discrimination across all thresholds (0.5 random, 1.0 perfect)." },
@@ -17,11 +17,13 @@ const METRIC_DEFINITIONS = [
 
 export default function EvaluationMetrics() {
   const [info, setInfo] = useState(null);
+  const [audit, setAudit] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchModelsInfo().then((data) => {
+    Promise.all([fetchModelsInfo(), fetchAuditChain()]).then(([data, a]) => {
       setInfo(data);
+      setAudit(a);
       setLoading(false);
     });
   }, []);
@@ -228,6 +230,52 @@ export default function EvaluationMetrics() {
               <div className="text-[11px] text-on-surface-variant mt-1">{m.role}</div>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Compact Governance Proxies, Safe-Use & Live SHA-256 Audit Chain */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5">
+          <h3 className="font-bold text-sm text-on-surface mb-2 flex items-center gap-1.5">
+            <ShieldCheck className="w-4 h-4 text-primary" /> Governance Proxies &amp; Regulatory Status
+          </h3>
+          <div className="grid grid-cols-2 gap-2.5 text-xs mb-3">
+            <div className="border border-outline-variant rounded p-2.5 bg-surface-container-low/40">
+              <div className="text-[10px] font-bold text-outline uppercase">ER Proxy (P9 / CI)</div>
+              <div className="font-bold text-primary mt-0.5">
+                {info?.p9_governance_audit?.er_sr_project_proxies?.explainability_rate_proxy ?? 1} / {info?.governance_proxies?.explainability_rate_proxy ?? 0.9659}
+              </div>
+            </div>
+            <div className="border border-outline-variant rounded p-2.5 bg-surface-container-low/40">
+              <div className="text-[10px] font-bold text-outline uppercase">SR Proxy (P9 / CI)</div>
+              <div className="font-bold text-primary mt-0.5">
+                {info?.p9_governance_audit?.er_sr_project_proxies?.security_rate_proxy ?? 1} / {info?.governance_proxies?.security_rate_proxy ?? 1}
+              </div>
+            </div>
+          </div>
+          <p className="text-[11px] text-on-surface-variant leading-relaxed">
+            <strong>Audit &amp; Regulators:</strong> Adapted Schwarz checklist{" "}
+            <strong>{info?.p9_governance_audit?.schwarz_inspired_self_audit?.status_counts?.Addressed ?? 9}/{info?.p9_governance_audit?.schwarz_inspired_self_audit?.total_items ?? 11}</strong> Addressed
+            (verbatim 30-item list TODO-VERIFY). Project-defined ER/SR proxies do not claim verbatim Nazar (2026) constants.
+            Not registered or cleared by <strong>Pakistan DRAP</strong>, <strong>EU AI Act</strong>, or <strong>US FDA</strong>.
+          </p>
+        </div>
+
+        <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5">
+          <h3 className="font-bold text-sm text-on-surface mb-2 flex items-center gap-1.5">
+            <Lock className="w-4 h-4 text-primary" /> Live SHA-256 Audit Chain ({audit?.integrity?.valid ? "VALID" : "CHECK"} · {audit?.integrity?.total_blocks ?? 0} blocks)
+          </h3>
+          <div className="space-y-1 text-[11px] font-mono">
+            {(audit?.entries || []).slice(0, 5).map((e, i) => (
+              <div key={e.entry_id ?? i} className="flex justify-between gap-2 border-b border-outline-variant py-1">
+                <span className="truncate font-sans">{e.entry_id ?? i} · {e.model_id ?? "event"}</span>
+                <span className="text-on-surface-variant shrink-0">{String(e.current_hash ?? "—").slice(0, 14)}...</span>
+              </div>
+            ))}
+          </div>
+          <p className="text-[11px] text-on-surface-variant mt-2">
+            Direct PII (name, CNIC, phone, email, MRN, passport, DOB, address) is stripped before hashing.
+          </p>
         </div>
       </div>
     </div>

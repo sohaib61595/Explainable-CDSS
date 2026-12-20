@@ -1,0 +1,46 @@
+{
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "checks": {
+    "sidebar_has_add_new_patient": true,
+    "sidebar_has_all_patients_directory": true,
+    "sidebar_has_model_care_label": true,
+    "sidebar_has_metrics_governance": true,
+    "sidebar_button_count_is_7": true,
+    "model_care_has_verbatim_s9": false,
+    "model_care_has_do_not_rely": false,
+    "model_care_has_auc_scores": false,
+    "add_new_patient_opens_modal_cross_tab": true,
+    "metrics_gov_has_er_sr": true,
+    "metrics_gov_has_schwarz": true,
+    "metrics_gov_has_audit_chain": true,
+    "metrics_gov_has_auc": true,
+    "risk_xai_has_deployed_auc_pill": true,
+    "risk_xai_has_1se_pill": true,
+    "all_diseases_has_deployed_aucs": true,
+    "all_diseases_has_1se_aucs": true
+  },
+  "health": {
+    "status": "healthy",
+    "service": "Interpretable-CDSS",
+    "version": "2.5-RESEARCH",
+    "cpu_only": true,
+    "models_loaded": [
+      "chronic_kidney_disease",
+      "early_stage_diabetes",
+      "pakistan_heart_failure",
+      "triage_acuity"
+    ]
+  },
+  "sidebar_buttons": [
+    "Add New Patient",
+    "All Patients Directory",
+    "Patient Intake (Step 1)",
+    "Risk & XAI (Step 2)",
+    "All Diseases (Step 3)",
+    "Model & Care Label",
+    "Metrics & Governance"
+  ],
+  "metrics_gov_excerpt": "Evaluation Metrics, Model Fit & Robustness\n\nLive executed metrics read directly from /api/models-info (TRUE_OVERFIT_AUDIT.json, P5, P7, P10). Zero hand-typed estimates.\n\nHonest OOF CV \u00b7 Zero SMOTE\nLEAKAGE CHECK\n0 / 11\nShuffled-label AUCs collapse to 0.47\u20130.55\nUNIT-ERROR GATE\n6 / 6\nmg/dL\u2194\u00b5mol/L & \u00b0C\u2194\u00b0F errors caught\nMCAR 50% GATE FALLBACK\n46.25%\nRows safely blocked when \u22655/9 inputs missing\nCPU BUDGET (P95 < 50 MS)\n5.8\u201319.8 ms\n1,000-patient TreeSHAP + narrative benchmark\nExecuted Out-of-Fold Model Scores & Overfit / Underfit Diagnosis (5-Fold Stratified / Group CV)\nCohort\tModel\tTrain AUC\tCV AUC\tGap\tCV LL (\u00d7Train)\tShuf AUC\tBSS\tECE (eq-f)\tSlope\tDiagnosis\nheart_failure\trf \u2605\t0.9096\t0.7980\t+0.1116\t0.5098 (\u00d71.24)\t0.4679\t0.232\t0.0573\t1.283\tOVERFITTED_OR_HIGH_VARIANCE\nheart_failure\tlgbm\t0.8880\t0.7980\t+0.0901\t0.5046 (\u00d71.19)\t0.5201\t0.241\t0.0486\t1.167\tOVERFITTED_OR_HIGH_VARIANCE\nheart_failure\tlr_l1\t0.8118\t0.7790\t+0.0328\t0.5266 (\u00d71.08)\t0.5013\t0.200\t0.0291\t0.993\tWELL_FITTED\ndiabetes_early\tcatboost \u2605\t"
+}

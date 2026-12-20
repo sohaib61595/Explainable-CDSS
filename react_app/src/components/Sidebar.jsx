@@ -1,28 +1,31 @@
 import React from "react";
 import {
-  FolderOpen,
+  Users,
+  UserPlus,
   ClipboardList,
   Activity,
   LayoutGrid,
-  BarChart3,
-  ShieldCheck,
   Database,
-  AlertTriangle
+  BarChart3
 } from "lucide-react";
 
-export default function Sidebar({ activeView, setActiveView, offlineCount = 3, killSwitchActive = false }) {
+export default function Sidebar({
+  activeView,
+  setActiveView,
+  onAddNewPatient,
+  offlineCount = 3,
+  killSwitchActive = false
+}) {
   const navItems = [
-    { id: "directory", label: "Simulation Directory", icon: FolderOpen },
+    { id: "directory", label: "All Patients Directory", icon: Users },
     { id: "intake", label: "Patient Intake (Step 1)", icon: ClipboardList },
     { id: "risk_summary", label: "Risk & XAI (Step 2)", icon: Activity },
     { id: "all_diseases", label: "All Diseases (Step 3)", icon: LayoutGrid },
   ];
 
   const secondaryItems = [
-    { id: "metrics", label: "Evaluation Metrics", icon: BarChart3 },
-    { id: "governance", label: "Governance & Audit", icon: ShieldCheck },
-    { id: "datasets", label: "Datasets & Models", icon: Database },
-    { id: "usage_notice", label: "Usage Guide & Notice", icon: AlertTriangle },
+    { id: "model_care", label: "Model & Care Label", icon: Database },
+    { id: "metrics_governance", label: "Metrics & Governance", icon: BarChart3 },
   ];
 
   return (
@@ -35,6 +38,15 @@ export default function Sidebar({ activeView, setActiveView, offlineCount = 3, k
         </div>
 
         <nav className="flex flex-col gap-1">
+          {/* Direct Add New Patient Action */}
+          <button
+            onClick={onAddNewPatient}
+            className="flex items-center gap-3 px-3 py-2.5 mb-1 rounded-md text-sm text-left font-bold bg-primary text-white hover:opacity-90 transition-opacity shadow-sm"
+          >
+            <UserPlus className="w-4 h-4 shrink-0" />
+            <span>Add New Patient</span>
+          </button>
+
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeView === item.id;
@@ -57,7 +69,7 @@ export default function Sidebar({ activeView, setActiveView, offlineCount = 3, k
 
           <div className="px-3 mb-2">
             <span className="text-[10px] uppercase tracking-wider text-outline font-bold">
-              Governance, Evidence &amp; Safety
+              Model &amp; Safety
             </span>
           </div>
 
@@ -99,7 +111,7 @@ export default function Sidebar({ activeView, setActiveView, offlineCount = 3, k
           </span>
         </div>
         <p className="text-[11px] text-on-surface-variant leading-relaxed">
-          {offlineCount} simulation records loaded · Privacy redaction &amp; SHA-256 audit enabled (§6 P9).
+          {offlineCount} patients loaded · Privacy redaction &amp; SHA-256 audit enabled (§6 P9).
         </p>
       </div>
     </aside>

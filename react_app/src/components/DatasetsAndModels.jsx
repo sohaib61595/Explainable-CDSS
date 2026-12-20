@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { Database, AlertTriangle, Cpu } from "lucide-react";
+import { Database, AlertTriangle, Cpu, ShieldAlert } from "lucide-react";
 import { fetchModelsInfo } from "../services/api";
+
+const VERBATIM_S9 =
+  "Research prototype for educational and decision-support research purposes. Not a medical device. Not validated for clinical use. It does not diagnose, treat, or replace clinical judgement. Predictions come from models trained on small, non-Pakistani-primary-care datasets (see each module's training population) and may be inaccurate for your patient. Explanations show how the model reached a score, not why the patient is ill.";
 
 const DATASETS_META = [
   {
@@ -79,13 +82,26 @@ export default function DatasetsAndModels() {
   const modelCards = info?.model_cards || {};
   const careLabels = info?.care_labels || {};
   const hw = info?.p12_hardware_profile || {};
+  const qaRows = Array.isArray(info?.true_overfit_audit) ? info.true_overfit_audit : [];
 
   return (
     <div className="space-y-6">
+      <div className="bg-rose-50 border-2 border-rose-300 rounded-lg p-4">
+        <div className="flex items-start gap-2.5">
+          <ShieldAlert className="w-5 h-5 text-rose-700 shrink-0 mt-0.5" />
+          <div>
+            <div className="text-xs font-bold text-rose-900 uppercase tracking-wide">
+              Mandatory Notice — Do Not Rely On This Tool As A Medical Professional
+            </div>
+            <p className="text-xs text-rose-950 mt-1 leading-relaxed">{VERBATIM_S9}</p>
+          </div>
+        </div>
+      </div>
+
       <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5">
         <div className="flex items-center gap-2 text-primary font-bold text-lg">
           <Database className="w-5 h-5" />
-          <span>Datasets, Provenance, Model Cards &amp; AI Care Labels</span>
+          <span>Model &amp; Care Label (Verified AUC-ROC, Datasets &amp; Provenance)</span>
         </div>
         <p className="text-xs text-on-surface-variant mt-1">
           All four predictive modules are trained independently on <strong>disjoint cohorts</strong> (zero patient overlap across datasets — no joint multi-label pooling).
@@ -105,6 +121,8 @@ export default function DatasetsAndModels() {
           const lbl = careLabels[ds.key];
           const p5Entry = p5[ds.key]?.selection || {};
           const winKey = p5Entry.selected_model_key || card?.metrics_with_cis?.selected_1se_model;
+          const p5Win = winKey ? p5[ds.key]?.models?.[winKey] : null;
+          const qaWin = qaRows.find((r) => r.dataset === ds.key && r.is_1se_winner);
           const shaPrefix = card?.data?.data_sha256 ? card.data.data_sha256.slice(0, 16) : null;
           return (
             <div key={ds.key} className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5">
@@ -115,6 +133,16 @@ export default function DatasetsAndModels() {
                   {ds.pakistani && <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">PAKISTAN COHORT</span>}
                   {ds.synthetic && <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-200">SYNTHETIC ONLY</span>}
                   {winKey && <span className="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed">1-SE: {winKey}</span>}
+                  {p5Win && (
+                    <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 border border-emerald-200 font-mono">
+                      1-SE AUC-ROC: {Number(p5Win.nested_cv_roc_auc_mean).toFixed(4)} [{Number(p5Win.roc_auc_95ci?.[0] ?? 0).toFixed(3)}–{Number(p5Win.roc_auc_95ci?.[1] ?? 0).toFixed(3)}]
+                    </span>
+                  )}
+                  {qaWin && (
+                    <span className="px-2 py-0.5 rounded bg-surface-container-low text-on-surface border border-outline-variant font-mono">
+                      5F QA AUC: {Number(qaWin.cv_auc).toFixed(4)}
+                    </span>
+                  )}
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">

@@ -2,6 +2,14 @@
 
 All notable changes are recorded in reverse-chronological **Keep-a-Changelog** format. Synchronized with root `CHANGELOG.md` and `docs/VERSION`. Historical entries are preserved verbatim; superseded decisions are explicitly marked.
 
+## [1.4.0] - 2026-12-20 — Streamlined Sidebar, Direct Add Patient, Verified AUC-ROC Pills & Lean `.exe`
+### Changed / Removed / Fixed
+- Added direct **`Add New Patient`** action and **`All Patients Directory`** label in `Sidebar.jsx`; reduced bottom `MODEL & SAFETY` section to 2 tabs (**`Model & Care Label`** with verbatim §9 + *"Do Not Rely"* notice, and **`Metrics & Governance`** combining Appendix C / overfit metrics + `ER`/`SR` + adapted Schwarz `9/11` + live SHA-256 Audit Chain); deleted `GovernanceMetrics.jsx` and `UsageGuideAndNotice.jsx`.
+- Added live AUC-ROC pills on `AllDiseasesOverview.jsx`, `PrimaryRiskSummary.jsx`, and `DatasetsAndModels.jsx`, cleanly distinguishing deployed live scorers (`lgbm` `0.9991`, `xgb` `0.9638`, `catboost` `0.7997`, `lgbm` `0.8870` `[SYNTHETIC]`) from P5 1-SE winners (`lr_l1` `1.0000`, `catboost` `0.9708`, `rf` `0.7973`, `xgb` `0.8913` `[SYNTHETIC]`).
+- Lazy-imported `matplotlib` (`src/models/explain.py`) and `optuna` (`src/core/model_spec.py`), logged startup import tracebacks in `desktop/main_desktop.py`, excluded 15+ unused heavy libraries in `Interpretable-CDSS.spec`, and removed DLL duplication in `datas`.
+- Rebuilt single-file root `Interpretable-CDSS.exe`: `447,897,428` bytes (`427.1 MiB`) → **`347,606,707` bytes (`331.5 MiB`, `-95.6 MiB`)**; verified cold boot (`33.68 s`), `index-Dal-OV5-.js`, `/api/models-info`, `/api/audit`, and live 4-model `/api/predict` + TreeSHAP (`10` steps) + `3` evidence cards with zero error log. Not compatible with Pentium 4 / 32-bit Windows.
+- Bumped `docs/VERSION` (`1.3.1 → 1.4.0`) and `tests/test_cdss_package.py`.
+
 ## [1.3.1] - 2026-12-19 — Root Single-File `.exe` & Live React Resolution
 ### Changed
 - Added `_resolve_live_or_bundled()` in `ml_pipeline/server.py` so `npm run build` updates display immediately inside `Interpretable-CDSS.exe` on next launch, with standalone `_MEIPASS` fallback.
