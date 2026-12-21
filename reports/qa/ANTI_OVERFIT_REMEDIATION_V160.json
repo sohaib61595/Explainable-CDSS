@@ -1,0 +1,114 @@
+{
+  "retrained_pipelines": {
+    "pakistan_heart_failure": {
+      "estimator": "CatBoostClassifier",
+      "old_params": {
+        "iterations": 120,
+        "depth": 4,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": "default(3)"
+      },
+      "new_params": {
+        "iterations": 140,
+        "depth": 2,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 20,
+        "random_strength": 2.0
+      },
+      "before": {
+        "train_auc": 0.9237,
+        "cv_auc": 0.7899,
+        "auc_gap": 0.1338,
+        "ll_ratio": 1.32,
+        "verdict": "OVERFITTED"
+      },
+      "after": {
+        "train_auc": 0.8545,
+        "cv_auc": 0.8057,
+        "auc_gap": 0.0488,
+        "ll_ratio": 1.09,
+        "shuffled_auc": 0.4738,
+        "verdict": "GAP_CUT_64PCT_BETTER_CV"
+      },
+      "surrogate_fidelity": null
+    },
+    "early_stage_diabetes": {
+      "estimator": "XGBClassifier",
+      "old_params": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "reg_lambda": "default"
+      },
+      "new_params": {
+        "n_estimators": 130,
+        "max_depth": 2,
+        "learning_rate": 0.05,
+        "min_child_weight": 5,
+        "reg_alpha": 0.5,
+        "reg_lambda": 6.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.75
+      },
+      "before": {
+        "train_auc": 0.9996,
+        "cv_auc": 0.9555,
+        "auc_gap": 0.0441,
+        "ll_ratio": 4.03,
+        "verdict": "OVERFITTED"
+      },
+      "after": {
+        "train_auc": 0.9856,
+        "cv_auc": 0.9556,
+        "auc_gap": 0.03,
+        "ll_ratio": 1.44,
+        "shuffled_auc": 0.5368,
+        "verdict": "WELL_FITTED"
+      },
+      "surrogate_fidelity": null
+    },
+    "chronic_kidney_disease": {
+      "action": "UNCHANGED (already AUC gap +0.0005, ECE 0.0063; label circularity inherent to Apollo dataset renal markers)"
+    },
+    "triage_acuity": {
+      "action": "UNCHANGED (already GroupKFold WELL_FITTED: TrAUC 0.9298, CVAUC 0.9005, gap +0.0293, LL x1.09; SYNTHETIC cohort)"
+    }
+  },
+  "hallucination_audit": {
+    "archetype_monotonicity": {
+      "early_stage_diabetes": {
+        "low": 8,
+        "high": 39,
+        "pass": true
+      },
+      "pakistan_heart_failure": {
+        "low": 13,
+        "high": 76,
+        "pass": true
+      },
+      "chronic_kidney_disease": {
+        "low": 11,
+        "high": 100,
+        "pass": true
+      },
+      "triage_acuity": {
+        "low": 29,
+        "high": 97,
+        "pass": true
+      }
+    },
+    "all_monotonic_pass": true,
+    "adversarial_suppression": {
+      "empty": true,
+      "creat_umol_180": true,
+      "temp_celsius_37_2": true,
+      "spo2_150": true,
+      "age_250": true,
+      "kill_switch": true
+    },
+    "all_adversarial_blocked": true,
+    "forbidden_rx_phrases_found": [],
+    "high_risk_shap_steps": 10,
+    "high_risk_evidence_cards": 3
+  }
+}

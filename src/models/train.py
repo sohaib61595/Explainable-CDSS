@@ -123,7 +123,29 @@ def get_model_candidates(task_id: str):
     L1 Candidate Zoo:
       Primary gradient-boosted tree ensembles (LightGBM, XGBoost, CatBoost) +
       RandomForest baseline + lightweight CPU MLPClassifier sanity baseline.
+      v1.6.0 anti-overfitting regularization applied to HF (CatBoost) & Diabetes (XGBoost).
     """
+    xgb_kwargs = (
+        {
+            "n_estimators": 130, "max_depth": 2, "learning_rate": 0.05,
+            "min_child_weight": 5, "reg_alpha": 0.5, "reg_lambda": 6.0,
+            "subsample": 0.8, "colsample_bytree": 0.75,
+            "eval_metric": "logloss", "n_jobs": 1, "verbosity": 0,
+        }
+        if task_id == "early_stage_diabetes"
+        else {
+            "n_estimators": 100, "max_depth": 4, "learning_rate": 0.05,
+            "eval_metric": "logloss", "n_jobs": 1, "verbosity": 0,
+        }
+    )
+    cb_kwargs = (
+        {
+            "iterations": 140, "depth": 2, "learning_rate": 0.05,
+            "l2_leaf_reg": 20, "random_strength": 2.0, "thread_count": 1, "verbose": 0,
+        }
+        if task_id == "pakistan_heart_failure"
+        else {"iterations": 120, "depth": 4, "learning_rate": 0.05, "thread_count": 1, "verbose": 0}
+    )
     return [
         {
             "family": "LightGBM",
@@ -135,13 +157,13 @@ def get_model_candidates(task_id: str):
             "family": "XGBoost",
             "is_primary_tree": True,
             "cls": XGBClassifier,
-            "kwargs": {"n_estimators": 100, "max_depth": 4, "learning_rate": 0.05, "eval_metric": "logloss", "n_jobs": 1, "verbosity": 0},
+            "kwargs": xgb_kwargs,
         },
         {
             "family": "CatBoost",
             "is_primary_tree": True,
             "cls": CatBoostClassifier,
-            "kwargs": {"iterations": 120, "depth": 4, "learning_rate": 0.05, "thread_count": 1, "verbose": 0},
+            "kwargs": cb_kwargs,
         },
         {
             "family": "RandomForest",

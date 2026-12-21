@@ -1,24 +1,35 @@
 import React, { useRef, useState } from "react";
 import { Check, Eye, EyeOff, Lock, AlertTriangle } from "lucide-react";
 import { CarePathLogo, CarePathShieldLogo, NetworkMeshBg } from "./CarePathBrand";
+import { loginClinician } from "../services/api";
 
 export function ClinicianLogin({ onSignIn, onSwitchToAdmin }) {
   const [identifier, setIdentifier] = useState("clinician@carepath.local");
-  const [password, setPassword] = useState("••••••••");
+  const [password, setPassword] = useState("CarePath2026!");
   const [showPw, setShowPw] = useState(false);
   const [remember, setRemember] = useState(true);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const displayName = identifier.includes("@")
-      ? identifier.split("@")[0].replace(/[._-]/g, " ")
-      : identifier.trim() || "Clinician";
-    onSignIn({
-      mode: "clinician",
-      name: displayName.replace(/\b\w/g, (c) => c.toUpperCase()),
-      email: identifier.trim() || "clinician@carepath.local",
-      remember,
-    });
+    setError("");
+    setSubmitting(true);
+    try {
+      const user = await loginClinician(identifier.trim(), password);
+      onSignIn({
+        mode: "clinician",
+        id: user.id,
+        name: user.name,
+        email: user.id,
+        unit: user.unit,
+        remember,
+      });
+    } catch (err) {
+      setError(err.message || "Invalid clinician ID or password.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -114,13 +125,24 @@ export function ClinicianLogin({ onSignIn, onSwitchToAdmin }) {
               <span className="text-outline font-medium">Offline Prototype Mode</span>
             </div>
 
+            {error && (
+              <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 font-medium">
+                {error}
+              </div>
+            )}
+
             <button
               type="submit"
-              className="w-full h-11 rounded-lg bg-primary hover:bg-primary-container text-white text-sm font-semibold transition-colors shadow-sm"
+              disabled={submitting}
+              className="w-full h-11 rounded-lg bg-primary hover:bg-primary-container disabled:opacity-60 text-white text-sm font-semibold transition-colors shadow-sm"
             >
-              Sign In to Clinical Workspace
+              {submitting ? "Verifying…" : "Sign In to Clinical Workspace"}
             </button>
           </form>
+
+          <p className="mt-4 text-center text-[11px] text-outline">
+            Default local demo: <code>clinician@carepath.local</code> / <code>CarePath2026!</code> (manage in Admin Console)
+          </p>
 
           <p className="mt-6 text-center text-xs text-on-surface-variant">
             System administrator?{" "}

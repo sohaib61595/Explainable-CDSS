@@ -1,0 +1,154 @@
+{
+  "pakistan_heart_failure": {
+    "baseline_current": {
+      "train_auc": 0.9237,
+      "cv_auc": 0.7899,
+      "auc_gap": 0.1338,
+      "train_ll": 0.3871,
+      "cv_ll": 0.5109,
+      "ll_ratio": 1.32,
+      "brier": 0.1685,
+      "ece_ef": 0.0705,
+      "shuffled_auc": 0.4793,
+      "verdict": "OVERFITTED"
+    },
+    "reg_medium": {
+      "train_auc": 0.8635,
+      "cv_auc": 0.8008,
+      "auc_gap": 0.0626,
+      "train_ll": 0.4943,
+      "cv_ll": 0.5333,
+      "ll_ratio": 1.08,
+      "brier": 0.1767,
+      "ece_ef": 0.1115,
+      "shuffled_auc": null,
+      "verdict": "MILD_OVERFIT"
+    },
+    "reg_strong": {
+      "train_auc": 0.8386,
+      "cv_auc": 0.8008,
+      "auc_gap": 0.0378,
+      "train_ll": 0.5507,
+      "cv_ll": 0.5676,
+      "ll_ratio": 1.03,
+      "brier": 0.1908,
+      "ece_ef": 0.148,
+      "shuffled_auc": null,
+      "verdict": "WELL_FITTED"
+    },
+    "reg_ultra": {
+      "train_auc": 0.8348,
+      "cv_auc": 0.8055,
+      "auc_gap": 0.0293,
+      "train_ll": 0.5846,
+      "cv_ll": 0.5934,
+      "ll_ratio": 1.02,
+      "brier": 0.2019,
+      "ece_ef": 0.1786,
+      "shuffled_auc": 0.4805,
+      "verdict": "WELL_FITTED"
+    }
+  },
+  "early_stage_diabetes": {
+    "baseline_current": {
+      "train_auc": 0.9996,
+      "cv_auc": 0.9555,
+      "auc_gap": 0.0441,
+      "train_ll": 0.0674,
+      "cv_ll": 0.2718,
+      "ll_ratio": 4.03,
+      "brier": 0.0804,
+      "ece_ef": 0.0293,
+      "shuffled_auc": 0.5203,
+      "verdict": "OVERFITTED"
+    },
+    "reg_medium": {
+      "train_auc": 0.9775,
+      "cv_auc": 0.9509,
+      "auc_gap": 0.0267,
+      "train_ll": 0.2447,
+      "cv_ll": 0.304,
+      "ll_ratio": 1.24,
+      "brier": 0.0919,
+      "ece_ef": 0.0775,
+      "shuffled_auc": null,
+      "verdict": "WELL_FITTED"
+    },
+    "reg_strong": {
+      "train_auc": 0.9657,
+      "cv_auc": 0.9531,
+      "auc_gap": 0.0126,
+      "train_ll": 0.3203,
+      "cv_ll": 0.3426,
+      "ll_ratio": 1.07,
+      "brier": 0.0992,
+      "ece_ef": 0.1187,
+      "shuffled_auc": 0.5428,
+      "verdict": "WELL_FITTED"
+    }
+  },
+  "chronic_kidney_disease": {
+    "baseline_current": {
+      "train_auc": 1.0,
+      "cv_auc": 0.9995,
+      "auc_gap": 0.0005,
+      "train_ll": 0.0104,
+      "cv_ll": 0.0246,
+      "ll_ratio": 2.36,
+      "brier": 0.005,
+      "ece_ef": 0.0063,
+      "shuffled_auc": 0.5485,
+      "verdict": "WELL_FITTED"
+    },
+    "reg_strong": {
+      "train_auc": 0.9985,
+      "cv_auc": 0.9972,
+      "auc_gap": 0.0013,
+      "train_ll": 0.1395,
+      "cv_ll": 0.1502,
+      "ll_ratio": 1.08,
+      "brier": 0.0301,
+      "ece_ef": 0.0831,
+      "shuffled_auc": 0.5632,
+      "verdict": "WELL_FITTED"
+    }
+  },
+  "triage_acuity": {
+    "baseline_current": {
+      "train_auc": 0.9298,
+      "cv_auc": 0.9005,
+      "auc_gap": 0.0293,
+      "train_ll": 0.3912,
+      "cv_ll": 0.426,
+      "ll_ratio": 1.09,
+      "brier": 0.1353,
+      "ece_ef": 0.081,
+      "shuffled_auc": 0.4988,
+      "verdict": "WELL_FITTED"
+    },
+    "reg_medium": {
+      "train_auc": 0.8504,
+      "cv_auc": 0.8308,
+      "auc_gap": 0.0196,
+      "train_ll": 0.5203,
+      "cv_ll": 0.5349,
+      "ll_ratio": 1.03,
+      "brier": 0.1772,
+      "ece_ef": 0.0981,
+      "shuffled_auc": null,
+      "verdict": "WELL_FITTED"
+    },
+    "reg_strong": {
+      "train_auc": 0.8076,
+      "cv_auc": 0.7909,
+      "auc_gap": 0.0167,
+      "train_ll": 0.574,
+      "cv_ll": 0.5832,
+      "ll_ratio": 1.02,
+      "brier": 0.1978,
+      "ece_ef": 0.1137,
+      "shuffled_auc": 0.5068,
+      "verdict": "WELL_FITTED"
+    }
+  }
+}

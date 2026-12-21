@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.6.0] - 2026-12-21 (Admin Clinician Auth, Patient Analytics, Clean Clinician Sidebar, Button Audit & Anti-Overfit Remediation)
+- **Admin Clinician Account Management (`ml_pipeline/local_store.py`, `ml_pipeline/server.py`, `AdminClinicians.jsx`, `AuthPortals.jsx`):**
+  - Added salted stdlib `scrypt` (`n=2**14, r=8, p=1`) credential persistence in gitignored `data/interim/clinicians_store.json` (persistent beside `sys.executable` when frozen).
+  - Endpoints: `GET /api/clinicians` (hashes/salts stripped), `POST /api/clinicians`, `DELETE /api/clinicians/{id}`, `POST /api/auth/clinician-login` (constant-time `hmac.compare_digest`, returns `401` on bad credentials or removed accounts).
+  - Seeded default local demo clinician (`clinician@carepath.local` / `CarePath2026!`); Admin can add new IDs/passwords or remove any clinician with inline confirmation, immediately revoking sign-in access.
+- **Admin All Patients & Live Patient Analytics (`AdminPatientsAnalytics.jsx`, `ml_pipeline/local_store.py`, `ml_pipeline/server.py`):**
+  - Persistent shared patient store (`data/interim/patients_store.json`, seeded with 3 illustrative simulation presets) synced across Clinician & Admin (`GET/POST /api/patients`, `DELETE /api/patients/{id}`, `GET /api/patients/analytics`, `POST /api/patients/batch-evaluate`).
+  - Live analytics computed across all patients: Demographics (Sex & Units), Symptom Prevalence, 9 Clinical Threshold Flags, **all 17 numeric feature statistics** (`mean`, `min`, `max`, `n`), **Live Batch Risk Distribution** across all 4 conditions (`High/Mod/Low`), searchable patient table, full-feature `Inspect` modal, `Delete`, and **de-identified CSV export**.
+- **Sidebar Cleanup & Zero Dead Buttons Audit (`Sidebar.jsx`, `Header.jsx`, `AdminConsole.jsx`, `App.jsx`):**
+  - **Removed** `Model & Care Label`, `Metrics & Governance`, and the `MODEL & SAFETY` divider from the **Clinician** sidebar (restricted strictly to **Admin Console**).
+  - Automated `<button>` scan found only 1 unhooked button (`Header.jsx` notification bell) — wired to a live **System Alerts** popover (`Kill-Switch` status + Admin Audit Logs shortcut). **0 dead buttons** remain across all 16 React components.
+- **Anti-Overfitting Remediation & Hallucination Re-Audit (`reports/qa/ANTI_OVERFIT_REMEDIATION_V160.json`, `src/models/train.py`):**
+  - **`pakistan_heart_failure` (`CatBoostClassifier`):** Retrained with `depth=2, iterations=140, lr=0.05, l2_leaf_reg=20, random_strength=2.0` → Train AUC `0.9237 → 0.8545`, **CV AUC `0.7899 → 0.8057` (`+0.0158`)**, **AUC gap `0.1338 → 0.0488` (`−64%`)**, LL ratio **`×1.32 → ×1.09`**, shuffled-label AUC `0.4738`.
+  - **`early_stage_diabetes` (`XGBClassifier`, `GroupKFold`):** Retrained with `max_depth=2, n_estimators=130, lr=0.05, min_child_weight=5, reg_alpha=0.5, reg_lambda=6.0, subsample=0.8, colsample_bytree=0.75` → Train AUC `0.9996 → 0.9856`, CV AUC `0.9555 → 0.9556`, **AUC gap `0.0441 → 0.0300`**, **LL ratio `×4.03 → ×1.44` (`WELL_FITTED`)**, shuffled-label AUC `0.5368`.
+  - **`chronic_kidney_disease` (`LightGBM`):** Kept unchanged (AUC gap `+0.0005`, `ECE 0.0063`; label circularity inherent to Apollo renal markers). **`triage_acuity [SYNTHETIC]` (`LightGBM`, `GroupKFold`):** Kept unchanged (already `WELL_FITTED`: `TrAUC 0.9298`, `CV AUC 0.9005`, gap `+0.0293`, LL `×1.09`).
+  - **Hallucination re-audit:** Archetype monotonicity **`4/4` PASS** (`diabetes 8%→39%` @10% prev, `HF 13%→76%`, `CKD 11%→100%`, `ED [SYN] 29%→97%`), adversarial/unit-error suppression **`6/6` blocked**, forbidden Rx phrases **`0`**, `10` TreeSHAP steps, `3` evidence cards.
+- **Verified Live & Preserved `dist/` EXE:**
+  - Headless Chrome + auth QA (`reports/qa/LIVE_UI_V160_RESULTS.json`, `reports/qa/screenshots/v160_*.png`): **`8/8` pass**, `0` console/page/network errors.
+  - Rebuilt **`dist/Interpretable-CDSS.exe`** (`350,466,675` bytes / **`334.23 MiB`**), mirrored to root (`dist/` kept intact); cold-boot smoke test healthy in **`37.55 s`**, serves `index-Dwu9ot2C.js`, `scrypt` login `200`/`401`, `17`-feature analytics, batch scored Preset A (`DM 97%`, `HF 33%`, `CKD 100%`, `ED 47%`), `error_log_exists: false`.
+
 ## [1.5.0] - 2026-12-21 (CarePath CDSS Dual-Theme UI Redesign & Preserved `dist/` EXE)
 - **Dual-Theme `CarePath CDSS` Redesign (`react_app/src/`):**
   - Updated palette, elevation, and SVG branding (`tailwind.config.js`, `index.css`, `index.html`, `CarePathBrand.jsx` — inline medical cross+ECG logo, shield+cross Admin logo, and geometric network-mesh SVG overlays working 100% offline).

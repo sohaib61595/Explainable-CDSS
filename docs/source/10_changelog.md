@@ -2,6 +2,14 @@
 
 All notable changes are recorded in reverse-chronological **Keep-a-Changelog** format. Synchronized with root `CHANGELOG.md` and `docs/VERSION`. Historical entries are preserved verbatim; superseded decisions are explicitly marked.
 
+## [1.6.0] - 2026-12-21 — Admin Clinician Auth, Patient Analytics, Clean Clinician Sidebar & Anti-Overfit Remediation
+### Added / Changed / Fixed
+- Added salted-`scrypt` clinician account CRUD (`ml_pipeline/local_store.py`, `AdminClinicians.jsx`, `/api/clinicians`, `/api/auth/clinician-login`) + persistent shared patient registry, 17-feature cohort analytics, live batch scoring, feature inspector modal, and de-identified CSV export (`AdminPatientsAnalytics.jsx`, `/api/patients*`).
+- Removed `Model & Care Label` and `Metrics & Governance` from the Clinician sidebar (Admin Console only) and wired the `Header.jsx` Alerts bell popover (`0` dead buttons across all 16 components).
+- Retrained regularized `models/*_pipeline.joblib` + `src/models/train.py` defaults (`ANTI_OVERFIT_REMEDIATION_V160.json`): `heart_failure` CatBoost gap **`+0.1338 → +0.0488` (`−64%`)**, CV AUC **`0.7899 → 0.8057`**, LL `×1.32 → ×1.09`; `diabetes_early` XGBoost (`GroupKFold`) LL **`×4.03 → ×1.44` (`WELL_FITTED`)**, gap **`+0.0441 → +0.0300`**. Hallucination audit: monotonicity `4/4`, adversarial suppression `6/6`, Rx phrases `0`.
+- Verified `8/8` headless Chrome + auth checks (`0` errors; `reports/qa/LIVE_UI_V160_RESULTS.json`) and cold-booted **`dist/Interpretable-CDSS.exe`** (`350,466,675` bytes / **`334.23 MiB`**, `37.55 s`, `dist/` preserved).
+- Bumped `docs/VERSION` (`1.5.0 → 1.6.0`) and `tests/test_cdss_package.py`.
+
 ## [1.5.0] - 2026-12-21 — CarePath CDSS Dual-Theme UI Redesign & Preserved `dist/` EXE
 ### Added / Changed
 - Redesigned React UI in dual-theme **CarePath CDSS** aesthetic (offline inline SVG medical-cross/shield logos + network mesh overlays): emerald-teal `ClinicianLogin` & `ClinicianDashboard`, navy-slate `AdminLogin` (6-box demo code, explicitly labeled local prototype session selector — not production IAM) & `AdminConsole` (live KPIs, Train/CV/Shuffled grouped bar chart from `shuffled_label_auc`, Governance bars, Audit table), `AuditLogsView`, `SystemHealthView`, full-height `Sidebar`, and sleek `left-64` `Header`.

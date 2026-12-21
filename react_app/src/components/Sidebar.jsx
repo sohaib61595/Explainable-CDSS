@@ -36,13 +36,10 @@ export default function Sidebar({
     { id: "all_diseases", label: "All Diseases (Step 3)", icon: LayoutGrid },
   ];
 
-  const clinicianSafety = [
-    { id: "model_care", label: "Model & Care Label", icon: Database },
-    { id: "metrics_governance", label: "Metrics & Governance", icon: BarChart3 },
-  ];
-
   const adminNav = [
     { id: "admin_overview", label: "Overview", icon: Home },
+    { id: "admin_clinicians", label: "Clinicians", icon: UserPlus },
+    { id: "admin_patients", label: "Patients & Analytics", icon: Users },
     { id: "model_care", label: "AI Models & Care Label", icon: Database },
     { id: "metrics_governance", label: "Metrics & Audits", icon: BarChart3 },
     { id: "admin_audit", label: "Audit Logs", icon: FileText },
@@ -112,20 +109,7 @@ export default function Sidebar({
         )}
 
         <nav className="flex flex-col gap-1">
-          {isAdmin ? (
-            adminNav.map(renderItem)
-          ) : (
-            <>
-              {clinicianMain.map(renderItem)}
-              <div className="my-3 border-t border-white/15" />
-              <div className="px-3.5 mb-1">
-                <span className="text-[10px] uppercase tracking-widest text-white/55 font-bold">
-                  Model &amp; Safety
-                </span>
-              </div>
-              {clinicianSafety.map(renderItem)}
-            </>
-          )}
+          {isAdmin ? adminNav.map(renderItem) : clinicianMain.map(renderItem)}
         </nav>
       </div>
 

@@ -32,6 +32,7 @@ if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
 import ml_pipeline.cdss_engine as cdss_engine
+import ml_pipeline.local_store as local_store
 from ml_pipeline.cdss_engine import predict_patient, PIPELINES
 from src.adapters.registry import load_all_adapters, get_combined_ui_form_metadata
 from src.audit.hash_chain import AuditChain
@@ -204,6 +205,134 @@ def get_audit_chain():
         "integrity": integrity,
         "entries": entries[-50:][::-1],  # newest first, max 50
     }
+
+
+class ClinicianCreate(BaseModel):
+    id: str
+    name: str
+    unit: Optional[str] = "Primary Care Unit"
+    password: str
+
+
+class ClinicianLoginRequest(BaseModel):
+    id: str
+    password: str
+
+
+@app.get("/api/clinicians")
+def get_clinicians():
+    return {"clinicians": local_store.list_clinicians()}
+
+
+@app.post("/api/clinicians")
+def create_clinician(payload: ClinicianCreate):
+    try:
+        created = local_store.add_clinician(
+            payload.id, payload.name, payload.unit or "Primary Care Unit", payload.password
+        )
+        return {"success": True, "clinician": created}
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.delete("/api/clinicians/{clinician_id:path}")
+def delete_clinician(clinician_id: str):
+    try:
+        res = local_store.remove_clinician(clinician_id)
+        return {"success": True, **res}
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.post("/api/auth/clinician-login")
+def clinician_login(payload: ClinicianLoginRequest):
+    user = local_store.authenticate_clinician(payload.id, payload.password)
+    if not user:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid clinician ID or password (or account was removed by Admin).",
+        )
+    return {"success": True, "user": user}
+
+
+@app.get("/api/patients")
+def get_patients():
+    return {"patients": local_store.list_patients()}
+
+
+@app.get("/api/patients/analytics")
+def get_patients_analytics():
+    patients = local_store.list_patients()
+    return local_store.compute_patient_analytics(patients)
+
+
+@app.post("/api/patients/batch-evaluate")
+def batch_evaluate_patients():
+    patients = local_store.list_patients()
+    results = []
+    disease_totals: dict = {}
+    high_risk_count = 0
+    for p in patients:
+        try:
+            pred = predict_patient(dict(p))
+            prim = pred.get("primary_disease") or {}
+            if not pred.get("safe_fallback_active") and (prim.get("prob") or 0) >= 70:
+                high_risk_count += 1
+            for d in pred.get("diseases", []):
+                did = d.get("id")
+                disease_totals.setdefault(did, {"name": d.get("name"), "probs": [], "is_synthetic": bool(d.get("is_synthetic"))})
+                disease_totals[did]["probs"].append(d.get("prob", 0))
+            results.append({
+                "id": p.get("id"),
+                "name": p.get("name"),
+                "primary_disease": prim.get("name"),
+                "primary_prob": prim.get("prob"),
+                "safe_fallback_active": bool(pred.get("safe_fallback_active")),
+                "diseases": {d["id"]: d["prob"] for d in pred.get("diseases", [])},
+            })
+        except Exception as exc:
+            results.append({"id": p.get("id"), "name": p.get("name"), "error": str(exc)})
+    summary = [
+        {
+            "id": k,
+            "name": v["name"],
+            "is_synthetic": v["is_synthetic"],
+            "mean_prob": round(sum(v["probs"]) / len(v["probs"]), 1) if v["probs"] else 0,
+            "high_ge_70": sum(1 for x in v["probs"] if x >= 70),
+            "mod_40_69": sum(1 for x in v["probs"] if 40 <= x < 70),
+            "low_lt_40": sum(1 for x in v["probs"] if x < 40),
+        }
+        for k, v in disease_totals.items()
+    ]
+    return {
+        "total_evaluated": len(results),
+        "high_risk_patients": high_risk_count,
+        "disease_summary": summary,
+        "per_patient": results,
+    }
+
+
+@app.post("/api/patients")
+def save_patient(patient: PatientData):
+    try:
+        data = (
+            patient.model_dump(exclude_none=True)
+            if hasattr(patient, "model_dump")
+            else patient.dict(exclude_none=True)
+        )
+        saved = local_store.upsert_patient(data)
+        return {"success": True, "patient": saved}
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.delete("/api/patients/{patient_id}")
+def delete_patient_endpoint(patient_id: str):
+    try:
+        res = local_store.delete_patient(patient_id)
+        return {"success": True, **res}
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
 
 
 @app.post("/api/predict")

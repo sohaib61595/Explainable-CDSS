@@ -306,6 +306,97 @@ export async function fetchAuditChain() {
   return null;
 }
 
+export async function fetchClinicians() {
+  const res = await fetch(`${getApiBase()}/api/clinicians`);
+  if (!res.ok) throw new Error("Failed to load clinicians");
+  const data = await res.json();
+  return data.clinicians || [];
+}
+
+export async function addClinician(payload) {
+  const res = await fetch(`${getApiBase()}/api/clinicians`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.detail || "Could not add clinician");
+  return data.clinician;
+}
+
+export async function removeClinician(id) {
+  const res = await fetch(`${getApiBase()}/api/clinicians/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.detail || "Could not remove clinician");
+  return data;
+}
+
+export async function loginClinician(id, password) {
+  const res = await fetch(`${getApiBase()}/api/auth/clinician-login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id, password }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.detail || "Invalid clinician ID or password");
+  return data.user;
+}
+
+export async function fetchPatients() {
+  try {
+    const res = await fetch(`${getApiBase()}/api/patients`);
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.patients)) return data.patients;
+    }
+  } catch (err) {
+    console.warn("Failed to load /api/patients; using local presets:", err);
+  }
+  return INITIAL_PATIENTS;
+}
+
+export async function savePatient(patient) {
+  try {
+    const res = await fetch(`${getApiBase()}/api/patients`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(patient),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      return data.patient || patient;
+    }
+  } catch (err) {
+    console.warn("Failed to persist patient:", err);
+  }
+  return patient;
+}
+
+export async function deletePatient(id) {
+  const res = await fetch(`${getApiBase()}/api/patients/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.detail || "Could not delete patient");
+  return data;
+}
+
+export async function fetchPatientAnalytics() {
+  const res = await fetch(`${getApiBase()}/api/patients/analytics`);
+  if (!res.ok) throw new Error("Failed to load patient analytics");
+  return await res.json();
+}
+
+export async function runBatchEvaluatePatients() {
+  const res = await fetch(`${getApiBase()}/api/patients/batch-evaluate`, {
+    method: "POST",
+  });
+  if (!res.ok) throw new Error("Batch evaluation failed");
+  return await res.json();
+}
+
 export function downloadFhirReport(patient, predictions) {
   // Privacy by design (§6 P10): omit direct personal phone/CNIC identifiers in research export
   const bundle = {

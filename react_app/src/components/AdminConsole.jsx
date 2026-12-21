@@ -47,21 +47,25 @@ export default function AdminConsole({ patientsCount = 0, onNavigate }) {
       label: "Loaded ML Models",
       value: health?.models_loaded?.length ?? 4,
       icon: Cpu,
+      target: "model_care",
     },
     {
       label: "Patients in Queue",
       value: patientsCount,
       icon: Users,
+      target: "admin_patients",
     },
     {
       label: "Audit Chain Blocks",
       value: audit?.integrity?.total_blocks ?? 0,
       icon: ShieldCheck,
+      target: "admin_audit",
     },
     {
       label: "CPU p95 Latency",
       value: "5.8–19.8 ms",
       icon: Clock,
+      target: "admin_health",
     },
   ];
 
@@ -79,9 +83,11 @@ export default function AdminConsole({ patientsCount = 0, onNavigate }) {
         {kpis.map((k) => {
           const Icon = k.icon;
           return (
-            <div
+            <button
               key={k.label}
-              className="cdss-card p-5 flex items-start justify-between hover:shadow-card-hover transition-shadow"
+              type="button"
+              onClick={() => onNavigate?.(k.target)}
+              className="cdss-card p-5 flex items-start justify-between text-left hover:shadow-card-hover hover:border-navy/40 transition-all"
             >
               <div>
                 <div className="text-xs font-medium text-on-surface-variant">{k.label}</div>
@@ -92,7 +98,7 @@ export default function AdminConsole({ patientsCount = 0, onNavigate }) {
               <div className="w-9 h-9 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center text-navy/70">
                 <Icon className="w-4 h-4" />
               </div>
-            </div>
+            </button>
           );
         })}
       </div>

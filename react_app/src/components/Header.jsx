@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   AlertTriangle,
   Search,
@@ -7,6 +7,7 @@ import {
   Power,
   ShieldAlert,
   Stethoscope,
+  CheckCircle2,
 } from "lucide-react";
 
 export default function Header({
@@ -22,7 +23,9 @@ export default function Header({
   killSwitchActive,
   setKillSwitchActive,
   offlineCount = 0,
+  onOpenAuditLogs,
 }) {
+  const [bellOpen, setBellOpen] = useState(false);
   const isAdmin = mode === "admin";
   const displayName = sessionUser?.name || (isAdmin ? "Admin" : "Dr. Clinician");
 
@@ -142,16 +145,65 @@ export default function Header({
             </button>
           </div>
 
-          <button
-            type="button"
-            title={killSwitchActive ? "Kill-switch fallback active" : "Compliance status normal"}
-            className="relative w-8 h-8 rounded-lg border border-outline-variant bg-white flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low"
-          >
-            <Bell className="w-4 h-4" />
-            {killSwitchActive && (
-              <span className="w-2 h-2 rounded-full bg-rose-500 absolute top-1.5 right-1.5" />
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setBellOpen((v) => !v)}
+              aria-label="System status alerts"
+              title="View live safety & system alerts"
+              className="relative w-8 h-8 rounded-lg border border-outline-variant bg-white flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low"
+            >
+              <Bell className="w-4 h-4" />
+              {killSwitchActive && (
+                <span className="w-2 h-2 rounded-full bg-rose-500 absolute top-1.5 right-1.5" />
+              )}
+            </button>
+            {bellOpen && (
+              <div className="absolute right-0 mt-2 w-72 bg-white rounded-xl border border-outline-variant shadow-lg p-3.5 z-50 text-xs space-y-2.5">
+                <div className="font-bold text-on-surface flex items-center justify-between">
+                  <span>System Alerts</span>
+                  <button
+                    type="button"
+                    onClick={() => setBellOpen(false)}
+                    className="text-[11px] text-outline hover:text-on-surface"
+                  >
+                    Close
+                  </button>
+                </div>
+                <div className={`p-2.5 rounded-lg border flex items-start gap-2 ${
+                  killSwitchActive ? "bg-rose-50 border-rose-200 text-rose-900" : "bg-[#DDF5EE] border-emerald-200 text-[#0E6254]"
+                }`}>
+                  {killSwitchActive ? (
+                    <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
+                  ) : (
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                  )}
+                  <div>
+                    <div className="font-bold">
+                      {killSwitchActive ? "Kill-Switch Active" : "All 4 Models Ready"}
+                    </div>
+                    <div className="text-[11px] opacity-90">
+                      {killSwitchActive
+                        ? "ML scores suppressed; rely on bedside vitals."
+                        : `Offline CPU engine online · ${offlineCount} patient records.`}
+                    </div>
+                  </div>
+                </div>
+                {isAdmin && onOpenAuditLogs && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBellOpen(false);
+                      onOpenAuditLogs();
+                    }}
+                    className="w-full cdss-btn-navy h-8 text-[11px]"
+                  >
+                    Open SHA-256 Audit Logs
+                  </button>
+                )}
+              </div>
             )}
-          </button>
+          </div>
 
           <div className="inline-flex items-center gap-2 h-8 px-3 rounded-lg border border-outline-variant bg-white text-xs font-semibold text-on-surface">
             <UserRound className={`w-3.5 h-3.5 ${isAdmin ? "text-navy" : "text-primary"}`} />

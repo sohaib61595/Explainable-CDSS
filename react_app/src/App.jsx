@@ -4,6 +4,8 @@ import Sidebar from "./components/Sidebar";
 import { ClinicianLogin, AdminLogin } from "./components/AuthPortals";
 import ClinicianDashboard from "./components/ClinicianDashboard";
 import AdminConsole from "./components/AdminConsole";
+import AdminClinicians from "./components/AdminClinicians";
+import AdminPatientsAnalytics from "./components/AdminPatientsAnalytics";
 import AuditLogsView from "./components/AuditLogsView";
 import SystemHealthView from "./components/SystemHealthView";
 import PatientDirectory from "./components/PatientDirectory";
@@ -12,7 +14,13 @@ import PrimaryRiskSummary from "./components/PrimaryRiskSummary";
 import AllDiseasesOverview from "./components/AllDiseasesOverview";
 import EvaluationMetrics from "./components/EvaluationMetrics";
 import DatasetsAndModels from "./components/DatasetsAndModels";
-import { INITIAL_PATIENTS, predictCDSS, exportFHIRBundle } from "./services/api";
+import {
+  INITIAL_PATIENTS,
+  fetchPatients,
+  savePatient,
+  predictCDSS,
+  exportFHIRBundle,
+} from "./services/api";
 
 const SESSION_KEY = "carepath_cdss_session_v1";
 
@@ -44,6 +52,20 @@ export default function App() {
   const [killSwitchActive, setKillSwitchActive] = useState(false);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
   const [headerSearch, setHeaderSearch] = useState("");
+
+  const refreshPatients = async () => {
+    const list = await fetchPatients();
+    setPatients(list);
+    setSelectedPatient((cur) => {
+      if (!list.length) return null;
+      const found = cur && list.find((p) => p.id === cur.id);
+      return found || list[0];
+    });
+  };
+
+  useEffect(() => {
+    refreshPatients();
+  }, []);
 
   useEffect(() => {
     if (selectedPatient) {
@@ -109,6 +131,7 @@ export default function App() {
   const handleUpdatePatient = (updated) => {
     setSelectedPatient(updated);
     setPatients((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+    savePatient(updated);
   };
 
   const handleAddNewPatient = () => {
@@ -119,6 +142,7 @@ export default function App() {
   const handleRegisterPatient = (newPatient) => {
     setPatients((prev) => [newPatient, ...prev]);
     setSelectedPatient(newPatient);
+    savePatient(newPatient);
     setActiveView("intake");
   };
 
@@ -202,6 +226,7 @@ export default function App() {
         killSwitchActive={killSwitchActive}
         setKillSwitchActive={setKillSwitchActive}
         offlineCount={patients.length}
+        onOpenAuditLogs={() => setActiveView("admin_audit")}
       />
 
       <div className="pl-64 pt-[92px] cdss-main-shell">
@@ -268,13 +293,22 @@ export default function App() {
               <AdminConsole patientsCount={patients.length} onNavigate={setActiveView} />
             )}
 
+            {mode === "admin" && activeView === "admin_clinicians" && <AdminClinicians />}
+
+            {mode === "admin" && activeView === "admin_patients" && (
+              <AdminPatientsAnalytics
+                patients={patients}
+                onPatientsChanged={refreshPatients}
+              />
+            )}
+
             {activeView === "admin_audit" && <AuditLogsView />}
 
             {activeView === "admin_health" && <SystemHealthView />}
 
-            {activeView === "model_care" && <DatasetsAndModels />}
+            {mode === "admin" && activeView === "model_care" && <DatasetsAndModels />}
 
-            {activeView === "metrics_governance" && <EvaluationMetrics />}
+            {mode === "admin" && activeView === "metrics_governance" && <EvaluationMetrics />}
           </div>
         </main>
       </div>

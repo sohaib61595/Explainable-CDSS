@@ -1,0 +1,27 @@
+{
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "checks": {
+    "clinician_sidebar_removed_admin_items": true,
+    "clinician_sidebar_has_core_items": true,
+    "bell_alerts_popover_works": true,
+    "admin_added_clinician_in_ui": true,
+    "new_clinician_auth_accepts_valid": true,
+    "new_clinician_auth_rejects_wrong": true,
+    "removed_clinician_blocked_401": true,
+    "admin_patients_analytics_complete": true
+  },
+  "health": {
+    "status": "healthy",
+    "service": "Interpretable-CDSS",
+    "version": "2.5-RESEARCH",
+    "cpu_only": true,
+    "models_loaded": [
+      "chronic_kidney_disease",
+      "early_stage_diabetes",
+      "pakistan_heart_failure",
+      "triage_acuity"
+    ]
+  }
+}
