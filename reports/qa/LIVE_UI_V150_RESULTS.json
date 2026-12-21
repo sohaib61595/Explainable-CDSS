@@ -1,0 +1,26 @@
+{
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "checks": {
+    "clinician_login_visible": true,
+    "admin_login_visible": true,
+    "admin_console_loaded": true,
+    "clinician_dashboard_loaded": true,
+    "risk_xai_loaded": true,
+    "all_diseases_loaded": true,
+    "sign_out_works": true
+  },
+  "health": {
+    "status": "healthy",
+    "service": "Interpretable-CDSS",
+    "version": "2.5-RESEARCH",
+    "cpu_only": true,
+    "models_loaded": [
+      "chronic_kidney_disease",
+      "early_stage_diabetes",
+      "pakistan_heart_failure",
+      "triage_acuity"
+    ]
+  }
+}

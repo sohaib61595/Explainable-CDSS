@@ -2,6 +2,14 @@
 
 All notable changes are recorded in reverse-chronological **Keep-a-Changelog** format. Synchronized with root `CHANGELOG.md` and `docs/VERSION`. Historical entries are preserved verbatim; superseded decisions are explicitly marked.
 
+## [1.5.0] - 2026-12-21 — CarePath CDSS Dual-Theme UI Redesign & Preserved `dist/` EXE
+### Added / Changed
+- Redesigned React UI in dual-theme **CarePath CDSS** aesthetic (offline inline SVG medical-cross/shield logos + network mesh overlays): emerald-teal `ClinicianLogin` & `ClinicianDashboard`, navy-slate `AdminLogin` (6-box demo code, explicitly labeled local prototype session selector — not production IAM) & `AdminConsole` (live KPIs, Train/CV/Shuffled grouped bar chart from `shuffled_label_auc`, Governance bars, Audit table), `AuditLogsView`, `SystemHealthView`, full-height `Sidebar`, and sleek `left-64` `Header`.
+- Zero fabricated clinical prescriptions, drug-interaction alerts, or fake user counts; all metrics, probabilities, TreeSHAP drivers, evidence cards (`Pending clinician review`), and audit logs come live from FastAPI.
+- Verified `7/7` headless Chrome checks (`0` console/page/network errors; screenshots `reports/qa/screenshots/v150_*.png`).
+- Rebuilt **`dist/Interpretable-CDSS.exe`** (`349,635,458` bytes / **`333.44 MiB`**), mirrored at root `Interpretable-CDSS.exe`, and **kept `dist/` intact**; true cold-boot smoke test passed (`52.76 s`, serves `index-DXvXFbKE.js`, all 4 models + `10` TreeSHAP steps + `3` evidence cards, `error_log_exists: false`).
+- Updated `desktop/main_desktop.py` title, `docs/VERSION` (`1.4.0 → 1.5.0`), and `tests/test_cdss_package.py`.
+
 ## [1.4.0] - 2026-12-20 — Streamlined Sidebar, Direct Add Patient, Verified AUC-ROC Pills & Lean `.exe`
 ### Changed / Removed / Fixed
 - Added direct **`Add New Patient`** action and **`All Patients Directory`** label in `Sidebar.jsx`; reduced bottom `MODEL & SAFETY` section to 2 tabs (**`Model & Care Label`** with verbatim §9 + *"Do Not Rely"* notice, and **`Metrics & Governance`** combining Appendix C / overfit metrics + `ER`/`SR` + adapted Schwarz `9/11` + live SHA-256 Audit Chain); deleted `GovernanceMetrics.jsx` and `UsageGuideAndNotice.jsx`.

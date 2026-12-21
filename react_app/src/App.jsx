@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from "react";
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
+import { ClinicianLogin, AdminLogin } from "./components/AuthPortals";
+import ClinicianDashboard from "./components/ClinicianDashboard";
+import AdminConsole from "./components/AdminConsole";
+import AuditLogsView from "./components/AuditLogsView";
+import SystemHealthView from "./components/SystemHealthView";
 import PatientDirectory from "./components/PatientDirectory";
 import PatientIntake from "./components/PatientIntake";
 import PrimaryRiskSummary from "./components/PrimaryRiskSummary";
@@ -9,8 +14,28 @@ import EvaluationMetrics from "./components/EvaluationMetrics";
 import DatasetsAndModels from "./components/DatasetsAndModels";
 import { INITIAL_PATIENTS, predictCDSS, exportFHIRBundle } from "./services/api";
 
+const SESSION_KEY = "carepath_cdss_session_v1";
+
+function loadSavedSession() {
+  try {
+    const raw = window.localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && (parsed.mode === "clinician" || parsed.mode === "admin")) {
+      return parsed;
+    }
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+  return null;
+}
+
 export default function App() {
-  const [activeView, setActiveView] = useState("directory");
+  const [session, setSession] = useState(() => loadSavedSession());
+  const [authScreen, setAuthScreen] = useState("clinician_login"); // "clinician_login" | "admin_login"
+  const [activeView, setActiveView] = useState(() =>
+    loadSavedSession()?.mode === "admin" ? "admin_overview" : "dashboard"
+  );
   const [patients, setPatients] = useState(INITIAL_PATIENTS);
   const [selectedPatient, setSelectedPatient] = useState(INITIAL_PATIENTS[0]);
   const [prediction, setPrediction] = useState(null);
@@ -18,8 +43,8 @@ export default function App() {
   const [viewerRole, setViewerRole] = useState("clinician");
   const [killSwitchActive, setKillSwitchActive] = useState(false);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
+  const [headerSearch, setHeaderSearch] = useState("");
 
-  // Re-evaluate automatically when selectedPatient, viewerRole, or killSwitchActive changes
   useEffect(() => {
     if (selectedPatient) {
       predictCDSS(selectedPatient, viewerRole, killSwitchActive).then((res) => {
@@ -27,6 +52,55 @@ export default function App() {
       });
     }
   }, [selectedPatient, viewerRole, killSwitchActive]);
+
+  const handleSignIn = (userObj) => {
+    setSession(userObj);
+    if (userObj.remember) {
+      try {
+        window.localStorage.setItem(SESSION_KEY, JSON.stringify(userObj));
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    setActiveView(userObj.mode === "admin" ? "admin_overview" : "dashboard");
+  };
+
+  const handleSignOut = () => {
+    const nextAuth = session?.mode === "admin" ? "admin_login" : "clinician_login";
+    setSession(null);
+    try {
+      window.localStorage.removeItem(SESSION_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    setAuthScreen(nextAuth);
+  };
+
+  const handleSwitchMode = () => {
+    if (!session) return;
+    if (session.mode === "clinician") {
+      setAuthScreen("admin_login");
+      setSession(null);
+      try {
+        window.localStorage.removeItem(SESSION_KEY);
+      } catch {
+        // Ignore
+      }
+    } else {
+      const next = {
+        ...session,
+        mode: "clinician",
+        name: !session.name || session.name.toLowerCase() === "admin" ? "Dr. Clinician" : session.name,
+      };
+      setSession(next);
+      setActiveView("dashboard");
+      try {
+        window.localStorage.setItem(SESSION_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore
+      }
+    }
+  };
 
   const handleSelectPatient = (patient) => {
     setSelectedPatient(patient);
@@ -58,7 +132,7 @@ export default function App() {
       statusBadge: res?.safe_fallback_active
         ? "Safe Fallback Active"
         : "CDSS Evaluation Completed",
-      statusType: res?.safe_fallback_active ? "error" : "success"
+      statusType: res?.safe_fallback_active ? "error" : "success",
     });
 
     setActiveView("risk_summary");
@@ -70,31 +144,83 @@ export default function App() {
     }
   };
 
+  const handleSearchSubmit = (q) => {
+    if (!q.trim()) return;
+    const match = patients.find(
+      (p) =>
+        p.name.toLowerCase().includes(q.toLowerCase()) ||
+        p.id.toLowerCase().includes(q.toLowerCase())
+    );
+    if (match) {
+      setSelectedPatient(match);
+    }
+    setActiveView("directory");
+  };
+
+  // Unauthenticated Portals (Clinician Teal vs Admin Navy)
+  if (!session) {
+    if (authScreen === "admin_login") {
+      return (
+        <AdminLogin
+          onSignIn={handleSignIn}
+          onSwitchToClinician={() => setAuthScreen("clinician_login")}
+        />
+      );
+    }
+    return (
+      <ClinicianLogin
+        onSignIn={handleSignIn}
+        onSwitchToAdmin={() => setAuthScreen("admin_login")}
+      />
+    );
+  }
+
+  const mode = session.mode;
+
   return (
     <div className={`min-h-screen bg-surface flex flex-col ${lang === "ur" ? "lang-ur" : ""}`}>
-      <Header
+      <Sidebar
+        mode={mode}
         activeView={activeView}
         setActiveView={setActiveView}
+        onAddNewPatient={handleAddNewPatient}
+        onSwitchMode={handleSwitchMode}
+        onSignOut={handleSignOut}
+        killSwitchActive={killSwitchActive}
+      />
+
+      <Header
+        mode={mode}
+        sessionUser={session}
+        searchQuery={headerSearch}
+        onSearchChange={setHeaderSearch}
+        onSearchSubmit={handleSearchSubmit}
         lang={lang}
         setLang={setLang}
         viewerRole={viewerRole}
         setViewerRole={setViewerRole}
         killSwitchActive={killSwitchActive}
         setKillSwitchActive={setKillSwitchActive}
-        onOpenRegister={() => setIsRegisterOpen(true)}
-      />
-
-      <Sidebar
-        activeView={activeView}
-        setActiveView={setActiveView}
-        onAddNewPatient={handleAddNewPatient}
         offlineCount={patients.length}
-        killSwitchActive={killSwitchActive}
       />
 
-      <div className="pl-64 pt-24 cdss-main-shell">
-        <main className="min-h-[calc(100vh-6rem)] bg-surface w-full p-6">
+      <div className="pl-64 pt-[92px] cdss-main-shell">
+        <main className="min-h-[calc(100vh-92px)] bg-surface w-full p-6">
           <div className="max-w-[1440px] mx-auto w-full">
+            {activeView === "dashboard" && (
+              <ClinicianDashboard
+                patients={patients}
+                selectedPatient={selectedPatient}
+                prediction={prediction}
+                onSelectPatient={handleSelectPatient}
+                onAddNewPatient={handleAddNewPatient}
+                onNavigateToIntake={() => setActiveView("intake")}
+                onNavigateToRisk={() => setActiveView("risk_summary")}
+                onNavigateToAllDiseases={() => setActiveView("all_diseases")}
+                onExportFHIR={handleExportFHIR}
+              />
+            )}
+
             {activeView === "directory" && (
               <PatientDirectory
                 patients={patients}
@@ -137,6 +263,14 @@ export default function App() {
                 onExportFHIR={handleExportFHIR}
               />
             )}
+
+            {activeView === "admin_overview" && (
+              <AdminConsole patientsCount={patients.length} onNavigate={setActiveView} />
+            )}
+
+            {activeView === "admin_audit" && <AuditLogsView />}
+
+            {activeView === "admin_health" && <SystemHealthView />}
 
             {activeView === "model_care" && <DatasetsAndModels />}
 

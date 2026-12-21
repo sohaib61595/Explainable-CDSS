@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.5.0] - 2026-12-21 (CarePath CDSS Dual-Theme UI Redesign & Preserved `dist/` EXE)
+- **Dual-Theme `CarePath CDSS` Redesign (`react_app/src/`):**
+  - Updated palette, elevation, and SVG branding (`tailwind.config.js`, `index.css`, `index.html`, `CarePathBrand.jsx` — inline medical cross+ECG logo, shield+cross Admin logo, and geometric network-mesh SVG overlays working 100% offline).
+  - **Split-Screen Login Portals (`AuthPortals.jsx`):**
+    - Emerald-teal **Clinician Sign In** (`Clinician Portal`, ID/passcode toggle, remember workstation, link to Admin Login, honest offline research-prototype session note — not production IAM).
+    - Navy-slate **Admin Sign In** (`Administrator Access`, floating card, interactive 6-digit demo 2FA code input, audit notice, switch back to Clinician Login).
+  - **Clinician Workspace (Emerald-Teal Theme):** Full-height gradient `Sidebar.jsx` with `Add New Patient`, `Dashboard`, `All Patients Directory`, `Patient Intake`, `Risk & XAI`, `All Diseases`, `Model & Care Label`, `Metrics & Governance`, `Admin Console`, and `Sign Out`; sleek `left-64` `Header.jsx` with compact §9 strip, search bar, unit badge, role switcher, Kill-Switch, and `EN/اردو`. New **`ClinicianDashboard.jsx`** displays live Active Patient vitals/symptoms, real 4-disease risk stratification bars + nested-CV AUCs, non-prescriptive §9 review checklist (evidence cards + compliance gate + FHIR export), truthful amber provenance/separability/synthetic banner, clickable Patient Queue, and real deployed AUC-ROC mini bar chart.
+  - **Admin Console (Navy-Slate Theme):** New **`AdminConsole.jsx`** with live KPI cards (`Loaded ML Models: 4`, `Patients in Queue`, `Audit Chain Blocks`, `CPU p95 Latency: 5.8–19.8 ms`), grouped **`Train AUC` / `CV AUC` / `Shuffled-Label AUC`** bar chart (`TRUE_OVERFIT_AUDIT.json`), `AI Governance Metrics` progress bars (`ER`/`SR`/adapted Schwarz `9/11`/Unit-Error Gate `6/6`), and live SHA-256 Audit Chain table. Added dedicated **`AuditLogsView.jsx`** and **`SystemHealthView.jsx`**.
+  - Updated `desktop/main_desktop.py` window title to `CarePath CDSS — Explainable Clinical Decision Support`.
+- **Standalone EXE (`dist/` Preserved):**
+  - Rebuilt PyInstaller single-file binary **`dist/Interpretable-CDSS.exe`** (`349,635,458` bytes / **`333.44 MiB`**) and mirrored it to project root `Interpretable-CDSS.exe`; **kept `dist/` intact** as requested (only removed intermediate `build/` cache).
+  - True cold-boot smoke test on clean port `8000` (after stopping orphaned PID `14940`): healthy in **`52.76 s`**, serves `index-DXvXFbKE.js`, `/api/audit` valid, `POST /api/predict` scored all 4 models (`early_stage_diabetes` XGBoost `99%`, `pakistan_heart_failure` CatBoost `31%`, `chronic_kidney_disease` LightGBM `100%`, `triage_acuity` LightGBM `47%`), `10` TreeSHAP steps, `3` evidence cards, `error_log_exists: false`.
+- **Live Chrome Verification (`reports/qa/LIVE_UI_V150_RESULTS.json`, `reports/qa/screenshots/v150_*.png`):** `7/7` checks passed, `0` console errors, `0` page errors, `0` failed requests; visually inspected all 6 screenshots (fixed `shuffled_label_auc` key in grouped bar chart, axis label alignment, ED Triage dashboard label, and Admin→Clinician name reset).
+
 ## [1.4.0] - 2026-12-20 (Streamlined Sidebar, Direct Add Patient, Verified AUC-ROC Pills & Lean `.exe`)
 - **Sidebar Cleanup & Direct Patient Actions (`Sidebar.jsx`, `App.jsx`):**
   - Added primary **`Add New Patient`** button at the top of `CLINICAL WORKFLOW` (switches directly to the directory and opens the registration modal from any tab).

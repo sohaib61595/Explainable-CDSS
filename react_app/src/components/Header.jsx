@@ -1,176 +1,164 @@
 import React from "react";
 import {
   AlertTriangle,
-  Activity,
-  UserPlus,
-  Stethoscope,
-  ArrowRight,
+  Search,
+  Bell,
+  UserRound,
   Power,
-  ShieldAlert
+  ShieldAlert,
+  Stethoscope,
 } from "lucide-react";
 
 export default function Header({
-  activeView,
-  setActiveView,
+  mode = "clinician",
+  sessionUser,
+  searchQuery = "",
+  onSearchChange,
+  onSearchSubmit,
   lang,
   setLang,
   viewerRole,
   setViewerRole,
   killSwitchActive,
   setKillSwitchActive,
-  onOpenRegister
+  offlineCount = 0,
 }) {
+  const isAdmin = mode === "admin";
+  const displayName = sessionUser?.name || (isAdmin ? "Admin" : "Dr. Clinician");
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" && onSearchSubmit) {
+      onSearchSubmit(searchQuery);
+    }
+  };
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-outline-variant shadow-sm no-print">
-      {/* Regulatory Safety Disclaimer Ribbon (§9 Mandatory) */}
-      <div className="bg-surface-container-high h-8 px-5 flex items-center justify-between gap-4 border-b border-outline-variant text-xs overflow-hidden">
-        <div className="flex items-center gap-2 min-w-0 truncate">
+    <header className="fixed top-0 left-64 right-0 z-40 bg-white border-b border-outline-variant shadow-xs no-print">
+      {/* Compact Mandatory §9 Safety Strip */}
+      <div className="h-7 px-6 bg-[#FBF6EC] border-b border-amber-200/70 flex items-center justify-between gap-4 text-[11px] overflow-hidden">
+        <div className="flex items-center gap-1.5 min-w-0 truncate">
           <AlertTriangle className="w-3.5 h-3.5 text-tertiary shrink-0" />
-          <span className="font-semibold uppercase tracking-wider text-tertiary shrink-0">
-            NOT A MEDICAL DEVICE — CLINICAL DECISION SUPPORT RESEARCH PROTOTYPE
+          <span className="font-semibold text-tertiary uppercase tracking-wide shrink-0">
+            Not a medical device — research prototype (§9)
           </span>
-          <span className="text-outline-variant hidden sm:inline shrink-0">|</span>
-          <span className="uppercase tracking-wider text-on-surface-variant font-medium hidden sm:inline truncate">
-            RISK ESTIMATES &amp; EVIDENCE POINTERS ONLY · NO TREATMENT RECOMMENDATIONS (§9)
-          </span>
-        </div>
-        <div className="hidden md:flex items-center gap-3 shrink-0">
-          <span className="text-on-surface-variant font-mono text-[11px]">
-            CPU-ONLY · ZERO DATA LEAKAGE · TREESHAP + FORMAL RULES
+          <span className="text-amber-300 hidden md:inline">•</span>
+          <span className="text-on-surface-variant truncate hidden md:inline">
+            Risk estimates &amp; evidence pointers only; no automated diagnosis or prescriptions.
           </span>
         </div>
+        <span className="hidden xl:inline font-mono text-[10px] text-on-surface-variant shrink-0">
+          CPU-ONLY · TREESHAP + FORMAL RULES
+        </span>
       </div>
 
-      {/* Main App Bar */}
-      <div className="h-16 px-5 flex items-center justify-between gap-4">
-        {/* Left: Brand Logo & Title */}
-        <div className="flex items-center gap-4">
-          <button
-            onClick={() => setActiveView("directory")}
-            className="flex items-center gap-3 text-left focus:outline-none"
-          >
-            <div className="w-9 h-9 bg-primary flex items-center justify-center rounded shadow-xs text-white">
-              <Activity className="w-5 h-5" />
+      {/* Main Clean App Bar */}
+      <div className="h-16 px-6 flex items-center justify-between gap-4">
+        {/* Left: Admin Title OR Search Input */}
+        <div className="flex items-center gap-3 min-w-0 flex-1 max-w-xl">
+          {isAdmin ? (
+            <>
+              <h1 className="text-xl font-bold text-on-surface tracking-tight whitespace-nowrap">
+                Admin Console
+              </h1>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold whitespace-nowrap">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                Offline Engine Ready
+              </span>
+            </>
+          ) : (
+            <div className="relative w-full max-w-sm">
+              <Search className="w-4 h-4 text-outline absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => onSearchChange?.(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder="Search patient ID or name..."
+                className="w-full h-9 pl-9 pr-3 rounded-lg bg-surface-container-low border border-outline-variant text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white transition-colors"
+              />
             </div>
-            <div>
-              <div className="text-base font-bold tracking-tight text-on-surface flex items-center gap-1.5">
-                Interpretable-CDSS
-                <span className="text-[11px] bg-primary-fixed text-on-primary-fixed px-1.5 py-0.5 rounded font-bold">
-                  v2.5-RESEARCH
-                </span>
-              </div>
-              <div className="text-[11px] text-on-surface-variant">
-                Primary Care &amp; BHU Tree-Ensemble Decision Support
-              </div>
-            </div>
-          </button>
-
-          {/* Center: 3-Step Wizard Breadcrumbs */}
-          <div className="hidden 2xl:flex items-center pl-4 border-l border-outline-variant">
-            <div className="flex items-center gap-1.5 text-xs">
-              <button
-                onClick={() => setActiveView("intake")}
-                className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border transition-all ${activeView === "intake"
-                    ? "bg-surface-container-high border-primary text-primary font-bold shadow-sm"
-                    : "bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:border-primary"
-                  }`}
-              >
-                <span className={`w-2 h-2 rounded-full ${activeView === "intake" ? "bg-primary" : "bg-outline"}`}></span>
-                <span>Step 1: Intake</span>
-              </button>
-
-              <ArrowRight className="w-3.5 h-3.5 text-outline-variant shrink-0" />
-
-              <button
-                onClick={() => setActiveView("risk_summary")}
-                className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border transition-all ${activeView === "risk_summary"
-                    ? "bg-surface-container-high border-secondary text-secondary font-bold shadow-sm"
-                    : "bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:border-secondary"
-                  }`}
-              >
-                <span className={`w-2 h-2 rounded-full ${activeView === "risk_summary" ? "bg-secondary" : "bg-outline"}`}></span>
-                <span>Step 2: Risk &amp; XAI</span>
-              </button>
-
-              <ArrowRight className="w-3.5 h-3.5 text-outline-variant shrink-0" />
-
-              <button
-                onClick={() => setActiveView("all_diseases")}
-                className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border transition-all ${activeView === "all_diseases"
-                    ? "bg-surface-container-high border-primary text-primary font-bold shadow-sm"
-                    : "bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:border-primary"
-                  }`}
-              >
-                <span className={`w-2 h-2 rounded-full ${activeView === "all_diseases" ? "bg-primary" : "bg-outline"}`}></span>
-                <span>Step 3: Multi-Disease</span>
-              </button>
-            </div>
-          </div>
+          )}
         </div>
 
-        {/* Right: Role Switcher (L7), Kill Switch (L8), Language, + New Patient */}
+        {/* Right: Context Pills & Controls */}
         <div className="flex items-center gap-2.5 shrink-0">
-          {/* L7 Role-Specific Explanation Switcher */}
-          <div className="hidden lg:flex items-center gap-1.5 h-8 bg-surface-container-low px-2.5 rounded-md border border-outline-variant text-xs">
-            <Stethoscope className="w-3.5 h-3.5 text-primary shrink-0" />
-            <span className="text-on-surface-variant font-medium">View Role:</span>
-            <select
-              aria-label="Explanation View Role"
-              value={viewerRole}
-              onChange={(e) => setViewerRole(e.target.value)}
-              className="bg-transparent text-primary font-bold focus:outline-none cursor-pointer"
-            >
-              <option value="clinician">Clinician (Full XAI)</option>
-              <option value="nurse_chw">CHW / Nurse (Triage)</option>
-              <option value="patient">Patient (Plain Freq.)</option>
-            </select>
-          </div>
+          {!isAdmin && (
+            <span className="hidden lg:inline-flex items-center h-8 px-3 rounded-full bg-primary-fixed text-primary text-[11px] font-semibold whitespace-nowrap">
+              Primary Care Unit · {offlineCount} in queue
+            </span>
+          )}
 
-          {/* L8 Clinical Safety Kill-Switch Toggle */}
+          {!isAdmin && (
+            <div className="hidden xl:flex items-center gap-1.5 h-8 bg-surface-container-low px-2.5 rounded-lg border border-outline-variant text-xs">
+              <Stethoscope className="w-3.5 h-3.5 text-primary shrink-0" />
+              <select
+                aria-label="Explanation View Role"
+                value={viewerRole}
+                onChange={(e) => setViewerRole(e.target.value)}
+                className="bg-transparent text-on-surface font-semibold focus:outline-none cursor-pointer text-xs"
+              >
+                <option value="clinician">Clinician (Full XAI)</option>
+                <option value="nurse_chw">CHW / Nurse</option>
+                <option value="patient">Patient View</option>
+              </select>
+            </div>
+          )}
+
           <button
             onClick={() => setKillSwitchActive(!killSwitchActive)}
-            title="L8 Safety Kill-Switch: Suppresses ML Risk Scores and activates Safe Checklist Fallback"
-            className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border text-xs font-bold transition-colors ${killSwitchActive
-                ? "bg-rose-600 text-white border-rose-700 shadow-sm"
-                : "bg-surface-container-low text-on-surface-variant border-outline-variant hover:border-rose-400 hover:text-rose-700"
-              }`}
+            title="L8 Safety Kill-Switch: Suppresses ML Risk Scores"
+            className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-xs font-semibold transition-colors ${
+              killSwitchActive
+                ? "bg-rose-600 text-white border-rose-700"
+                : "bg-white text-on-surface-variant border-outline-variant hover:border-rose-400 hover:text-rose-700"
+            }`}
           >
-            {killSwitchActive ? <ShieldAlert className="w-3.5 h-3.5 shrink-0" /> : <Power className="w-3.5 h-3.5 shrink-0" />}
-            <span className="hidden xl:inline">
+            {killSwitchActive ? (
+              <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+            ) : (
+              <Power className="w-3.5 h-3.5 shrink-0" />
+            )}
+            <span className="hidden 2xl:inline">
               {killSwitchActive ? "KILL-SWITCH ON" : "Kill-Switch"}
             </span>
           </button>
 
-          {/* Bilingual Language Switcher */}
-          <div className="inline-flex items-center h-8 bg-surface-container-low p-0.5 rounded-md border border-outline-variant text-xs font-semibold">
+          <div className="inline-flex items-center h-8 bg-surface-container-low p-0.5 rounded-lg border border-outline-variant text-xs font-semibold">
             <button
               onClick={() => setLang("en")}
-              className={`h-full px-2 rounded transition-colors ${lang === "en"
-                  ? "bg-white text-primary shadow-sm font-bold"
-                  : "text-on-surface-variant hover:text-on-surface"
-                }`}
+              className={`h-full px-2 rounded-md transition-colors ${
+                lang === "en" ? "bg-white text-primary shadow-xs font-bold" : "text-on-surface-variant"
+              }`}
             >
               EN
             </button>
             <button
               onClick={() => setLang("ur")}
-              className={`h-full px-2 rounded transition-colors font-urdu ${lang === "ur"
-                  ? "bg-white text-primary shadow-sm font-bold"
-                  : "text-on-surface-variant hover:text-on-surface"
-                }`}
+              className={`h-full px-2 rounded-md transition-colors font-urdu ${
+                lang === "ur" ? "bg-white text-primary shadow-xs font-bold" : "text-on-surface-variant"
+              }`}
             >
               اردو
             </button>
           </div>
 
-          {/* New Patient Registration Trigger */}
           <button
-            onClick={onOpenRegister}
-            className="inline-flex items-center gap-1.5 h-8 bg-primary hover:bg-primary-container text-white px-3 rounded-md text-xs font-semibold transition-colors shadow-sm"
+            type="button"
+            title={killSwitchActive ? "Kill-switch fallback active" : "Compliance status normal"}
+            className="relative w-8 h-8 rounded-lg border border-outline-variant bg-white flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low"
           >
-            <UserPlus className="w-4 h-4 shrink-0" />
-            <span className="hidden sm:inline">+ New Sim Case</span>
+            <Bell className="w-4 h-4" />
+            {killSwitchActive && (
+              <span className="w-2 h-2 rounded-full bg-rose-500 absolute top-1.5 right-1.5" />
+            )}
           </button>
+
+          <div className="inline-flex items-center gap-2 h-8 px-3 rounded-lg border border-outline-variant bg-white text-xs font-semibold text-on-surface">
+            <UserRound className={`w-3.5 h-3.5 ${isAdmin ? "text-navy" : "text-primary"}`} />
+            <span className="max-w-[130px] truncate">
+              {isAdmin ? `Admin: ${displayName}` : displayName}
+            </span>
+          </div>
         </div>
       </div>
     </header>

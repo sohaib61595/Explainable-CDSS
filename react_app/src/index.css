@@ -6,17 +6,25 @@
   html, body {
     margin: 0;
     padding: 0;
-    font-family: 'Work Sans', sans-serif;
-    color: #0d1c2f;
-    background-color: #f8f9ff;
+    font-family: 'Work Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #0F1F33;
+    background-color: #F3F7F9;
     -webkit-font-smoothing: antialiased;
   }
 }
 
 /* Tabular numbers for all clinical telemetry */
 .font-mono, .font-data-tabular, .font-data-metric {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', Consolas, monospace;
   font-variant-numeric: tabular-nums;
+}
+
+/* CarePath Dual-Theme Sidebar & Portal Gradients */
+.cp-teal-gradient {
+  background: linear-gradient(165deg, #063830 0%, #0B5548 52%, #137868 100%);
+}
+.cp-navy-gradient {
+  background: linear-gradient(165deg, #0A1829 0%, #122943 55%, #1D3D60 100%);
 }
 
 /* Missing / Uncollected Telemetry 45° Diagonal Hatching Pattern */
@@ -47,25 +55,28 @@
 
 @layer components {
   .cdss-card {
-    @apply bg-white p-5 rounded-lg border border-outline-variant shadow-sm;
+    @apply bg-white p-5 rounded-xl border border-outline-variant shadow-card;
   }
   .cdss-page-header {
-    @apply bg-white p-5 rounded-lg border border-outline-variant shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4;
+    @apply bg-white p-5 rounded-xl border border-outline-variant shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-4;
   }
   .cdss-section-header {
     @apply flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-outline-variant;
   }
   .cdss-tile {
-    @apply p-3.5 rounded-md bg-surface-container-low border border-outline-variant;
+    @apply p-3.5 rounded-lg bg-surface-container-low border border-outline-variant;
   }
   .cdss-input {
-    @apply w-full h-9 px-3 py-1.5 rounded-md bg-surface-container-low border border-outline-variant text-sm focus:outline-none focus:border-primary focus:bg-white transition-colors;
+    @apply w-full h-10 px-3 py-2 rounded-lg bg-white border border-outline-variant text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors;
   }
   .cdss-btn-primary {
-    @apply inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-md bg-primary hover:bg-primary-container text-white text-xs font-semibold transition-colors shadow-sm;
+    @apply inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-lg bg-primary hover:bg-primary-container text-white text-xs font-semibold transition-colors shadow-sm;
+  }
+  .cdss-btn-navy {
+    @apply inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-lg bg-navy hover:bg-navy-light text-white text-xs font-semibold transition-colors shadow-sm;
   }
   .cdss-btn-secondary {
-    @apply inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-md bg-surface-container-low hover:bg-surface-container text-on-surface border border-outline-variant text-xs font-semibold transition-colors;
+    @apply inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-lg bg-white hover:bg-surface-container-low text-on-surface border border-outline-variant text-xs font-semibold transition-colors;
   }
 }
 
@@ -75,14 +86,14 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #eff4f7;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c5d1db;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #92a4b4;
 }
 
 @media print {
