@@ -9,12 +9,15 @@ Exposes:
   - /* (Static React SPA build)
 """
 
+import hashlib
 import json
 import os
+import secrets
 import sys
-from typing import Optional
+import time
+from typing import Any, Dict, Optional
 import yaml
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
@@ -39,13 +42,67 @@ from src.audit.hash_chain import AuditChain
 
 app = FastAPI(title="Interpretable-CDSS API", version="2.5-RESEARCH")
 
+_cors_origins = [
+    o.strip()
+    for o in os.environ.get(
+        "CDSS_CORS_ORIGINS",
+        "http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:4173,http://localhost:4173,http://127.0.0.1:8000,http://localhost:8000",
+    ).split(",")
+    if o.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=_cors_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
 )
+
+
+@app.middleware("http")
+async def _security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    if request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+# --- Session auth (server-side, in-memory; offline single-workstation prototype) ---
+SESSION_TTL_SECONDS = int(os.environ.get("CDSS_SESSION_TTL_SECONDS", str(8 * 60 * 60)))
+_sessions: Dict[str, Dict[str, Any]] = {}
+_login_failures: Dict[str, list] = {}
+LOGIN_MAX_FAILURES = 5
+LOGIN_WINDOW_SECONDS = 300
+
+
+def _token_digest(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def _issue_session(user: Dict[str, Any]) -> str:
+    token = secrets.token_urlsafe(32)
+    _sessions[_token_digest(token)] = {"user": user, "expires_at": time.time() + SESSION_TTL_SECONDS}
+    return token
+
+
+def require_user(authorization: Optional[str] = Header(default=None)) -> Dict[str, Any]:
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Authentication required")
+    digest = _token_digest(authorization.removeprefix("Bearer ").strip())
+    session = _sessions.get(digest)
+    if not session or session["expires_at"] < time.time():
+        _sessions.pop(digest, None)
+        raise HTTPException(status_code=401, detail="Session expired or invalid")
+    return session["user"]
+
+
+def require_admin(user: Dict[str, Any] = Depends(require_user)) -> Dict[str, Any]:
+    if user.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="Admin role required")
+    return user
 
 def _resolve_live_or_bundled(rel_path: str) -> str:
     """Prefer live workspace files next to the .exe (so React rebuilds appear instantly), else bundled _MEIPASS."""
@@ -103,13 +160,7 @@ class PatientData(BaseModel):
 
 @app.get("/api/health")
 def health_check():
-    return {
-        "status": "healthy",
-        "service": "Interpretable-CDSS",
-        "version": "2.5-RESEARCH",
-        "cpu_only": True,
-        "models_loaded": list(PIPELINES.keys()),
-    }
+    return {"status": "healthy", "service": "Interpretable-CDSS"}
 
 
 def _read_metric_json(filename: str):
@@ -120,14 +171,14 @@ def _read_metric_json(filename: str):
     return None
 
 
-@app.get("/api/adapters")
+@app.get("/api/adapters", dependencies=[Depends(require_user)])
 def get_adapters_metadata():
     """Returns dynamic plug-in disease adapters, units, valid ranges, and EN/UR form labels (§2.2)."""
     adapters = load_all_adapters(base_dir=BASE_DIR)
     return get_combined_ui_form_metadata(adapters)
 
 
-@app.get("/api/canonical-schema")
+@app.get("/api/canonical-schema", dependencies=[Depends(require_user)])
 def get_canonical_schema():
     """Returns §3.6 cross-dataset canonical harmonisation vocabulary with verified units/bounds."""
     schema_path = os.path.join(BASE_DIR, "configs", "canonical_schema.yaml")
@@ -150,7 +201,7 @@ def favicon():
     return Response(status_code=204)
 
 
-@app.get("/api/models-info")
+@app.get("/api/models-info", dependencies=[Depends(require_user)])
 def get_models_info():
     adapters_meta = get_combined_ui_form_metadata(load_all_adapters(base_dir=BASE_DIR))
     return {
@@ -189,7 +240,7 @@ def get_models_info():
     }
 
 
-@app.get("/api/audit")
+@app.get("/api/audit", dependencies=[Depends(require_user)])
 def get_audit_chain():
     log_path = cdss_engine.AUDIT_LOG_PATH
     chain = AuditChain(log_path)
@@ -211,6 +262,7 @@ class ClinicianCreate(BaseModel):
     id: str
     name: str
     unit: Optional[str] = "Primary Care Unit"
+    role: Optional[str] = "clinician"
     password: str
 
 
@@ -219,23 +271,23 @@ class ClinicianLoginRequest(BaseModel):
     password: str
 
 
-@app.get("/api/clinicians")
+@app.get("/api/clinicians", dependencies=[Depends(require_admin)])
 def get_clinicians():
     return {"clinicians": local_store.list_clinicians()}
 
 
-@app.post("/api/clinicians")
+@app.post("/api/clinicians", dependencies=[Depends(require_admin)])
 def create_clinician(payload: ClinicianCreate):
     try:
         created = local_store.add_clinician(
-            payload.id, payload.name, payload.unit or "Primary Care Unit", payload.password
+            payload.id, payload.name, payload.unit or "Primary Care Unit", payload.password, payload.role or "clinician"
         )
         return {"success": True, "clinician": created}
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
 
 
-@app.delete("/api/clinicians/{clinician_id:path}")
+@app.delete("/api/clinicians/{clinician_id:path}", dependencies=[Depends(require_admin)])
 def delete_clinician(clinician_id: str):
     try:
         res = local_store.remove_clinician(clinician_id)
@@ -244,29 +296,48 @@ def delete_clinician(clinician_id: str):
         raise HTTPException(status_code=404, detail=str(exc))
 
 
+@app.post("/api/auth/login")
 @app.post("/api/auth/clinician-login")
-def clinician_login(payload: ClinicianLoginRequest):
+def login(payload: ClinicianLoginRequest, request: Request):
+    client = request.client.host if request.client else "unknown"
+    key = f"{client}:{payload.id.strip().lower()}"
+    now = time.time()
+    failures = [t for t in _login_failures.get(key, []) if now - t < LOGIN_WINDOW_SECONDS]
+    if len(failures) >= LOGIN_MAX_FAILURES:
+        raise HTTPException(status_code=429, detail="Too many failed login attempts. Try again later.")
     user = local_store.authenticate_clinician(payload.id, payload.password)
     if not user:
-        raise HTTPException(
-            status_code=401,
-            detail="Invalid clinician ID or password (or account was removed by Admin).",
-        )
+        failures.append(now)
+        _login_failures[key] = failures
+        raise HTTPException(status_code=401, detail="Invalid ID or password.")
+    _login_failures.pop(key, None)
+    return {"success": True, "user": user, "token": _issue_session(user), "expires_in": SESSION_TTL_SECONDS}
+
+
+@app.get("/api/auth/me")
+def auth_me(user: Dict[str, Any] = Depends(require_user)):
     return {"success": True, "user": user}
 
 
-@app.get("/api/patients")
+@app.post("/api/auth/logout")
+def logout(authorization: Optional[str] = Header(default=None), user: Dict[str, Any] = Depends(require_user)):
+    if authorization and authorization.startswith("Bearer "):
+        _sessions.pop(_token_digest(authorization.removeprefix("Bearer ").strip()), None)
+    return {"success": True}
+
+
+@app.get("/api/patients", dependencies=[Depends(require_user)])
 def get_patients():
     return {"patients": local_store.list_patients()}
 
 
-@app.get("/api/patients/analytics")
+@app.get("/api/patients/analytics", dependencies=[Depends(require_user)])
 def get_patients_analytics():
     patients = local_store.list_patients()
     return local_store.compute_patient_analytics(patients)
 
 
-@app.post("/api/patients/batch-evaluate")
+@app.post("/api/patients/batch-evaluate", dependencies=[Depends(require_user)])
 def batch_evaluate_patients():
     patients = local_store.list_patients()
     results = []
@@ -312,7 +383,7 @@ def batch_evaluate_patients():
     }
 
 
-@app.post("/api/patients")
+@app.post("/api/patients", dependencies=[Depends(require_user)])
 def save_patient(patient: PatientData):
     try:
         data = (
@@ -326,7 +397,7 @@ def save_patient(patient: PatientData):
         raise HTTPException(status_code=400, detail=str(exc))
 
 
-@app.delete("/api/patients/{patient_id}")
+@app.delete("/api/patients/{patient_id}", dependencies=[Depends(require_user)])
 def delete_patient_endpoint(patient_id: str):
     try:
         res = local_store.delete_patient(patient_id)
@@ -335,7 +406,7 @@ def delete_patient_endpoint(patient_id: str):
         raise HTTPException(status_code=404, detail=str(exc))
 
 
-@app.post("/api/predict")
+@app.post("/api/predict", dependencies=[Depends(require_user)])
 def predict_endpoint(patient: PatientData):
     try:
         data = (
@@ -348,8 +419,8 @@ def predict_endpoint(patient: PatientData):
             "success": True,
             "data": result,
         }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        raise HTTPException(status_code=500, detail="Prediction failed. Check server logs.")
 
 
 if os.path.exists(FIGURES_DIR):

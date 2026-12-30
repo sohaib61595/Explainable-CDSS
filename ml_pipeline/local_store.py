@@ -166,30 +166,57 @@ def _atomic_write_json(path: Path, data: Any) -> None:
     tmp.replace(path)
 
 
+MIN_PASSWORD_LENGTH = 10
+VALID_ROLES = {"clinician", "admin"}
+
+
 def _public_clinician(rec: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "id": rec["id"],
         "name": rec["name"],
         "unit": rec.get("unit", "Primary Care Unit"),
+        "role": rec.get("role", "clinician"),
         "created_at": rec.get("created_at", ""),
         "active": bool(rec.get("active", True)),
     }
 
 
+def _seed_accounts_from_env() -> List[Dict[str, Any]]:
+    """Seed first-run accounts ONLY from environment variables.
+
+    No default/hardcoded credentials exist. Set CDSS_ADMIN_PASSWORD (and
+    optionally CDSS_CLINICIAN_PASSWORD) before first launch; IDs default to
+    admin@carepath.local / clinician@carepath.local and can be overridden
+    with CDSS_ADMIN_ID / CDSS_CLINICIAN_ID.
+    """
+    seeded: List[Dict[str, Any]] = []
+    specs = [
+        ("CDSS_ADMIN_ID", "admin@carepath.local", "System Administrator", "CDSS_ADMIN_PASSWORD", "admin"),
+        ("CDSS_CLINICIAN_ID", "clinician@carepath.local", "Clinician", "CDSS_CLINICIAN_PASSWORD", "clinician"),
+    ]
+    for id_env, default_id, name, pw_env, role in specs:
+        password = os.environ.get(pw_env, "")
+        if not password:
+            continue
+        if len(password) < MIN_PASSWORD_LENGTH:
+            raise ValueError(f"{pw_env} must be at least {MIN_PASSWORD_LENGTH} characters")
+        salt_hex, pw_hash = _hash_password(password)
+        seeded.append({
+            "id": os.environ.get(id_env, default_id).strip().lower(),
+            "name": name,
+            "unit": "Primary Care Unit",
+            "role": role,
+            "salt": salt_hex,
+            "password_hash": pw_hash,
+            "created_at": _utc_now(),
+            "active": True,
+        })
+    return seeded
+
+
 def _load_clinicians_raw() -> List[Dict[str, Any]]:
     if not CLINICIANS_FILE.exists():
-        salt_hex, pw_hash = _hash_password("CarePath2026!")
-        seeded = [
-            {
-                "id": "clinician@carepath.local",
-                "name": "Dr. S. Ahmed",
-                "unit": "Primary Care Unit",
-                "salt": salt_hex,
-                "password_hash": pw_hash,
-                "created_at": _utc_now(),
-                "active": True,
-            }
-        ]
+        seeded = _seed_accounts_from_env()
         _atomic_write_json(CLINICIANS_FILE, seeded)
         return seeded
     try:
@@ -203,12 +230,14 @@ def list_clinicians() -> List[Dict[str, Any]]:
     return [_public_clinician(c) for c in _load_clinicians_raw()]
 
 
-def add_clinician(clinician_id: str, name: str, unit: str, password: str) -> Dict[str, Any]:
+def add_clinician(clinician_id: str, name: str, unit: str, password: str, role: str = "clinician") -> Dict[str, Any]:
     cid = clinician_id.strip().lower()
     if not cid:
         raise ValueError("Clinician ID / email is required.")
-    if len(password) < 6:
-        raise ValueError("Password must be at least 6 characters.")
+    if len(password) < MIN_PASSWORD_LENGTH:
+        raise ValueError(f"Password must be at least {MIN_PASSWORD_LENGTH} characters.")
+    if role not in VALID_ROLES:
+        raise ValueError(f"Role must be one of {sorted(VALID_ROLES)}.")
     records = _load_clinicians_raw()
     if any(r["id"].lower() == cid for r in records):
         raise ValueError(f"Clinician ID '{cid}' already exists.")
@@ -217,6 +246,7 @@ def add_clinician(clinician_id: str, name: str, unit: str, password: str) -> Dic
         "id": cid,
         "name": name.strip() or cid,
         "unit": unit.strip() or "Primary Care Unit",
+        "role": role,
         "salt": salt_hex,
         "password_hash": pw_hash,
         "created_at": _utc_now(),
@@ -247,6 +277,8 @@ def authenticate_clinician(clinician_id: str, password: str) -> Optional[Dict[st
             if hmac.compare_digest(check_hash, rec["password_hash"]):
                 return _public_clinician(rec)
             return None
+    # Spend comparable scrypt time for unknown IDs to blunt user enumeration.
+    _hash_password(password, salt_hex="00" * 16)
     return None
 
 

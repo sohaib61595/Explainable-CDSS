@@ -20,16 +20,18 @@ import {
   savePatient,
   predictCDSS,
   exportFHIRBundle,
+  getAuthToken,
+  logout,
 } from "./services/api";
 
 const SESSION_KEY = "carepath_cdss_session_v1";
 
 function loadSavedSession() {
   try {
-    const raw = window.localStorage.getItem(SESSION_KEY);
+    const raw = window.sessionStorage.getItem(SESSION_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (parsed && (parsed.mode === "clinician" || parsed.mode === "admin")) {
+    if (parsed && getAuthToken() && (parsed.mode === "clinician" || parsed.mode === "admin")) {
       return parsed;
     }
   } catch {
@@ -64,34 +66,33 @@ export default function App() {
   };
 
   useEffect(() => {
-    refreshPatients();
-  }, []);
+    if (session) refreshPatients();
+  }, [session]);
 
   useEffect(() => {
-    if (selectedPatient) {
+    if (session && selectedPatient) {
       predictCDSS(selectedPatient, viewerRole, killSwitchActive).then((res) => {
         setPrediction(res);
       });
     }
-  }, [selectedPatient, viewerRole, killSwitchActive]);
+  }, [session, selectedPatient, viewerRole, killSwitchActive]);
 
   const handleSignIn = (userObj) => {
     setSession(userObj);
-    if (userObj.remember) {
-      try {
-        window.localStorage.setItem(SESSION_KEY, JSON.stringify(userObj));
-      } catch {
-        // Ignore storage errors
-      }
+    try {
+      window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(userObj));
+    } catch {
+      // Ignore storage errors
     }
     setActiveView(userObj.mode === "admin" ? "admin_overview" : "dashboard");
   };
 
   const handleSignOut = () => {
     const nextAuth = session?.mode === "admin" ? "admin_login" : "clinician_login";
+    logout();
     setSession(null);
     try {
-      window.localStorage.removeItem(SESSION_KEY);
+      window.sessionStorage.removeItem(SESSION_KEY);
     } catch {
       // Ignore storage errors
     }
@@ -100,28 +101,15 @@ export default function App() {
 
   const handleSwitchMode = () => {
     if (!session) return;
-    if (session.mode === "clinician") {
-      setAuthScreen("admin_login");
-      setSession(null);
-      try {
-        window.localStorage.removeItem(SESSION_KEY);
-      } catch {
-        // Ignore
-      }
-    } else {
-      const next = {
-        ...session,
-        mode: "clinician",
-        name: !session.name || session.name.toLowerCase() === "admin" ? "Dr. Clinician" : session.name,
-      };
-      setSession(next);
-      setActiveView("dashboard");
-      try {
-        window.localStorage.setItem(SESSION_KEY, JSON.stringify(next));
-      } catch {
-        // Ignore
-      }
+    const nextAuth = session.mode === "clinician" ? "admin_login" : "clinician_login";
+    logout();
+    setSession(null);
+    try {
+      window.sessionStorage.removeItem(SESSION_KEY);
+    } catch {
+      // Ignore
     }
+    setAuthScreen(nextAuth);
   };
 
   const handleSelectPatient = (patient) => {
