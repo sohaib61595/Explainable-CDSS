@@ -1,11 +1,11 @@
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { Check, Eye, EyeOff, Lock, AlertTriangle } from "lucide-react";
 import { CarePathLogo, CarePathShieldLogo, NetworkMeshBg } from "./CarePathBrand";
-import { loginClinician } from "../services/api";
+import { login } from "../services/api";
 
 export function ClinicianLogin({ onSignIn, onSwitchToAdmin }) {
-  const [identifier, setIdentifier] = useState("clinician@carepath.local");
-  const [password, setPassword] = useState("CarePath2026!");
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState("");
@@ -16,7 +16,8 @@ export function ClinicianLogin({ onSignIn, onSwitchToAdmin }) {
     setError("");
     setSubmitting(true);
     try {
-      const user = await loginClinician(identifier.trim(), password);
+      const user = await login(identifier.trim(), password);
+      if (user.role !== "clinician") throw new Error("This account is not a clinician account. Use the Admin login.");
       onSignIn({
         mode: "clinician",
         id: user.id,
@@ -85,7 +86,7 @@ export function ClinicianLogin({ onSignIn, onSwitchToAdmin }) {
                 type="text"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="clinician@carepath.local"
+                placeholder="clinician ID / email"
                 className="cdss-input h-11"
               />
             </div>
@@ -141,7 +142,7 @@ export function ClinicianLogin({ onSignIn, onSwitchToAdmin }) {
           </form>
 
           <p className="mt-4 text-center text-[11px] text-outline">
-            Default local demo: <code>clinician@carepath.local</code> / <code>CarePath2026!</code> (manage in Admin Console)
+            Accounts are created by the system administrator. There is no default password.
           </p>
 
           <p className="mt-6 text-center text-xs text-on-surface-variant">
@@ -168,39 +169,32 @@ export function ClinicianLogin({ onSignIn, onSwitchToAdmin }) {
 }
 
 export function AdminLogin({ onSignIn, onSwitchToClinician }) {
-  const [email, setEmail] = useState("admin@carepath.local");
-  const [password, setPassword] = useState("••••••••");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
-  const [otp, setOtp] = useState(["4", "8", "2", "9", "1", "5"]);
-  const inputsRef = useRef([]);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleOtpChange = (idx, value) => {
-    const digit = value.replace(/\D/g, "").slice(-1);
-    const next = [...otp];
-    next[idx] = digit;
-    setOtp(next);
-    if (digit && idx < 5) {
-      inputsRef.current[idx + 1]?.focus();
-    }
-  };
-
-  const handleOtpKeyDown = (idx, e) => {
-    if (e.key === "Backspace" && !otp[idx] && idx > 0) {
-      inputsRef.current[idx - 1]?.focus();
-    }
-  };
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const displayName = email.includes("@")
-      ? email.split("@")[0].replace(/[._-]/g, " ")
-      : email.trim() || "Admin";
-    onSignIn({
-      mode: "admin",
-      name: displayName.replace(/\b\w/g, (c) => c.toUpperCase()),
-      email: email.trim() || "admin@carepath.local",
-      remember: true,
-    });
+    setError("");
+    setSubmitting(true);
+    try {
+      const user = await login(email.trim(), password);
+      if (user.role !== "admin") throw new Error("This account does not have the admin role.");
+      onSignIn({
+        mode: "admin",
+        id: user.id,
+        name: user.name,
+        email: user.id,
+        unit: user.unit,
+        remember: false,
+      });
+    } catch (err) {
+      setError(err.message || "Invalid admin ID or password.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -256,7 +250,7 @@ export function AdminLogin({ onSignIn, onSwitchToClinician }) {
                 type="text"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@carepath.local"
+                placeholder="admin ID / email"
                 className="cdss-input h-11"
               />
             </div>
@@ -283,36 +277,18 @@ export function AdminLogin({ onSignIn, onSwitchToClinician }) {
               </div>
             </div>
 
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold text-on-surface">
-                  2FA Verification Code (Demo)
-                </label>
-                <span className="text-[10px] text-outline font-mono">Local UI preview</span>
+            {error && (
+              <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 font-medium">
+                {error}
               </div>
-              <div className="grid grid-cols-6 gap-2">
-                {otp.map((digit, idx) => (
-                  <input
-                    key={idx}
-                    ref={(el) => (inputsRef.current[idx] = el)}
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={1}
-                    value={digit}
-                    onChange={(e) => handleOtpChange(idx, e.target.value)}
-                    onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                    aria-label={`Verification digit ${idx + 1}`}
-                    className="h-11 text-center font-mono text-base font-bold rounded-lg border border-outline-variant bg-white text-on-surface focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"
-                  />
-                ))}
-              </div>
-            </div>
+            )}
 
             <button
               type="submit"
-              className="w-full h-11 mt-2 rounded-lg bg-navy hover:bg-navy-light text-white text-sm font-semibold transition-colors shadow-sm"
+              disabled={submitting}
+              className="w-full h-11 mt-2 rounded-lg bg-navy hover:bg-navy-light disabled:opacity-60 text-white text-sm font-semibold transition-colors shadow-sm"
             >
-              Authenticate &amp; Enter Console
+              {submitting ? "Verifying…" : "Authenticate & Enter Console"}
             </button>
           </form>
 

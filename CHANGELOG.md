@@ -1,10 +1,17 @@
 # Changelog
 
+## [Unreleased] - Security hardening
+- **Real server-side auth:** Admin login is verified by the backend (role-checked); removed client-side-only admin entry, prefilled OTP, prefilled credentials, and the hardcoded default clinician password. First-run accounts are seeded only from `CDSS_ADMIN_PASSWORD` / `CDSS_CLINICIAN_PASSWORD` env vars.
+- **API authorization:** All `/api/*` endpoints except `/api/health` and login require a Bearer session token (8h expiry, logout revokes); clinician management requires the admin role. Login attempts are rate-limited (5 failures / 5 min).
+- **CORS + headers:** Wildcard CORS replaced with localhost allowlist (`CDSS_CORS_ORIGINS` to override); security headers and `Cache-Control: no-store` on API responses.
+- **Password policy:** Minimum 10 characters; session token kept in `sessionStorage`, portal switching requires fresh login.
+- **Action required:** Existing installs must delete/rotate the old seeded demo clinician account, as its password was previously published in this repo.
+
 ## [1.6.0] - 2026-12-21 (Admin Clinician Auth, Patient Analytics, Clean Clinician Sidebar, Button Audit & Anti-Overfit Remediation)
 - **Admin Clinician Account Management (`ml_pipeline/local_store.py`, `ml_pipeline/server.py`, `AdminClinicians.jsx`, `AuthPortals.jsx`):**
   - Added salted stdlib `scrypt` (`n=2**14, r=8, p=1`) credential persistence in gitignored `data/interim/clinicians_store.json` (persistent beside `sys.executable` when frozen).
   - Endpoints: `GET /api/clinicians` (hashes/salts stripped), `POST /api/clinicians`, `DELETE /api/clinicians/{id}`, `POST /api/auth/clinician-login` (constant-time `hmac.compare_digest`, returns `401` on bad credentials or removed accounts).
-  - Seeded default local demo clinician (`clinician@carepath.local` / `CarePath2026!`); Admin can add new IDs/passwords or remove any clinician with inline confirmation, immediately revoking sign-in access.
+  - Seeded a default local demo clinician (password removed from docs — rotate/delete that account); Admin can add new IDs/passwords or remove any clinician with inline confirmation, immediately revoking sign-in access.
 - **Admin All Patients & Live Patient Analytics (`AdminPatientsAnalytics.jsx`, `ml_pipeline/local_store.py`, `ml_pipeline/server.py`):**
   - Persistent shared patient store (`data/interim/patients_store.json`, seeded with 3 illustrative simulation presets) synced across Clinician & Admin (`GET/POST /api/patients`, `DELETE /api/patients/{id}`, `GET /api/patients/analytics`, `POST /api/patients/batch-evaluate`).
   - Live analytics computed across all patients: Demographics (Sex & Units), Symptom Prevalence, 9 Clinical Threshold Flags, **all 17 numeric feature statistics** (`mean`, `min`, `max`, `n`), **Live Batch Risk Distribution** across all 4 conditions (`High/Mod/Low`), searchable patient table, full-feature `Inspect` modal, `Delete`, and **de-identified CSV export**.

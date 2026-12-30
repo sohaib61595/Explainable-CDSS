@@ -11,6 +11,14 @@ An offline, CPU-only, leakage-free clinical decision support system engineered f
 ## 1. Quick Start (≤ 10 Commands)
 
 ```powershell
+# 0. First run only: create accounts (no default passwords exist).
+#    Set strong passwords (>=10 chars) before first launch; accounts are
+#    seeded into gitignored data/interim/clinicians_store.json.
+$env:CDSS_ADMIN_PASSWORD = "<choose-a-strong-admin-password>"
+$env:CDSS_CLINICIAN_PASSWORD = "<choose-a-strong-clinician-password>"
+# Optional ID overrides: CDSS_ADMIN_ID / CDSS_CLINICIAN_ID
+# (defaults: admin@carepath.local / clinician@carepath.local)
+
 # 1. Install package + Streamlit + dev tooling
 pip install -e ".[streamlit_alt,dev]"
 
