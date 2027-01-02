@@ -132,13 +132,13 @@ export default function AdminClinicians() {
           </div>
           <div>
             <label className="block text-xs font-semibold text-on-surface mb-1">
-              Password (min 6 chars) *
+              Password (min 10 chars) *
             </label>
             <div className="relative">
               <input
                 type={showPw ? "text" : "password"}
                 required
-                minLength={6}
+                minLength={10}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Set password"

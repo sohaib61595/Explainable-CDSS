@@ -1,0 +1,51 @@
+# CarePath CDSS FastAPI backend for a Docker host (Render / Railway / HF Spaces).
+# The React frontend is deployed separately on Vercel and proxies /api here.
+# Required env at runtime:
+#   CDSS_ADMIN_PASSWORD      (>=10 chars; seeds the admin account on first launch)
+#   CDSS_CLINICIAN_PASSWORD  (>=10 chars; seeds the clinician account)
+#   CDSS_CORS_ORIGINS        e.g. https://explainable-cdss.vercel.app
+# Optional:
+#   CDSS_DATA_DIR            persistent volume path for patient/clinician stores
+#                            and the audit log (defaults to data/interim + reports/)
+#   PORT                     injected by the host (defaults to 8000)
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PORT=8000
+
+WORKDIR /app
+
+# libgomp1: OpenMP runtime required by LightGBM (and XGBoost/CatBoost) wheels.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements-backend.txt ./
+RUN pip install --upgrade pip \
+    && pip install -r requirements-backend.txt \
+    && pip install --no-deps xgboost==3.2.0
+
+COPY VERSION ./
+COPY configs/ ./configs/
+COPY src/ ./src/
+COPY ml_pipeline/ ./ml_pipeline/
+COPY models/ ./models/
+COPY reports/ ./reports/
+
+# Native binary .joblib pipelines & surrogates are committed directly under models/.
+# Writable runtime dirs (patient/clinician stores, audit chain).
+# Volumes mount root-owned, so entrypoint re-chowns CDSS_DATA_DIR then drops to appuser.
+RUN mkdir -p data/interim reports /data \
+    && useradd --create-home appuser \
+    && chown -R appuser:appuser /app /data
+COPY docker-entrypoint.sh /app/docker-entrypoint.sh
+RUN chmod +x /app/docker-entrypoint.sh
+ENTRYPOINT ["/app/docker-entrypoint.sh"]
+
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s \
+    CMD python -c "import os,urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\",\"8000\")}/api/health', timeout=4)"
+
+CMD ["sh", "-c", "uvicorn ml_pipeline.server:app --host 0.0.0.0 --port ${PORT:-8000}"]

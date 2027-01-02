@@ -42,7 +42,10 @@ COHORT_DATA_METADATA: Dict[str, Dict[str, str]] = {
 def generate_per_module_model_cards(out_dir: Optional[Path] = None) -> Dict[str, Any]:
     """Assemble per-module Model Cards strictly from live executed P5, P6, P7 & bundle JSONs."""
     m_dir = PROJECT_ROOT / "reports" / "metrics"
-    version = (PROJECT_ROOT / "docs" / "VERSION").read_text(encoding="utf-8").strip()
+    ver_file = PROJECT_ROOT / "VERSION"
+    if not ver_file.exists():
+        ver_file = PROJECT_ROOT / "docs" / "VERSION"
+    version = ver_file.read_text(encoding="utf-8").strip() if ver_file.exists() else "2.5.1"
     p5 = json.loads((m_dir / "p5_model_selection.json").read_text(encoding="utf-8"))
     p6 = json.loads((m_dir / "p6_subgroups.json").read_text(encoding="utf-8"))
     p7 = json.loads((m_dir / "p7_explainability_summary.json").read_text(encoding="utf-8"))

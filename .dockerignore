@@ -1,0 +1,22 @@
+.git
+.github
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+react_app/node_modules
+react_app/dist
+tests
+tools
+notebooks
+docs
+desktop
+scripts
+*.exe
+*.zip
+# Never bake local patient/clinician stores or audit logs into the image
+data/interim/*.json
+reports/audit*.jsonl
+*.jsonl
+*.log

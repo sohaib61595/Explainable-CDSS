@@ -13,7 +13,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY pyproject.toml README.md CITATION.cff ./
+COPY pyproject.toml README.md VERSION ./
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir ".[streamlit_alt]"
 
@@ -22,8 +22,6 @@ COPY src/ ./src/
 COPY ml_pipeline/ ./ml_pipeline/
 COPY models/ ./models/
 COPY reports/ ./reports/
-COPY docs/ ./docs/
-COPY data_cards/ ./data_cards/
 COPY react_app/dist/ ./react_app/dist/
 
 EXPOSE 8501 8000

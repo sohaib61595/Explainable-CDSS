@@ -36,7 +36,10 @@ CONTRAINDICATIONS_MAP: Dict[str, str] = {
 def generate_per_module_ai_care_labels(out_dir: Optional[Path] = None) -> Dict[str, Any]:
     """Generate dynamic one-page AI Care Labels directly from P5/P6/P7 executed metrics JSONs."""
     m_dir = PROJECT_ROOT / "reports" / "metrics"
-    version = (PROJECT_ROOT / "docs" / "VERSION").read_text(encoding="utf-8").strip()
+    ver_file = PROJECT_ROOT / "VERSION"
+    if not ver_file.exists():
+        ver_file = PROJECT_ROOT / "docs" / "VERSION"
+    version = ver_file.read_text(encoding="utf-8").strip() if ver_file.exists() else "2.5.1"
     p5 = json.loads((m_dir / "p5_model_selection.json").read_text(encoding="utf-8"))
     p6 = json.loads((m_dir / "p6_subgroups.json").read_text(encoding="utf-8"))
     p7 = json.loads((m_dir / "p7_explainability_summary.json").read_text(encoding="utf-8"))

@@ -85,13 +85,14 @@ export default function ClinicianDashboard({
 
   const evCards = prediction?.evidence_cards || [];
 
-  // Real deployed nested-CV AUC-ROC values from /api/models-info
+  // Real deployed CV AUC-ROC values from /api/models-info (fallback to nested-CV)
+  const deployedSummary = modelsInfo?.summary || {};
   const p5 = modelsInfo?.p5_model_selection || {};
   const trendBars = [
-    { label: "HF", sub: "CatBoost", val: p5.heart_failure?.models?.catboost?.nested_cv_roc_auc_mean ?? null },
-    { label: "DM", sub: "XGBoost", val: p5.diabetes_early?.models?.xgb?.nested_cv_roc_auc_mean ?? null },
-    { label: "CKD*", sub: "LightGBM", val: p5.ckd?.models?.lgbm?.nested_cv_roc_auc_mean ?? null },
-    { label: "ED†", sub: "LightGBM", val: p5.ed_triage?.models?.lgbm?.nested_cv_roc_auc_mean ?? null },
+    { label: "HF", sub: "CatBoost", val: deployedSummary.pakistan_heart_failure?.metrics?.roc_auc ?? p5.heart_failure?.models?.catboost?.nested_cv_roc_auc_mean ?? null },
+    { label: "DM", sub: "XGBoost", val: deployedSummary.early_stage_diabetes?.metrics?.roc_auc ?? p5.diabetes_early?.models?.xgb?.nested_cv_roc_auc_mean ?? null },
+    { label: "CKD*", sub: "LightGBM", val: deployedSummary.chronic_kidney_disease?.metrics?.roc_auc ?? p5.ckd?.models?.lgbm?.nested_cv_roc_auc_mean ?? null },
+    { label: "ED†", sub: "LightGBM", val: deployedSummary.triage_acuity?.metrics?.roc_auc ?? p5.ed_triage?.models?.lgbm?.nested_cv_roc_auc_mean ?? null },
   ];
 
   const cMap = {
@@ -225,7 +226,7 @@ export default function ClinicianDashboard({
                 <div className="space-y-4">
                   {diseasesSorted.map((d, idx) => {
                     const meta = cMap[d.id];
-                    const auc = meta ? p5[meta.key]?.models?.[meta.fam]?.nested_cv_roc_auc_mean : null;
+                    const auc = deployedSummary[d.id]?.metrics?.roc_auc ?? (meta ? p5[meta.key]?.models?.[meta.fam]?.nested_cv_roc_auc_mean : null);
                     return (
                       <div key={d.id}>
                         <div className="flex items-center justify-between gap-2 text-xs mb-1.5">
@@ -248,7 +249,7 @@ export default function ClinicianDashboard({
                         </div>
                         {auc != null && (
                           <div className="text-[10px] font-mono text-outline mt-1">
-                            {d.model_family} · Nested-CV AUC {Number(auc).toFixed(4)}
+                            {d.model_family} · Deployed CV AUC {Number(auc).toFixed(4)}
                           </div>
                         )}
                       </div>
@@ -402,7 +403,7 @@ export default function ClinicianDashboard({
             </h3>
             <span className="text-[10px] font-mono text-outline">Nested-CV</span>
           </div>
-          <svg viewBox="0 0 260 135" className="w-full h-36" role="img" aria-label="Deployed nested-CV AUC-ROC across four cohorts">
+          <svg viewBox="0 0 260 135" className="w-full h-36" role="img" aria-label="Deployed CV AUC-ROC across four cohorts">
             <defs>
               <linearGradient id="cpArea" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#0E6254" stopOpacity="0.22" />

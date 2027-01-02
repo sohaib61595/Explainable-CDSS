@@ -1,0 +1,20 @@
+# CarePath CDSS backend-only runtime dependencies (Docker host deployment).
+# Slim subset of pyproject.toml: no Streamlit, Optuna, LIME, InterpretML,
+# matplotlib/plotly, or desktop tooling. LightGBM/XGBoost/CatBoost are kept
+# because the trained pipeline joblibs unpickle those estimator classes.
+fastapi==0.136.1
+uvicorn==0.48.0
+pydantic==2.13.4
+pyyaml==6.0.3
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.8.0
+joblib
+pandera==0.36.0
+shap==0.51.0
+lightgbm==4.6.0
+catboost==1.2.10
+# xgboost==3.2.0 is installed separately with --no-deps in Dockerfile.backend:
+# its default install pulls a ~337 MB nvidia-nccl-cu12 CUDA wheel that this
+# CPU-only backend never uses (numpy/scipy above cover its runtime needs).

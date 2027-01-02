@@ -9,7 +9,7 @@ Why:
 
 from pathlib import Path
 
-__version__: str = (
-    (Path(__file__).resolve().parents[2] / "docs" / "VERSION").read_text(encoding="utf-8").strip()
-)
+_ROOT = Path(__file__).resolve().parents[2]
+_VERSION_PATH = _ROOT / "VERSION" if (_ROOT / "VERSION").exists() else _ROOT / "docs" / "VERSION"
+__version__: str = _VERSION_PATH.read_text(encoding="utf-8").strip() if _VERSION_PATH.exists() else "2.5.1"
 __all__ = ["__version__"]

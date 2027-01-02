@@ -1,0 +1,21 @@
+# Render Blueprint: CarePath CDSS backend (Docker).
+# Frontend stays on Vercel (explainable-cdss.vercel.app) and proxies /api here.
+services:
+  - type: web
+    name: carepath-cdss-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile.backend
+    branch: main
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: CDSS_ADMIN_PASSWORD
+        sync: false
+      - key: CDSS_CLINICIAN_PASSWORD
+        sync: false
+      - key: CDSS_CORS_ORIGINS
+        value: https://explainable-cdss.vercel.app
+      # Free plan has no persistent disk: stores reset on spin-down/redeploy.
+      # On a paid plan, attach a disk at /data and set CDSS_DATA_DIR=/data.
+      - key: CDSS_DATA_DIR
+        value: /data

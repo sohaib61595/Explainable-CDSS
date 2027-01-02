@@ -220,12 +220,20 @@ export default function PrimaryRiskSummary({
               const pw = wk ? p5Sel?.models?.[wk] : null;
               const primary = p5Dep || pw;
               const labelKey = p5Dep ? depKey : wk;
-              if (!primary) return null;
+              const deployed = modelsInfo?.summary?.[primaryDisease?.id]?.metrics;
+              if (!primary && deployed?.roc_auc == null) return null;
               return (
                 <>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 border border-emerald-200 font-bold">
-                    AUC-ROC ({labelKey}): {Number(primary.nested_cv_roc_auc_mean).toFixed(4)} [{Number(primary.roc_auc_95ci?.[0] ?? 0).toFixed(3)}–{Number(primary.roc_auc_95ci?.[1] ?? 0).toFixed(3)}]
-                  </span>
+                  {deployed?.roc_auc != null && (
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 border border-emerald-200 font-bold">
+                      Deployed CV AUC-ROC: {Number(deployed.roc_auc).toFixed(4)} [{Number(deployed.roc_auc_95ci?.[0] ?? 0).toFixed(3)}–{Number(deployed.roc_auc_95ci?.[1] ?? 0).toFixed(3)}]
+                    </span>
+                  )}
+                  {primary && (
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant">
+                      Nested-CV ({labelKey}): {Number(primary.nested_cv_roc_auc_mean).toFixed(4)}
+                    </span>
+                  )}
                   {pw && wk !== labelKey && (
                     <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant">
                       1-SE ({wk}): {Number(pw.nested_cv_roc_auc_mean).toFixed(4)}

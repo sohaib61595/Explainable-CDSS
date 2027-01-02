@@ -4,6 +4,32 @@
  * evidence retrieval, and SHA-256 audit backend.
  */
 
+const TOKEN_KEY = "carepath_cdss_token_v1";
+
+export const getAuthToken = () => {
+  try {
+    return window.sessionStorage.getItem(TOKEN_KEY) || "";
+  } catch {
+    return "";
+  }
+};
+
+export const setAuthToken = (token) => {
+  try {
+    if (token) window.sessionStorage.setItem(TOKEN_KEY, token);
+    else window.sessionStorage.removeItem(TOKEN_KEY);
+  } catch { /* restricted context */ }
+};
+
+export async function apiFetch(url, options = {}) {
+  const token = getAuthToken();
+  const headers = { ...(options.headers || {}) };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const res = await fetch(url, { ...options, headers });
+  if (res.status === 401) setAuthToken(null);
+  return res;
+}
+
 export const getApiBase = () => {
   if (typeof window !== "undefined" && window.location) {
     const port = window.location.port;
@@ -160,7 +186,7 @@ export async function predictCDSS(patient, viewerRole = "clinician", killSwitchA
     : "Local Python ML inference backend (127.0.0.1:8000) unreachable — start backend via 'uvicorn ml_pipeline.server:app --host 127.0.0.1 --port 8000' (or launch Interpretable-CDSS.exe).";
 
   try {
-    const res = await fetch(`${apiBase}/api/predict`, {
+    const res = await apiFetch(`${apiBase}/api/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
@@ -270,7 +296,7 @@ export const DEFAULT_ADAPTERS_METADATA = {
 export async function fetchAdaptersMetadata() {
   const apiBase = getApiBase();
   try {
-    const res = await fetch(`${apiBase}/api/adapters`);
+    const res = await apiFetch(`${apiBase}/api/adapters`);
     if (res.ok) {
       return await res.json();
     }
@@ -283,7 +309,7 @@ export async function fetchAdaptersMetadata() {
 export async function fetchModelsInfo() {
   const apiBase = getApiBase();
   try {
-    const res = await fetch(`${apiBase}/api/models-info`);
+    const res = await apiFetch(`${apiBase}/api/models-info`);
     if (res.ok) {
       return await res.json();
     }
@@ -296,7 +322,7 @@ export async function fetchModelsInfo() {
 export async function fetchAuditChain() {
   const apiBase = getApiBase();
   try {
-    const res = await fetch(`${apiBase}/api/audit`);
+    const res = await apiFetch(`${apiBase}/api/audit`);
     if (res.ok) {
       return await res.json();
     }
@@ -307,14 +333,14 @@ export async function fetchAuditChain() {
 }
 
 export async function fetchClinicians() {
-  const res = await fetch(`${getApiBase()}/api/clinicians`);
+  const res = await apiFetch(`${getApiBase()}/api/clinicians`);
   if (!res.ok) throw new Error("Failed to load clinicians");
   const data = await res.json();
   return data.clinicians || [];
 }
 
 export async function addClinician(payload) {
-  const res = await fetch(`${getApiBase()}/api/clinicians`, {
+  const res = await apiFetch(`${getApiBase()}/api/clinicians`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -325,7 +351,7 @@ export async function addClinician(payload) {
 }
 
 export async function removeClinician(id) {
-  const res = await fetch(`${getApiBase()}/api/clinicians/${encodeURIComponent(id)}`, {
+  const res = await apiFetch(`${getApiBase()}/api/clinicians/${encodeURIComponent(id)}`, {
     method: "DELETE",
   });
   const data = await res.json().catch(() => ({}));
@@ -333,20 +359,29 @@ export async function removeClinician(id) {
   return data;
 }
 
-export async function loginClinician(id, password) {
-  const res = await fetch(`${getApiBase()}/api/auth/clinician-login`, {
+export async function login(id, password) {
+  const res = await fetch(`${getApiBase()}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id, password }),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.detail || "Invalid clinician ID or password");
+  if (!res.ok) throw new Error(data.detail || "Invalid ID or password");
+  setAuthToken(data.token);
   return data.user;
+}
+
+export const loginClinician = login;
+
+export async function logout() {
+  try { await apiFetch(`${getApiBase()}/api/auth/logout`, { method: "POST" }); } catch { /* offline */ }
+  setAuthToken(null);
 }
 
 export async function fetchPatients() {
   try {
-    const res = await fetch(`${getApiBase()}/api/patients`);
+    const res = await apiFetch(`${getApiBase()}/api/patients`);
+    if (res.status === 401) throw new Error("Session expired. Please sign in again.");
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data.patients)) return data.patients;
@@ -359,7 +394,7 @@ export async function fetchPatients() {
 
 export async function savePatient(patient) {
   try {
-    const res = await fetch(`${getApiBase()}/api/patients`, {
+    const res = await apiFetch(`${getApiBase()}/api/patients`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(patient),
@@ -375,7 +410,7 @@ export async function savePatient(patient) {
 }
 
 export async function deletePatient(id) {
-  const res = await fetch(`${getApiBase()}/api/patients/${encodeURIComponent(id)}`, {
+  const res = await apiFetch(`${getApiBase()}/api/patients/${encodeURIComponent(id)}`, {
     method: "DELETE",
   });
   const data = await res.json().catch(() => ({}));
@@ -384,13 +419,13 @@ export async function deletePatient(id) {
 }
 
 export async function fetchPatientAnalytics() {
-  const res = await fetch(`${getApiBase()}/api/patients/analytics`);
+  const res = await apiFetch(`${getApiBase()}/api/patients/analytics`);
   if (!res.ok) throw new Error("Failed to load patient analytics");
   return await res.json();
 }
 
 export async function runBatchEvaluatePatients() {
-  const res = await fetch(`${getApiBase()}/api/patients/batch-evaluate`, {
+  const res = await apiFetch(`${getApiBase()}/api/patients/batch-evaluate`, {
     method: "POST",
   });
   if (!res.ok) throw new Error("Batch evaluation failed");
