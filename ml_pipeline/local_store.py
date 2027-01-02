@@ -220,6 +220,61 @@ def _seed_accounts_from_env() -> List[Dict[str, Any]]:
     return seeded
 
 
+_SEED_SYNC_DONE = False
+
+
+def _sync_seed_passwords_from_env(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Keep seeded admin/clinician passwords in sync with env vars.
+
+    Hosted deploys (Railway/Render) manage CDSS_ADMIN_PASSWORD /
+    CDSS_CLINICIAN_PASSWORD as platform variables; rotating them there must
+    rotate the seeded accounts too, otherwise a persistent volume keeps the
+    first-seeded password forever with no reset path. Only the two seeded
+    IDs are touched; admin-created clinicians are preserved. Env values
+    shorter than MIN_PASSWORD_LENGTH are ignored here (seeding still raises
+    on first run) so a misconfigured variable cannot lock out or weaken
+    existing accounts.
+    """
+    specs = [
+        ("CDSS_ADMIN_ID", "admin@carepath.local", "System Administrator", "CDSS_ADMIN_PASSWORD", "admin"),
+        ("CDSS_CLINICIAN_ID", "clinician@carepath.local", "Clinician", "CDSS_CLINICIAN_PASSWORD", "clinician"),
+    ]
+    global _SEED_SYNC_DONE
+    if _SEED_SYNC_DONE:
+        return records
+    _SEED_SYNC_DONE = True
+    changed = False
+    for id_env, default_id, name, pw_env, role in specs:
+        password = os.environ.get(pw_env, "")
+        if len(password) < MIN_PASSWORD_LENGTH:
+            continue
+        cid = os.environ.get(id_env, default_id).strip().lower()
+        rec = next((r for r in records if r.get("id", "").lower() == cid), None)
+        if rec is None:
+            salt_hex, pw_hash = _hash_password(password)
+            records.append({
+                "id": cid,
+                "name": name,
+                "unit": "Primary Care Unit",
+                "role": role,
+                "salt": salt_hex,
+                "password_hash": pw_hash,
+                "created_at": _utc_now(),
+                "active": True,
+            })
+            changed = True
+            continue
+        _, check_hash = _hash_password(password, salt_hex=rec["salt"])
+        if not hmac.compare_digest(check_hash, rec["password_hash"]):
+            rec["salt"], rec["password_hash"] = _hash_password(password)
+            rec["role"] = role
+            rec["active"] = True
+            changed = True
+    if changed:
+        _atomic_write_json(CLINICIANS_FILE, records)
+    return records
+
+
 def _load_clinicians_raw() -> List[Dict[str, Any]]:
     if not CLINICIANS_FILE.exists():
         seeded = _seed_accounts_from_env()
@@ -227,9 +282,10 @@ def _load_clinicians_raw() -> List[Dict[str, Any]]:
         return seeded
     try:
         data = json.loads(CLINICIANS_FILE.read_text(encoding="utf-8"))
-        return data if isinstance(data, list) else []
+        records = data if isinstance(data, list) else []
     except (OSError, json.JSONDecodeError):
         return []
+    return _sync_seed_passwords_from_env(records)
 
 
 def list_clinicians() -> List[Dict[str, Any]]:
