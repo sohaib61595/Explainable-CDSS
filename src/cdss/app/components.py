@@ -47,8 +47,8 @@ COHORT_TRAINING_POPULATIONS: Dict[str, str] = {
     "diabetes_early": "Trained on 520 patients, Sylhet, Bangladesh (Regional proxy; 61.5% hospital sample)",
     "chronic_kidney_disease": "Trained on 400 patients, Apollo Hospitals, Tamil Nadu, India (2015)",
     "ckd": "Trained on 400 patients, Apollo Hospitals, Tamil Nadu, India (2015)",
-    "triage_acuity": "SYNTHETIC DEMO — 3,827 acuity rows expanded from 222 MIMIC-IV-ED stays (US); pipeline test only",
-    "ed_triage": "SYNTHETIC DEMO — 3,827 acuity rows expanded from 222 MIMIC-IV-ED stays (US); pipeline test only",
+    "triage_acuity": "Trained on 270,814 complete-vitals adult ED visits, Yale-New Haven Health System, USA (Hong et al., 2018, CC BY 4.0)",
+    "ed_triage": "Trained on 270,814 complete-vitals adult ED visits, Yale-New Haven Health System, USA (Hong et al., 2018, CC BY 4.0)",
 }
 
 

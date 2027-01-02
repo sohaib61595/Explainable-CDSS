@@ -234,6 +234,11 @@ export default function PrimaryRiskSummary({
                 </>
               );
             })()}
+            {primaryDisease?.cohort_tag === "US ED (YALE 2018)" && (
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-50 text-sky-900 border border-sky-200 font-bold">
+                US ED · Yale 2018 (n=270,814)
+              </span>
+            )}
             {primaryDisease?.is_synthetic && (
               <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-rose-100 text-rose-900 border border-rose-300 font-bold">
                 SYNTHETIC (§3.4 Pipeline Test Cohort)

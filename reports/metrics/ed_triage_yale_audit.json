@@ -1,0 +1,79 @@
+{
+  "source_file": "datasets/Yale_ED_Triage_Hong2018.parquet",
+  "source_sha256": "3c02a367a2b74af11d5cf1ad11ab552ef6d31b16a1b2272ea6704bc674d5fada",
+  "citation": "Hong et al. (2018), PLoS ONE 13(7): e0201016, DOI: 10.1371/journal.pone.0201016, CC BY 4.0",
+  "synthetic": false,
+  "total_rows": 560486,
+  "esi_labeled_rows": 558029,
+  "complete_6_vitals_rows": 270814,
+  "complete_6_vitals_prevalence": 0.2528,
+  "mnar_sensitivity_all_labeled": {
+    "n_rows": 558029,
+    "holdout_roc_auc": 0.7552,
+    "holdout_brier": 0.1718,
+    "note": "Higher AUC on all 558,029 rows reflects MNAR vital-entry bypass during ESI-1 resuscitations (86.5\u201391.4% missing); NOT used for bedside deployment."
+  },
+  "cross_site_leave_one_ed_out": {
+    "holdout_site_A": {
+      "n_train": 109402,
+      "n_test": 161412,
+      "test_prevalence": 0.3449,
+      "roc_auc": 0.7155,
+      "brier": 0.249,
+      "log_loss": 0.7783,
+      "ece": 0.2251
+    },
+    "holdout_site_B": {
+      "n_train": 202679,
+      "n_test": 68135,
+      "test_prevalence": 0.1627,
+      "roc_auc": 0.7612,
+      "brier": 0.1188,
+      "log_loss": 0.3975,
+      "ece": 0.0882
+    },
+    "holdout_site_C": {
+      "n_train": 229547,
+      "n_test": 41267,
+      "test_prevalence": 0.0413,
+      "roc_auc": 0.7834,
+      "brier": 0.1167,
+      "log_loss": 0.3968,
+      "ece": 0.2581
+    }
+  },
+  "eda_admission_secondary_benchmark": {
+    "target": "disposition == 'Admit'",
+    "cohort": "complete_6_triage_vitals",
+    "n_rows": 270814,
+    "prevalence": 0.2452,
+    "holdout_roc_auc": 0.7781,
+    "holdout_auprc": 0.569,
+    "holdout_brier": 0.1468,
+    "holdout_log_loss": 0.4574
+  },
+  "single_feature_auroc_scan": {
+    "age": 0.6193,
+    "sex": 0.5408,
+    "temperature": 0.5245,
+    "heartrate": 0.5569,
+    "resprate": 0.5254,
+    "o2sat": 0.5971,
+    "sbp": 0.5091,
+    "dbp": 0.5119,
+    "cc_chest_pain": 0.5354,
+    "cc_dyspnea": 0.5273,
+    "cc_abd_pain": 0.5316,
+    "cc_altered_mental": 0.5182,
+    "cc_trauma": 0.5001
+  },
+  "shuffled_label_cv_auc": 0.4957,
+  "archetype_monotonicity": {
+    "healthy_prob_pct": 8.65,
+    "moderate_prob_pct": 44.62,
+    "critical_prob_pct": 98.44,
+    "strictly_increasing": true
+  },
+  "selected_1se_model": "lgbm",
+  "deployed_treeshap_model": "lgbm"
+}

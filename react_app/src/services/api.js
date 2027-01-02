@@ -243,10 +243,10 @@ export const DEFAULT_ADAPTERS_METADATA = {
     }
   ],
   form_fields: [
-    { key: "age", field_type: "int", unit: "years", valid_range: [1, 115], default_value: 55, label_en: "Patient Age", label_ur: "مریض کی عمر", group: "demographics", used_by_diseases: ["chronic_kidney_disease", "early_stage_diabetes", "pakistan_heart_failure"] },
-    { key: "sex", field_type: "category", unit: "class", valid_range: [0, 1], category_options: ["Male", "Female"], default_value: "Male", label_en: "Biological Sex", label_ur: "جنس", group: "demographics", used_by_diseases: ["early_stage_diabetes"] },
+    { key: "age", field_type: "int", unit: "years", valid_range: [1, 115], default_value: 55, label_en: "Patient Age", label_ur: "مریض کی عمر", group: "demographics", used_by_diseases: ["chronic_kidney_disease", "early_stage_diabetes", "pakistan_heart_failure", "triage_acuity"] },
+    { key: "sex", field_type: "category", unit: "class", valid_range: [0, 1], category_options: ["Male", "Female"], default_value: "Male", label_en: "Biological Sex", label_ur: "جنس", group: "demographics", used_by_diseases: ["early_stage_diabetes", "triage_acuity"] },
     { key: "sys", field_type: "float", unit: "mmHg", valid_range: [40, 260], default_value: 130, label_en: "Systolic Blood Pressure", label_ur: "سسٹولک بلڈ پریشر", group: "vitals", used_by_diseases: ["pakistan_heart_failure", "triage_acuity"] },
-    { key: "dia", field_type: "float", unit: "mmHg", valid_range: [20, 160], default_value: 80, label_en: "Diastolic Blood Pressure", label_ur: "ڈائیسٹولک بلڈ پریشر", group: "vitals", used_by_diseases: ["chronic_kidney_disease"] },
+    { key: "dia", field_type: "float", unit: "mmHg", valid_range: [20, 160], default_value: 80, label_en: "Diastolic Blood Pressure", label_ur: "ڈائیسٹولک بلڈ پریشر", group: "vitals", used_by_diseases: ["chronic_kidney_disease", "triage_acuity"] },
     { key: "hr", field_type: "float", unit: "bpm", valid_range: [20, 240], default_value: 80, label_en: "Heart Rate", label_ur: "دل کی دھڑکن", group: "vitals", used_by_diseases: ["triage_acuity"] },
     { key: "rr", field_type: "float", unit: "/min", valid_range: [4, 60], default_value: 18, label_en: "Respiratory Rate", label_ur: "سانس کی رفتار", group: "vitals", used_by_diseases: ["triage_acuity"] },
     { key: "spo2", field_type: "float", unit: "%", valid_range: [40, 100], default_value: 98, label_en: "Pulse Oximetry SpO2", label_ur: "آکسیجن کی سطح", group: "vitals", used_by_diseases: ["triage_acuity"] },
@@ -262,7 +262,7 @@ export const DEFAULT_ADAPTERS_METADATA = {
     { key: "edema", field_type: "binary", unit: "bool", valid_range: [0, 1], default_value: 0, label_en: "Pedal / Ankle Edema", label_ur: "پاؤں کی سوجن", group: "symptoms", used_by_diseases: ["chronic_kidney_disease"] },
     { key: "polyuria", field_type: "binary", unit: "bool", valid_range: [0, 1], default_value: 0, label_en: "Polyuria (Excessive Urination)", label_ur: "پیشاب کی زیادتی", group: "symptoms", used_by_diseases: ["early_stage_diabetes"] },
     { key: "fatigue", field_type: "binary", unit: "bool", valid_range: [0, 1], default_value: 0, label_en: "Asthenia / Chronic Weakness", label_ur: "کمزوری اور تھکاوٹ", group: "symptoms", used_by_diseases: ["early_stage_diabetes"] },
-    { key: "dyspnea", field_type: "binary", unit: "bool", valid_range: [0, 1], default_value: 0, label_en: "Exertional Dyspnea", label_ur: "سانس پھولنا", group: "symptoms", used_by_diseases: ["pakistan_heart_failure"] },
+    { key: "dyspnea", field_type: "binary", unit: "bool", valid_range: [0, 1], default_value: 0, label_en: "Exertional Dyspnea", label_ur: "سانس پھولنا", group: "symptoms", used_by_diseases: ["pakistan_heart_failure", "triage_acuity"] },
     { key: "chestTightness", field_type: "binary", unit: "bool", valid_range: [0, 1], default_value: 0, label_en: "Chest Tightness / Pain", label_ur: "سینے میں دباؤ یا درد", group: "symptoms", used_by_diseases: ["triage_acuity"] }
   ]
 };

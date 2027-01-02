@@ -332,7 +332,7 @@ export default function ClinicianDashboard({
               </>
             ) : (
               <>
-                <strong>Research Notice (§9 &amp; Provenance):</strong> Not a medical device or diagnosis. Only Heart Failure (Faisalabad, n=299) is Pakistani; CKD shows near-separable circularity (slope 9.553); Diabetes requires prior-shift recalibration; ED Triage is <strong>SYNTHETIC</strong>.
+                <strong>Research Notice (§9 &amp; Provenance):</strong> Not a medical device or diagnosis. Only Heart Failure (Faisalabad, n=299) is Pakistani; CKD shows near-separable circularity (slope 9.553); Diabetes requires prior-shift recalibration; ED Triage is US hospital data (Yale 2018, n=270,814).
               </>
             )}
           </span>
@@ -462,7 +462,7 @@ export default function ClinicianDashboard({
             })}
           </svg>
           <p className="text-[10px] text-outline mt-2 leading-relaxed">
-            *CKD near-separable circularity. †ED Triage is SYNTHETIC pipeline cohort.
+            *CKD near-separable circularity. †ED Triage is US hospital data (Yale-New Haven ED, Hong 2018; n=270,814).
           </p>
         </div>
       </div>

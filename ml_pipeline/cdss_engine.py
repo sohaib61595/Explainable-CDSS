@@ -104,7 +104,8 @@ PROVENANCE_CAVEAT = (
     "Regional / South-Asian Applicability Notice (§3): Only the Heart Failure cohort "
     "(Faisalabad Institute of Cardiology & Allied Hospital, Pakistan) contains locally collected Pakistani data. "
     "Early Diabetes is from Sylhet, Bangladesh; CKD is from Apollo Hospitals, Tamil Nadu, India; "
-    "ED Triage is from MIMIC-IV ED (USA). Pending prospective Pakistani validation (e.g., HAAZIQ)."
+    "ED Triage is from Yale-New Haven Health System, USA (Hong et al., 2018, CC BY 4.0; real adult visits). "
+    "Pending prospective Pakistani validation (e.g., HAAZIQ)."
 )
 
 
@@ -250,25 +251,38 @@ def _build_hf_input_df(patient: dict, meta: dict) -> pd.DataFrame:
     return pd.DataFrame([row])[cols]
 
 
-def _build_triage_input_df(patient: dict) -> pd.DataFrame:
+def _build_triage_input_df(patient: dict, meta: Optional[dict] = None) -> pd.DataFrame:
+    age = float(patient.get("age", 49))
+    is_female = str(patient.get("sex", "male")).strip().lower() == "female"
+    sex_val = 0.0 if is_female else 1.0
     sys_bp = float(patient.get("sys", 130))
     dia_bp = float(patient.get("dia", 80))
     hr = float(patient.get("hr", 80))
     rr = float(patient.get("rr", 18))
     spo2 = float(patient.get("spo2", 98))
     temp = float(patient.get("temp", 98.4))
-    chest = bool(patient.get("chestTightness", False))
-    dyspnea = bool(patient.get("dyspnea", False))
-    pain = 7.0 if chest else (4.0 if dyspnea else 0.0)
-    cc_parts = []
-    if chest:
-        cc_parts.append("Chest pain")
-    if dyspnea:
-        cc_parts.append("Dyspnea")
-    cc = "; ".join(cc_parts) if cc_parts else "Routine follow-up"
-    # Matches exact 11-column headerless triage.csv layout parsed by TriageFeatureExtractor
-    row = [0, 0, temp, hr, rr, spo2, sys_bp, dia_bp, pain, np.nan, cc]
-    return pd.DataFrame([row])
+    chest = 1.0 if bool(patient.get("chestTightness", False)) else 0.0
+    dyspnea = 1.0 if bool(patient.get("dyspnea", False)) else 0.0
+    abd_pain = 1.0 if bool(patient.get("abdominalPain", False)) else 0.0
+    ams = 1.0 if bool(patient.get("alteredMentalStatus", False)) else 0.0
+    trauma = 1.0 if bool(patient.get("trauma", False)) else 0.0
+    row = {
+        "age": age,
+        "sex": sex_val,
+        "temperature": temp,
+        "heartrate": hr,
+        "resprate": rr,
+        "o2sat": spo2,
+        "sbp": sys_bp,
+        "dbp": dia_bp,
+        "cc_chest_pain": chest,
+        "cc_dyspnea": dyspnea,
+        "cc_abd_pain": abd_pain,
+        "cc_altered_mental": ams,
+        "cc_trauma": trauma,
+    }
+    cols = (meta or {}).get("base_features") or list(row.keys())
+    return pd.DataFrame([row])[cols]
 
 
 def predict_patient(patient_data: dict) -> dict:
@@ -312,7 +326,7 @@ def predict_patient(patient_data: dict) -> dict:
     ckd_df = _build_ckd_input_df(patient_data, METADATA["chronic_kidney_disease"])
     dm_df = _build_diabetes_input_df(patient_data, METADATA["early_stage_diabetes"])
     hf_df = _build_hf_input_df(patient_data, METADATA["pakistan_heart_failure"])
-    tri_df = _build_triage_input_df(patient_data)
+    tri_df = _build_triage_input_df(patient_data, METADATA["triage_acuity"])
 
     raw_dfs = {
         "chronic_kidney_disease": ckd_df,
@@ -424,10 +438,10 @@ def predict_patient(patient_data: dict) -> dict:
         {
             "id": "triage_acuity",
             "short_id": "ed",
-            "name": "Emergency Department Triage Acuity (ESI 1–2) [SYNTHETIC]",
-            "is_synthetic": True,
-            "cohort_tag": "SYNTHETIC",
-            "synthetic_disclosure": "SYNTHETIC/AUGMENTED MIMIC-IV-ED demo cohort (§3.4) — for pipeline/latency testing only, not clinical performance claims.",
+            "name": "Emergency Department Triage Acuity (ESI 1–2)",
+            "is_synthetic": False,
+            "cohort_tag": "US ED (YALE 2018)",
+            "cohort_disclosure": "Trained on 270,814 real adult complete-vitals ED visits (Yale-New Haven Health System, Hong et al. 2018, CC BY 4.0) — US hospital data, not Pakistani primary care.",
             "icd10_reference": "R57.9 / R06.0 [Symptom Triage]",
             "model_family": METADATA["triage_acuity"]["selected_family"],
             "prob": int(round(probs["triage_acuity"] * 100)),

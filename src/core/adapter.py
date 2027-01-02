@@ -126,6 +126,13 @@ class ConfigDrivenDiseaseAdapter(DatasetAdapter):
     def load_raw(self) -> pd.DataFrame:
         rel_path = self.cfg["data_source"]["filepath"]
         abs_path = rel_path if os.path.isabs(rel_path) else os.path.join(self.base_dir, rel_path)
+        if abs_path.lower().endswith(".parquet"):
+            import pyarrow.parquet as pq
+            from src.data.preprocessing import YALE_TRIAGE_RAW_COLUMNS
+
+            avail = {f.name for f in pq.ParquetFile(abs_path).schema_arrow}
+            cols = [c for c in YALE_TRIAGE_RAW_COLUMNS if c in avail]
+            return pd.read_parquet(abs_path, columns=cols if cols else None)
         has_header = bool(self.cfg["data_source"].get("has_header", True))
         if has_header:
             df = pd.read_csv(abs_path)
@@ -136,6 +143,19 @@ class ConfigDrivenDiseaseAdapter(DatasetAdapter):
     def extract_target(self, df_raw: pd.DataFrame) -> Tuple[pd.DataFrame, np.ndarray]:
         ds_cfg = self.cfg["data_source"]
         cleaner = self.cfg["preprocessing"]["cleaner_type"]
+
+        if cleaner == "yale_hong2018_triage":
+            from src.data.preprocessing import YALE_TRIAGE_VITAL_COLUMNS
+
+            esi_num = pd.to_numeric(df_raw["esi"].astype(str), errors="coerce")
+            mask = esi_num.notnull()
+            if ds_cfg.get("cohort_filter") == "complete_6_triage_vitals":
+                vcols = [c for c in YALE_TRIAGE_VITAL_COLUMNS if c in df_raw.columns]
+                if vcols:
+                    mask = mask & df_raw[vcols].notna().all(axis=1)
+            df_valid = df_raw.loc[mask].copy().reset_index(drop=True)
+            y = (esi_num.loc[mask].values <= 2.0).astype(int)
+            return df_valid, y
 
         if cleaner == "triage_extractor":
             acuity = pd.to_numeric(df_raw.iloc[:, 9], errors="coerce")
@@ -159,6 +179,10 @@ class ConfigDrivenDiseaseAdapter(DatasetAdapter):
 
     def clean_stateless(self, df_valid: pd.DataFrame) -> pd.DataFrame:
         cleaner = self.cfg["preprocessing"]["cleaner_type"]
+        if cleaner == "yale_hong2018_triage":
+            from src.data.preprocessing import _extract_yale_triage_frame
+
+            return _extract_yale_triage_frame(df_valid)
         if cleaner == "triage_extractor":
             out = pd.DataFrame(index=df_valid.index)
             out["temperature"] = pd.to_numeric(df_valid.iloc[:, 2], errors="coerce")

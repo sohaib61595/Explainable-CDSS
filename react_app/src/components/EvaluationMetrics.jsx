@@ -113,7 +113,7 @@ export default function EvaluationMetrics() {
             </thead>
             <tbody>
               {overfitRows.map((r) => {
-                const isSyn = r.dataset === "ed_triage";
+                const isYale = r.dataset === "ed_triage";
                 const badgeCls =
                   r.fit_verdict === "WELL_FITTED"
                     ? "bg-emerald-50 text-emerald-800 border-emerald-200"
@@ -124,9 +124,9 @@ export default function EvaluationMetrics() {
                   <tr key={`${r.dataset}-${r.model}`} className="border-b border-outline-variant hover:bg-surface-container-low">
                     <td className="p-2 font-semibold">
                       {r.dataset}
-                      {isSyn && (
-                        <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">
-                          SYNTHETIC
+                      {isYale && (
+                        <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-900 border border-sky-200 font-bold">
+                          YALE 2018
                         </span>
                       )}
                     </td>
@@ -155,7 +155,7 @@ export default function EvaluationMetrics() {
         <div className="mt-3 flex items-start gap-2 text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded p-2.5">
           <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
           <span>
-            ★ marks the P5 1-SE selected model. Note: CKD <code>lr_l1</code> calibration slope <strong>9.553</strong> warns of quasi-complete separation from label circularity (direct renal markers); ED Triage rows are <strong>SYNTHETIC/AUGMENTED</strong> and never evidence of clinical efficacy.
+            ★ marks the P5 1-SE selected model. Note: CKD <code>lr_l1</code> calibration slope <strong>9.553</strong> warns of quasi-complete separation from label circularity (direct renal markers); ED Triage rows are trained on real <strong>Yale-New Haven ED (Hong et al., 2018)</strong> complete-vitals visits (n = 270,814; US hospital data, not Pakistani primary care).
           </span>
         </div>
       </div>
@@ -206,7 +206,7 @@ export default function EvaluationMetrics() {
               <tbody>
                 {Object.entries(p7).map(([key, val]) => (
                   <tr key={key} className="border-b border-outline-variant">
-                    <td className="p-2 font-semibold">{key}{key === "ed_triage" ? " [SYN]" : ""}</td>
+                    <td className="p-2 font-semibold">{key}{key === "ed_triage" ? " (Yale)" : ""}</td>
                     <td className="p-2 font-mono">{val?.cpu_latency_1000_patients?.p50_total_ms ?? "—"}</td>
                     <td className="p-2 font-mono font-bold">{val?.cpu_latency_1000_patients?.p95_total_ms ?? "—"}</td>
                     <td className="p-2 font-mono">{val?.treeshap?.path_dependent_additivity_max_abs_err?.toExponential(2) ?? "—"}</td>

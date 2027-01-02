@@ -10,11 +10,16 @@ data/raw/
 data/interim/
 data/processed/
 
-# Model binaries (reproducible via make all / training pipeline; keep cards & metrics)
+# Model binaries (commit active deployment artifacts so fresh clones/Docker run offline)
 models/*.joblib
+!models/*_pipeline.joblib
+!models/*_surrogate.joblib
 models/bundles/*.joblib
+!models/bundles/*.joblib
 models/*/*/model.joblib
 models/*/*/shap_background.npy
+!models/*/v2.5.1/model.joblib
+!models/*/v2.5.1/shap_background.npy
 !models/*/*/card.json
 !models/*/*/metrics.json
 !models/*/*/data_hash.txt

@@ -22,14 +22,14 @@ PLAIN_PURPOSE_MAP: Dict[str, str] = {
     "heart_failure": "Estimates short-term heart failure decompensation risk from 11 bedside clinical variables and lab values.",
     "diabetes_early": "Screens early-stage Type 2 diabetes symptom patterns from 16 clinical questionnaire responses and age/sex.",
     "ckd": "Flags chronic kidney disease indicators from 24 routine blood, urine dipstick, and blood pressure measurements.",
-    "ed_triage": "SYNTHETIC demo pipeline classifying ESI Level 1–2 acute vital-sign instability for load & UI testing only.",
+    "ed_triage": "Estimates ESI Level 1–2 acute triage acuity from 13 bedside demographics, vitals, and chief-complaint flags (Yale-New Haven ED, Hong et al., 2018).",
 }
 
 CONTRAINDICATIONS_MAP: Dict[str, str] = {
     "heart_failure": "Do NOT use as sole prognosis verdict or under missing/corrupted creatinine & LVEF labs; underpowered below age 45.",
     "diabetes_early": "Do NOT use without confirmatory lab FPG/HbA1c; hospital prevalence differs from general BHU screening without prior-shift slider.",
     "ckd": "Do NOT infer CKD-EPI eGFR where sex is unrecorded; confirm >3-month chronicity clinically rather than relying on cross-sectional separability.",
-    "ed_triage": "SYNTHETIC / AUGMENTED COHORT — NEVER use for clinical performance claims or live emergency diversion.",
+    "ed_triage": "US hospital cohort (not Pakistani primary care); complete-vitals training excludes crashing ESI-1 bypass visits — never substitute for immediate bedside emergency assessment.",
 }
 
 
@@ -51,7 +51,7 @@ def generate_per_module_ai_care_labels(out_dir: Optional[Path] = None) -> Dict[s
         card_file = PROJECT_ROOT / "models" / ds_key / "v2.5.1" / "card.json"
         upd_date = datetime.fromtimestamp(card_file.stat().st_mtime, tz=timezone.utc).strftime("%Y-%m-%d")
 
-        is_syn = bool(ds_key == "ed_triage")
+        is_syn = False
         auc_pct = round(float(win["nested_cv_roc_auc_mean"]) * 100.0, 1)
         ci_lo = round(float(win["roc_auc_95ci"][0]) * 100.0, 1)
         ci_hi = round(float(win["roc_auc_95ci"][1]) * 100.0, 1)

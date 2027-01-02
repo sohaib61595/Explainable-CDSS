@@ -32,9 +32,9 @@ COHORT_DATA_METADATA: Dict[str, Dict[str, str]] = {
         "limitations": "Nearly separable cohort (ROC-AUC ~1.0 -> Too-Good-to-Be-True audit flagged); missing biological sex column (CKD-EPI eGFR omitted).",
     },
     "ed_triage": {
-        "cohort_name": "ED Triage Critical Acuity ESI<=2 [SYNTHETIC]",
-        "provenance": "SYNTHETIC/AUGMENTED 4,000-row expansion over 222 MIMIC-IV-ED US demo stays — never quote as clinical performance claims.",
-        "limitations": "Synthetic/augmented data; lacks sex/age demographics; edstays disposition missing; co-missing vital indicators drive ESI-1/2 priority.",
+        "cohort_name": "ED Triage Critical Acuity ESI<=2 (Yale-New Haven ED, USA)",
+        "provenance": "Yale-New Haven Health System adult ED visits (Hong et al., 2018, PLoS ONE 13(7): e0201016, CC BY 4.0; complete-6-vitals n=270,814) — US hospital data, not Pakistani primary care.",
+        "limitations": "Non-Pakistani US hospital cohort; restricted to complete-6-vitals visits to prevent MNAR vital-entry bypass (86.5–91.4% missing in ESI-1 resuscitations); no numeric pain score; pending local validation.",
     },
 }
 
@@ -60,7 +60,7 @@ def generate_per_module_model_cards(out_dir: Optional[Path] = None) -> Dict[str,
             (PROJECT_ROOT / "models" / ds_key / "v2.5.1" / "card.json").read_text(encoding="utf-8")
         )
         cmeta = COHORT_DATA_METADATA[ds_key]
-        is_syn = bool(ds_key == "ed_triage")
+        is_syn = False
 
         cards[ds_key] = {
             "module_key": ds_key,

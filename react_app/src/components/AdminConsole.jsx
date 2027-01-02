@@ -169,7 +169,7 @@ export default function AdminConsole({ patientsCount = 0, onNavigate }) {
                 {winnerRows.map((row) => (
                   <div key={`${row.dataset}-lbl`} className="text-center">
                     <div className="text-[11px] font-bold text-on-surface">
-                      {row.dataset === "ed_triage" ? "ed_triage [SYN]" : row.dataset}
+                      {row.dataset === "ed_triage" ? "ed_triage (Yale)" : row.dataset}
                     </div>
                     <div className="text-[10px] font-mono text-outline">
                       {row.model} · CV {Number(row.cv_auc).toFixed(3)} · Shuf {Number(row.shuffled_label_auc ?? 0).toFixed(2)}

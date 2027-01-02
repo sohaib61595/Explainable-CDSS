@@ -1,31 +1,29 @@
 {
   "disease_id": "triage_acuity",
   "dataset_key": "ed_triage",
-  "model_family": "xgb",
-  "synthetic_cohort": true,
+  "model_family": "lgbm",
+  "synthetic_cohort": false,
+  "cohort_name": "Yale-New Haven ED (Hong et al. 2018, CC BY 4.0, Complete-6-Vitals n=270,814)",
   "one_se_selection": {
     "rule": "Simplest model whose nested-CV log-loss <= min_log_loss + 1*SE(min_model); ties prefer interpretable (hf_parsimony/lr_l1/cart/ebm) > shallow trees > others.",
-    "best_raw_log_loss_model": "xgb",
-    "best_raw_log_loss": 0.4233,
-    "one_se_cutoff": 0.432,
+    "best_raw_log_loss_model": "lgbm",
+    "best_raw_log_loss": 0.4839,
+    "one_se_cutoff": 0.4842,
     "candidates_within_one_se": [
       "lgbm",
-      "xgb"
+      "xgb",
+      "catboost"
     ],
-    "selected_model_key": "xgb",
-    "selected_log_loss": 0.4233,
-    "selected_roc_auc": 0.8913
+    "selected_model_key": "lgbm",
+    "selected_log_loss": 0.4839,
+    "selected_roc_auc": 0.7442
   },
   "seeds": [
-    42,
-    101,
-    202,
-    303,
-    404
+    42
   ],
-  "data_sha256": "da358b6e12d06d0a96c2d806bacc616d0013648e47d9dd171d8b26f02eecce9c",
-  "git_commit": "b2bee4f",
-  "config_sha256": "3853bb011b4396b5d13acc791b3deaf77f79bf3c91814a010eeb354a63f7cbd8",
+  "data_sha256": "3c02a367a2b74af11d5cf1ad11ab552ef6d31b16a1b2272ea6704bc674d5fada",
+  "git_commit": "7d0fbff",
+  "config_sha256": "f1cafc1a17893fd45360fe0381301e878d1e121541097024f583f8e8a185ec08",
   "library_versions": {
     "numpy": "2.2.6",
     "pandas": "2.3.3",
@@ -34,7 +32,6 @@
     "lightgbm": "4.6.0",
     "xgboost": "3.2.0",
     "catboost": "1.2.10",
-    "interpret": "0.7.8",
     "shap": "0.51.0",
     "optuna": "4.9.0"
   },

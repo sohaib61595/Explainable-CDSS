@@ -244,8 +244,8 @@ def test_p9_model_cards_care_labels_checklists_fault_tree_and_proxies(tmp_path: 
     labels = generate_per_module_ai_care_labels(out_dir=tmp_path)
     assert set(cards.keys()) == {"heart_failure", "diabetes_early", "ckd", "ed_triage"}
     assert set(labels.keys()) == {"heart_failure", "diabetes_early", "ckd", "ed_triage"}
-    assert cards["ed_triage"]["synthetic_cohort"] is True
-    assert labels["ed_triage"]["synthetic_cohort"] is True
+    assert cards["ed_triage"]["synthetic_cohort"] is False
+    assert labels["ed_triage"]["synthetic_cohort"] is False
 
     schwarz = build_schwarz_inspired_self_audit()
     assert "ADAPTED SELF-ASSESSMENT" in schwarz["adapted_disclaimer"]

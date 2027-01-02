@@ -7,39 +7,70 @@ category: "acute"
 acuity_tier: 5
 
 data_source:
-  filepath: "datasets/triage.csv"
-  has_header: false
-  target_column: "col_9_acuity"
+  filepath: "datasets/Yale_ED_Triage_Hong2018.parquet"
+  file_format: "parquet"
+  has_header: true
+  target_column: "esi"
   target_rule: "lte_2"
+  cohort_filter: "complete_6_triage_vitals"
+  source_citation: "Hong et al. (2018), PLoS ONE 13(7): e0201016, DOI: 10.1371/journal.pone.0201016, CC BY 4.0"
+  source_sha256: "3c02a367a2b74af11d5cf1ad11ab552ef6d31b16a1b2272ea6704bc674d5fada"
+  synthetic: false
   leakage_deny_list:
-    - "subject_id"
-    - "stay_id"
-    - "acuity"
+    - "esi"
+    - "disposition"
+    - "dep_name"
+    - "ethnicity"
+    - "race"
+    - "lang"
+    - "religion"
+    - "maritalstatus"
+    - "employstatus"
+    - "insurance_status"
+    - "previousdispo"
+    - "n_edvisits"
+    - "n_admissions"
+    - "n_surgeries"
+    - "pulse_last"
+    - "resp_last"
+    - "spo2_last"
+    - "temp_last"
+    - "sbp_last"
+    - "dbp_last"
+    - "cxr_count"
+    - "ekg_count"
+    - "headct_count"
+    - "mri_count"
 
 honest_expected_range:
-  roc_auc_min: 0.85
-  roc_auc_max: 0.95
+  roc_auc_min: 0.72
+  roc_auc_max: 0.85
   trigger_too_good_audit: true
-  note: "MIMIC-IV ED single-snapshot triage data (no rolling hourly ICU slopes)."
+  note: "Yale-New Haven ED real adult cohort (Hong et al. 2018; 270,814 complete-6-vitals visits across 3 US EDs). No post-triage vitals, labs, imaging, disposition, or socio-demographic shortcuts. US hospital data — NOT Pakistani primary care."
 
 preprocessing:
-  cleaner_type: "triage_extractor"
-  filter_high_missing: true
-  max_missing_fraction: 0.25
-  add_missing_indicator: true
+  cleaner_type: "yale_hong2018_triage"
+  filter_high_missing: false
+  max_missing_fraction: 0.40
+  add_missing_indicator: false
   winsorize_iqr_k: 1.5
   winsor_disabled_columns:
-    - "pain_score"  # Discrete bounded 0-10 clinical scale
-  clinical_derived_enabled: true  # Shock index, pulse pressure, MAP derived from vitals
+    - "sex"
+    - "cc_chest_pain"
+    - "cc_dyspnea"
+    - "cc_abd_pain"
+    - "cc_altered_mental"
+    - "cc_trauma"
+  clinical_derived_enabled: false
 
 dca_clinical_range:
   min_threshold: 0.05
-  max_threshold: 0.40
-  rationale: "ESI Level 1-2 acute triage flagging where missed unstable visits outweigh brief nurse re-checks."
+  max_threshold: 0.50
+  rationale: "ESI Level 1–2 acute triage flagging where missed unstable visits outweigh brief nurse re-checks."
 
 model_spec:
   selected_family: "LightGBM"
-  candidates: ["LightGBM", "XGBoost", "CatBoost", "RandomForest", "MLPClassifier_CPU_Sanity"]
+  candidates: ["LightGBM", "XGBoost", "CatBoost", "RandomForest", "LogisticRegression_L1", "MLPClassifier_CPU_Sanity"]
   optuna_tuning:
     enabled: false
     n_trials: 4
@@ -51,11 +82,38 @@ clinical_expectations:
   - feature: "heartrate"
     expected_direction: "higher_risk_when_higher"
     clinical_rationale: "Marked tachycardia flags acute hemodynamic/systemic distress."
-  - feature: "pain_score"
+  - feature: "age"
     expected_direction: "higher_risk_when_higher"
-    clinical_rationale: "Severe pain scales (e.g. chest pain) elevate ESI level priority."
+    clinical_rationale: "Older adults carry higher acute decompensation risk at ED triage."
+  - feature: "cc_chest_pain"
+    expected_direction: "higher_risk_when_higher"
+    clinical_rationale: "Chest pain is a high-acuity red flag for ACS/PE/aortic emergency."
+  - feature: "cc_dyspnea"
+    expected_direction: "higher_risk_when_higher"
+    clinical_rationale: "Shortness of breath flags respiratory or cardiac compromise."
+  - feature: "cc_altered_mental"
+    expected_direction: "higher_risk_when_higher"
+    clinical_rationale: "Altered mental status or stroke alert requires emergent ESI 1–2 evaluation."
 
 input_form_metadata:
+  - key: "age"
+    canonical_field: "age"
+    field_type: "float"
+    unit: "years"
+    valid_range: [18, 110]
+    default_value: 49
+    label_en: "Patient Age"
+    label_ur: "مریض کی عمر"
+    group: "demographics"
+  - key: "sex"
+    canonical_field: "sex"
+    field_type: "binary"
+    unit: "M=1/F=0"
+    valid_range: [0, 1]
+    default_value: 1
+    label_en: "Biological Sex"
+    label_ur: "جنس"
+    group: "demographics"
   - key: "temp"
     canonical_field: "temperature"
     field_type: "float"
@@ -101,6 +159,15 @@ input_form_metadata:
     label_en: "Systolic Blood Pressure"
     label_ur: "سسٹولک بلڈ پریشر"
     group: "vitals"
+  - key: "dia"
+    canonical_field: "dbp"
+    field_type: "float"
+    unit: "mmHg"
+    valid_range: [20, 180]
+    default_value: 80
+    label_en: "Diastolic Blood Pressure"
+    label_ur: "ڈائیسٹولک بلڈ پریشر"
+    group: "vitals"
   - key: "chestTightness"
     canonical_field: "cc_chest_pain"
     field_type: "binary"
@@ -109,4 +176,13 @@ input_form_metadata:
     default_value: 0
     label_en: "Chest Tightness / Pain"
     label_ur: "سینے میں دباؤ یا درد"
+    group: "symptoms"
+  - key: "dyspnea"
+    canonical_field: "cc_dyspnea"
+    field_type: "binary"
+    unit: "bool"
+    valid_range: [0, 1]
+    default_value: 0
+    label_en: "Shortness of Breath / Dyspnea"
+    label_ur: "سانس کی تکلیف"
     group: "symptoms"

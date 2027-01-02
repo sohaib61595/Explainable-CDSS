@@ -41,14 +41,14 @@ const DATASETS_META = [
   },
   {
     key: "ed_triage",
-    title: "ED Triage Acuity — Expanded Demo [SYNTHETIC]",
-    origin: "User-expanded from ~222 US MIMIC-IV-ED demo stays",
+    title: "ED Triage Acuity — Yale-New Haven ED (Hong et al., 2018)",
+    origin: "Yale-New Haven Health System, 3 US Emergency Departments (2014–2017)",
     pakistani: false,
-    synthetic: true,
-    license: "ODbL-1.0 (source demo)",
-    rows: "4,000 augmented rows · triage vitals & chief complaint",
-    target: "ED-B: High acuity ESI 1–2 (without using acuity as input)",
-    traps: "SYNTHETIC/AUGMENTED — pipeline, queue & latency testing ONLY; never cite as clinical efficacy. Lineage-group CV prevents copies straddling train/test. Missing edstays.csv (ED-A admission target) and original expansion script (OQ-005).",
+    synthetic: false,
+    license: "CC-BY-4.0",
+    rows: "560,486 total visits · 270,814 complete-6-vitals rows · 13 bedside features (25.3% ESI 1–2)",
+    target: "esi <= 2 (High Acuity, without using ESI or disposition as input)",
+    traps: "US hospital data (not Pakistani primary care). Missing triage vitals are strongly MNAR (86.5–91.4% missing in ESI-1 resuscitations), so the deployed model uses complete-6-vitals visits to avoid missingness shortcuts. No numeric pain score; post-triage vitals, labs, imaging, disposition & demographics strictly deny-listed.",
   },
   {
     key: "mimic_demo",
@@ -109,7 +109,7 @@ export default function DatasetsAndModels() {
         <div className="mt-3 flex items-start gap-2 text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded p-3">
           <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
           <span>
-            <strong>Provenance Caveat:</strong> {info?.provenance_caveat || "Only the Heart Failure dataset (Faisalabad, n = 299) is Pakistani data. Diabetes is from Bangladesh, CKD is from India, and ED Triage is expanded from US MIMIC-IV-ED demo stays."}
+            <strong>Provenance Caveat:</strong> {info?.provenance_caveat || "Only the Heart Failure dataset (Faisalabad, n = 299) is Pakistani data. Diabetes is from Bangladesh, CKD is from India, and ED Triage is from Yale-New Haven Health System, USA (Hong et al., 2018, CC BY 4.0)."}
           </span>
         </div>
       </div>

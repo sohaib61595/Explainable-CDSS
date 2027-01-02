@@ -244,6 +244,127 @@ def get_heart_failure_data_and_pipeline(
     return X, y, feature_cols, pipeline
 
 
+YALE_TRIAGE_RAW_COLUMNS = [
+    "dep_name",
+    "esi",
+    "disposition",
+    "age",
+    "gender",
+    "triage_vital_temp",
+    "triage_vital_hr",
+    "triage_vital_rr",
+    "triage_vital_o2",
+    "triage_vital_sbp",
+    "triage_vital_dbp",
+    "cc_chestpain",
+    "cc_chesttightness",
+    "cc_shortnessofbreath",
+    "cc_breathingdifficulty",
+    "cc_breathingproblem",
+    "cc_abdominalpain",
+    "cc_alteredmentalstatus",
+    "cc_confusion",
+    "cc_strokealert",
+    "cc_trauma",
+    "cc_fall",
+    "cc_motorvehiclecrash",
+]
+
+YALE_TRIAGE_VITAL_COLUMNS = [
+    "triage_vital_temp",
+    "triage_vital_hr",
+    "triage_vital_rr",
+    "triage_vital_o2",
+    "triage_vital_sbp",
+    "triage_vital_dbp",
+]
+
+YALE_TRIAGE_BASE_FEATURES = [
+    "age",
+    "sex",
+    "temperature",
+    "heartrate",
+    "resprate",
+    "o2sat",
+    "sbp",
+    "dbp",
+    "cc_chest_pain",
+    "cc_dyspnea",
+    "cc_abd_pain",
+    "cc_altered_mental",
+    "cc_trauma",
+]
+
+
+def _extract_yale_triage_frame(df: pd.DataFrame) -> pd.DataFrame:
+    """Stateless mapper from Yale ED Hong (2018) columns or canonical dict keys to 13 bedside features."""
+    out = pd.DataFrame(index=df.index)
+    out["age"] = pd.to_numeric(df["age"], errors="coerce") if "age" in df.columns else np.nan
+    if "sex" in df.columns:
+        out["sex"] = pd.to_numeric(df["sex"], errors="coerce")
+    elif "gender" in df.columns:
+        out["sex"] = df["gender"].astype(str).str.strip().str.lower().map({"male": 1.0, "female": 0.0, "m": 1.0, "f": 0.0})
+    else:
+        out["sex"] = np.nan
+
+    vital_map = [
+        ("temperature", "triage_vital_temp"),
+        ("heartrate", "triage_vital_hr"),
+        ("resprate", "triage_vital_rr"),
+        ("o2sat", "triage_vital_o2"),
+        ("sbp", "triage_vital_sbp"),
+        ("dbp", "triage_vital_dbp"),
+    ]
+    for canon, raw_col in vital_map:
+        src = df[canon] if canon in df.columns else (df[raw_col] if raw_col in df.columns else np.nan)
+        out[canon] = pd.to_numeric(src, errors="coerce")
+
+    def _any_pos(canon: str, raw_cols: list) -> pd.Series:
+        if canon in df.columns:
+            return (pd.to_numeric(df[canon], errors="coerce").fillna(0.0) > 0).astype(float)
+        acc = pd.Series(0.0, index=df.index)
+        for rc in raw_cols:
+            if rc in df.columns:
+                acc = acc + (pd.to_numeric(df[rc], errors="coerce").fillna(0.0) > 0).astype(float)
+        return (acc > 0).astype(float)
+
+    out["cc_chest_pain"] = _any_pos("cc_chest_pain", ["cc_chestpain", "cc_chesttightness"])
+    out["cc_dyspnea"] = _any_pos("cc_dyspnea", ["cc_shortnessofbreath", "cc_breathingdifficulty", "cc_breathingproblem"])
+    out["cc_abd_pain"] = _any_pos("cc_abd_pain", ["cc_abdominalpain"])
+    out["cc_altered_mental"] = _any_pos("cc_altered_mental", ["cc_alteredmentalstatus", "cc_confusion", "cc_strokealert"])
+    out["cc_trauma"] = _any_pos("cc_trauma", ["cc_trauma", "cc_fall", "cc_motorvehiclecrash"])
+    return out[YALE_TRIAGE_BASE_FEATURES]
+
+
+class YaleTriageFeatureExtractor(BaseEstimator, TransformerMixin):
+    """Stateless transformer for Hong et al. (2018) Yale ED Triage parquet (zero leakage)."""
+
+    def fit(self, X, y=None):
+        return self
+
+    def transform(self, X):
+        df = pd.DataFrame(X)
+        return _extract_yale_triage_frame(df).values.astype(float)
+
+
+def load_yale_triage_raw_subset(filepath: str, complete_vitals_only: bool = True):
+    """Load only bedside triage-time & site/outcome audit columns from Yale Hong (2018) parquet."""
+    import pyarrow.parquet as pq
+
+    available = {f.name for f in pq.ParquetFile(filepath).schema_arrow}
+    cols = [c for c in YALE_TRIAGE_RAW_COLUMNS if c in available]
+    df = pd.read_parquet(filepath, columns=cols)
+    esi_num = pd.to_numeric(df["esi"].astype(str), errors="coerce")
+    mask = esi_num.notna()
+    if complete_vitals_only:
+        vcols_present = [c for c in YALE_TRIAGE_VITAL_COLUMNS if c in df.columns]
+        if vcols_present:
+            mask = mask & df[vcols_present].notna().all(axis=1)
+    df_valid = df.loc[mask].copy().reset_index(drop=True)
+    y = (esi_num.loc[mask].values <= 2.0).astype(int)
+    return df_valid, y
+
+
 def get_triage_data_and_pipeline(
     filepath,
     classifier,
@@ -251,6 +372,21 @@ def get_triage_data_and_pipeline(
     max_missing_fraction: float = 0.25,
     add_indicator: bool = False,
 ):
+    if str(filepath).lower().endswith(".parquet"):
+        df_valid, y = load_yale_triage_raw_subset(filepath, complete_vitals_only=True)
+        feature_cols = list(YALE_TRIAGE_BASE_FEATURES)
+        # Drop target/site/disposition before passing X into pipeline (strict zero-leakage guard)
+        X = _extract_yale_triage_frame(df_valid)
+        pipeline = _build_steps(
+            ("extractor", YaleTriageFeatureExtractor()),
+            classifier,
+            filter_high_missing=filter_high_missing,
+            max_missing_fraction=max_missing_fraction,
+            add_indicator=add_indicator,
+            include_scaler=True,
+        )
+        return X, y, feature_cols, pipeline
+
     df = pd.read_csv(filepath, header=None)
     acuity = pd.to_numeric(df.iloc[:, 9], errors="coerce")
     valid_idx = acuity.notnull()
@@ -296,6 +432,10 @@ def load_stateless_numeric_for_audit(dataset_id: str, data_dir: Optional[str] = 
         X, y, feats, _ = get_heart_failure_data_and_pipeline(os.path.join(data_dir, "pakistan_heart_failure.csv"), dummy)
         return X.copy(), y, feats
     elif dataset_id == "triage_acuity":
+        yale_path = os.path.join(data_dir, "Yale_ED_Triage_Hong2018.parquet")
+        if os.path.exists(yale_path):
+            X, y, feats, _ = get_triage_data_and_pipeline(yale_path, dummy)
+            return X.copy(), y, feats
         df, y, feats, _ = get_triage_data_and_pipeline(os.path.join(data_dir, "triage.csv"), dummy)
         arr = TriageFeatureExtractor().transform(df)
         return pd.DataFrame(arr, columns=feats), y, feats

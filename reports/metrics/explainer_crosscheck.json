@@ -35,12 +35,12 @@
   "triage_acuity": {
     "n_instances_audited": 12,
     "treeshap_vs_lime": {
-      "mean_spearman_rank_corr": 0.3175,
-      "mean_top3_jaccard_overlap": 0.1833
+      "mean_spearman_rank_corr": 0.4002,
+      "mean_top3_jaccard_overlap": 0.35
     },
     "treeshap_vs_ebm_native": {
-      "mean_spearman_rank_corr": 0.707,
-      "mean_top3_jaccard_overlap": 0.5917
+      "mean_spearman_rank_corr": 0.8819,
+      "mean_top3_jaccard_overlap": 0.6417
     }
   }
 }

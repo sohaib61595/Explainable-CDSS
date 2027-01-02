@@ -145,11 +145,52 @@
   },
   "triage_acuity": {
     "dataset_id": "triage_acuity",
-    "subgroups": {},
+    "subgroups": {
+      "age_lt_55": {
+        "n_samples": 169687,
+        "positive_rate": 0.2015,
+        "roc_auc": 0.7191,
+        "accuracy": 0.8136,
+        "sensitivity": 0.1507,
+        "specificity": 0.9808,
+        "false_negative_rate": 0.8493,
+        "brier_score": 0.1402
+      },
+      "age_ge_55": {
+        "n_samples": 101127,
+        "positive_rate": 0.3389,
+        "roc_auc": 0.742,
+        "accuracy": 0.7363,
+        "sensitivity": 0.3901,
+        "specificity": 0.9137,
+        "false_negative_rate": 0.6099,
+        "brier_score": 0.1831
+      },
+      "sex_male": {
+        "n_samples": 129994,
+        "positive_rate": 0.2849,
+        "roc_auc": 0.7374,
+        "accuracy": 0.7598,
+        "sensitivity": 0.2886,
+        "specificity": 0.9475,
+        "false_negative_rate": 0.7114,
+        "brier_score": 0.1698
+      },
+      "sex_female": {
+        "n_samples": 140820,
+        "positive_rate": 0.2232,
+        "roc_auc": 0.7425,
+        "accuracy": 0.8077,
+        "sensitivity": 0.2493,
+        "specificity": 0.9682,
+        "false_negative_rate": 0.7507,
+        "brier_score": 0.1437
+      }
+    },
     "disparity_summary": {
-      "max_auc_gap": 0.0,
-      "max_fnr_gap": 0.0,
-      "note": "Dataset lacks demographic sex/age headers (e.g. anonymized triage vitals export) \u2014 recorded as NOT AVAILABLE."
+      "max_auc_gap": 0.0234,
+      "max_fnr_gap": 0.2394,
+      "note": "Subgroup gaps exceeding 0.10 FNR are flagged in the AI Care Label for clinician awareness (Schwarz 2025)."
     }
   }
 }

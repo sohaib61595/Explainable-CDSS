@@ -70,7 +70,7 @@ export default function SystemHealthView() {
               className="flex items-center justify-between px-4 py-3 rounded-xl bg-surface-container-low border border-outline-variant text-xs"
             >
               <span className="font-mono font-semibold text-on-surface">
-                {m}{m === "triage_acuity" ? " [SYNTHETIC]" : ""}
+                {m}{m === "triage_acuity" ? " (Yale 2018)" : ""}
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-[#DDF5EE] text-[#0E6254] text-[10px] font-bold">
                 Loaded

@@ -49,18 +49,18 @@
   },
   "triage_acuity": {
     "native_gbdt": {
-      "roc_auc": 0.9031,
-      "brier_score": 0.1344,
-      "ece": 0.0838,
-      "calibration_slope": 1.8442,
-      "calibration_intercept": -0.0362
+      "roc_auc": 0.7442,
+      "brier_score": 0.1562,
+      "ece": 0.0116,
+      "calibration_slope": 1.0924,
+      "calibration_intercept": 0.0933
     },
     "platt_sigmoid_calibrated_gbdt": {
-      "roc_auc": 0.9017,
-      "brier_score": 0.1267,
-      "ece": 0.0221,
-      "calibration_slope": 1.1082,
-      "calibration_intercept": -0.0075
+      "roc_auc": 0.7402,
+      "brier_score": 0.1573,
+      "ece": 0.0153,
+      "calibration_slope": 0.9805,
+      "calibration_intercept": -0.0226
     }
   }
 }

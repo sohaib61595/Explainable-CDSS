@@ -68,7 +68,7 @@
     ]
   },
   "triage_acuity": {
-    "n_rules": 8,
+    "n_rules": 7,
     "max_depth": 3,
     "completeness_coverage": 1.0,
     "completeness_passed": true,
@@ -76,19 +76,18 @@
     "conflicting_rule_pairs": 0,
     "multi_match_probe_points": 0,
     "consistency_passed": true,
-    "teacher_fidelity_accuracy": 0.8198,
-    "teacher_fidelity_f1": 0.8198,
-    "teacher_cohen_kappa": 0.6419,
+    "teacher_fidelity_accuracy": 0.9341,
+    "teacher_fidelity_f1": 0.5207,
+    "teacher_cohen_kappa": 0.4912,
     "formal_verification_status": "VERIFIED",
     "rules_preview": [
-      "IF heartrate <= 86.5000 AND dbp <= 56.5000 AND pain_score <= 2.5000 THEN RiskClass=1 (p=0.604)",
-      "IF heartrate <= 86.5000 AND dbp <= 56.5000 AND pain_score > 2.5000 THEN RiskClass=1 (p=0.954)",
-      "IF heartrate <= 86.5000 AND dbp > 56.5000 AND cc_chest_pain <= 0.5000 THEN RiskClass=0 (p=0.201)",
-      "IF heartrate <= 86.5000 AND dbp > 56.5000 AND cc_chest_pain > 0.5000 THEN RiskClass=1 (p=0.861)",
-      "IF heartrate > 86.5000 AND pain_score <= 4.5000 AND cc_abd_pain <= 0.5000 THEN RiskClass=1 (p=0.922)",
-      "IF heartrate > 86.5000 AND pain_score <= 4.5000 AND cc_abd_pain > 0.5000 THEN RiskClass=1 (p=0.509)",
-      "IF heartrate > 86.5000 AND pain_score > 4.5000 AND o2sat <= 94.5000 THEN RiskClass=1 (p=0.966)",
-      "IF heartrate > 86.5000 AND pain_score > 4.5000 AND o2sat > 94.5000 THEN RiskClass=0 (p=0.346)"
+      "IF cc_altered_mental <= 0.5000 AND cc_chest_pain <= 0.5000 AND cc_dyspnea <= 0.5000 THEN RiskClass=0 (p=0.046)",
+      "IF cc_altered_mental <= 0.5000 AND cc_chest_pain <= 0.5000 AND cc_dyspnea > 0.5000 THEN RiskClass=0 (p=0.465)",
+      "IF cc_altered_mental <= 0.5000 AND cc_chest_pain > 0.5000 AND age <= 49.5000 THEN RiskClass=0 (p=0.090)",
+      "IF cc_altered_mental <= 0.5000 AND cc_chest_pain > 0.5000 AND age > 49.5000 THEN RiskClass=1 (p=0.818)",
+      "IF cc_altered_mental > 0.5000 AND age <= 39.5000 AND temperature <= 97.7000 THEN RiskClass=1 (p=0.833)",
+      "IF cc_altered_mental > 0.5000 AND age <= 39.5000 AND temperature > 97.7000 THEN RiskClass=1 (p=1.000)",
+      "IF cc_altered_mental > 0.5000 AND age > 39.5000 THEN RiskClass=1 (p=1.000)"
     ]
   }
 }

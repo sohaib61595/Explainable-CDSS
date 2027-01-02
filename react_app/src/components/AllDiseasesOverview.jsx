@@ -134,7 +134,7 @@ export default function AllDiseasesOverview({
               Geographic Provenance Caveat (§3)
             </strong>
             {modelsInfo?.provenance_caveat ||
-              "Only the Heart Failure dataset (Faisalabad) is Pakistani. Diabetes is from Sylhet, Bangladesh; CKD is from Apollo Hospitals, Tamil Nadu, India; ED Triage is from MIMIC-IV ED (USA). Applicability is regional/South-Asian relevance pending local validation (e.g., HAAZIQ)."}
+              "Only the Heart Failure dataset (Faisalabad) is Pakistani. Diabetes is from Sylhet, Bangladesh; CKD is from Apollo Hospitals, Tamil Nadu, India; ED Triage is from Yale-New Haven Health System, USA (Hong et al., 2018, CC BY 4.0; real adult visits). Applicability is regional/South-Asian relevance pending local validation (e.g., HAAZIQ)."}
           </div>
         </div>
       </div>
@@ -238,6 +238,14 @@ export default function AllDiseasesOverview({
                       >
                         <AlertTriangle className="w-3 h-3" />
                         <span>Separability Caution (§6 P4.5)</span>
+                      </span>
+                    )}
+                    {item.cohort_tag === "US ED (YALE 2018)" && (
+                      <span
+                        title={item.cohort_disclosure}
+                        className="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-50 text-sky-900 border border-sky-200"
+                      >
+                        US ED · YALE 2018
                       </span>
                     )}
                     {item.is_synthetic && (

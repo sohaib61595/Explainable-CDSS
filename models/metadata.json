@@ -204,17 +204,18 @@
     }
   },
   "triage_acuity": {
-    "model_name": "Emergency Department Triage Acuity Flag",
+    "model_name": "Emergency Department Triage Acuity (ESI 1\u20132, Yale Hong 2018)",
     "selected_family": "LightGBM",
     "icd10_reference": "R57.9",
     "base_features": [
+      "age",
+      "sex",
       "temperature",
       "heartrate",
       "resprate",
       "o2sat",
       "sbp",
       "dbp",
-      "pain_score",
       "cc_chest_pain",
       "cc_dyspnea",
       "cc_abd_pain",
@@ -222,39 +223,38 @@
       "cc_trauma"
     ],
     "transformed_features": [
+      "age",
+      "sex",
       "temperature",
       "heartrate",
       "resprate",
       "o2sat",
       "sbp",
       "dbp",
-      "pain_score",
       "cc_chest_pain",
       "cc_dyspnea",
       "cc_abd_pain",
       "cc_altered_mental",
-      "cc_trauma",
-      "temperature_missing_ind",
-      "heartrate_missing_ind",
-      "resprate_missing_ind",
-      "o2sat_missing_ind",
-      "sbp_missing_ind",
-      "dbp_missing_ind",
-      "pain_score_missing_ind"
+      "cc_trauma"
     ],
     "medians": {
-      "temperature": 98.1,
-      "heartrate": 91.0,
+      "age": 48.0,
+      "sex": 0.0,
+      "temperature": 98.0,
+      "heartrate": 85.0,
       "resprate": 18.0,
       "o2sat": 98.0,
-      "sbp": 134.0,
+      "sbp": 132.0,
       "dbp": 80.0,
-      "pain_score": 4.0,
       "cc_chest_pain": 0.0,
       "cc_dyspnea": 0.0,
       "cc_abd_pain": 0.0,
       "cc_altered_mental": 0.0,
       "cc_trauma": 0.0
-    }
+    },
+    "synthetic": false,
+    "source_citation": "Hong et al. (2018), PLoS ONE 13(7): e0201016, CC BY 4.0",
+    "source_sha256": "3c02a367a2b74af11d5cf1ad11ab552ef6d31b16a1b2272ea6704bc674d5fada",
+    "n_train": 270814
   }
 }
