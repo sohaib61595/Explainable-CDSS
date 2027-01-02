@@ -32,7 +32,13 @@ from src.audit.hash_chain import AuditChain
 
 MODELS_DIR = os.path.join(BASE_DIR, "models")
 METRICS_DIR = os.path.join(BASE_DIR, "reports", "metrics")
-AUDIT_LOG_PATH = os.path.join(BASE_DIR, "reports", "audit_chain.jsonl")
+AUDIT_LOG_PATH = os.environ.get(
+    "CDSS_AUDIT_LOG",
+    os.path.join(
+        os.environ.get("CDSS_DATA_DIR", "").strip() or os.path.join(BASE_DIR, "reports"),
+        "audit_chain.jsonl",
+    ),
+)
 
 TASK_IDS = [
     "chronic_kidney_disease",

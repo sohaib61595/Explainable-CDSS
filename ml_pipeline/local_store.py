@@ -20,11 +20,17 @@ from typing import Any, Dict, List, Optional
 
 
 def _get_store_dir() -> Path:
-    if getattr(sys, "frozen", False):
+    # Hosted deployments point CDSS_DATA_DIR at a persistent volume
+    # (e.g. /data on Railway/Render); local runs keep data/interim.
+    env_dir = os.environ.get("CDSS_DATA_DIR", "").strip()
+    if env_dir:
+        store_dir = Path(env_dir)
+    elif getattr(sys, "frozen", False):
         root = Path(os.path.dirname(os.path.abspath(sys.executable)))
+        store_dir = root / "data" / "interim"
     else:
         root = Path(__file__).resolve().parents[1]
-    store_dir = root / "data" / "interim"
+        store_dir = root / "data" / "interim"
     store_dir.mkdir(parents=True, exist_ok=True)
     return store_dir
 
