@@ -239,17 +239,16 @@
       "resprate_missing_ind",
       "o2sat_missing_ind",
       "sbp_missing_ind",
-      "dbp_missing_ind",
-      "pain_score_missing_ind"
+      "dbp_missing_ind"
     ],
     "medians": {
       "temperature": 98.1,
-      "heartrate": 89.5,
+      "heartrate": 84.0,
       "resprate": 18.0,
       "o2sat": 98.0,
-      "sbp": 136.0,
-      "dbp": 72.0,
-      "pain_score": 5.0,
+      "sbp": 131.0,
+      "dbp": 80.0,
+      "pain_score": 0.0,
       "cc_chest_pain": 0.0,
       "cc_dyspnea": 0.0,
       "cc_abd_pain": 0.0,

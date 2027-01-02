@@ -929,7 +929,7 @@
     "model_name": "Emergency Department Triage Acuity Flag",
     "icd10_reference": "R57.9",
     "selected_model_family": "LightGBM",
-    "low_missingness_filter_applied": true,
+    "low_missingness_filter_applied": false,
     "missingness_indicators_included": true,
     "base_input_features": [
       "temperature",
@@ -963,235 +963,233 @@
       "resprate_missing_ind",
       "o2sat_missing_ind",
       "sbp_missing_ind",
-      "dbp_missing_ind",
-      "pain_score_missing_ind"
+      "dbp_missing_ind"
     ],
     "validation_protocol": "Repeated Stratified K-Fold CV (5x3 = 15 Folds)",
     "metrics": {
-      "n_samples": 207,
+      "n_samples": 80000,
       "n_splits": 5,
       "n_repeats": 3,
       "total_folds_evaluated": 15,
-      "roc_auc": 0.6203,
+      "roc_auc": 0.7252,
       "roc_auc_95ci": [
-        0.5433,
-        0.6977
+        0.7214,
+        0.7289
       ],
-      "roc_auc_fold_std": 0.0859,
-      "brier_score": 0.2432,
+      "roc_auc_fold_std": 0.0032,
+      "brier_score": 0.1796,
       "brier_score_95ci": [
-        0.2164,
-        0.2689
+        0.1783,
+        0.181
       ],
-      "ece": 0.0993,
+      "ece": 0.0189,
       "ece_95ci": [
-        0.0739,
-        0.1768
+        0.0165,
+        0.0218
       ],
-      "calibration_slope": 0.4937,
-      "calibration_intercept": 0.1096,
-      "accuracy": 0.5942,
+      "calibration_slope": 1.1838,
+      "calibration_intercept": 0.1448,
+      "accuracy": 0.741,
       "accuracy_95ci": [
-        0.5266,
-        0.6618
+        0.7379,
+        0.744
       ],
-      "sensitivity_recall": 0.6696,
+      "sensitivity_recall": 0.2546,
       "sensitivity_95ci": [
-        0.5809,
-        0.7565
+        0.249,
+        0.26
       ],
-      "specificity": 0.5,
-      "f1_score": 0.6471,
+      "specificity": 0.952,
+      "f1_score": 0.3729,
       "f1_score_95ci": [
-        0.5726,
-        0.7165
+        0.3662,
+        0.3794
       ],
-      "fit_time_sec_mean": 0.026,
-      "inference_latency_ms_per_patient": 0.196,
+      "fit_time_sec_mean": 0.8987,
+      "inference_latency_ms_per_patient": 0.0097,
       "confusion_matrix": {
-        "true_negative": 46,
-        "false_positive": 46,
-        "false_negative": 38,
-        "true_positive": 77
+        "true_negative": 53119,
+        "false_positive": 2681,
+        "false_negative": 18039,
+        "true_positive": 6161
       },
       "calibration_curve_bins": [
         {
           "bin_mid": 0.15,
-          "mean_predicted_prob": 0.1578,
-          "fraction_positives": 0.5,
-          "count": 6
+          "mean_predicted_prob": 0.1669,
+          "fraction_positives": 0.1405,
+          "count": 28387
         },
         {
           "bin_mid": 0.25,
-          "mean_predicted_prob": 0.2496,
-          "fraction_positives": 0.1765,
-          "count": 17
+          "mean_predicted_prob": 0.2358,
+          "fraction_positives": 0.24,
+          "count": 16573
         },
         {
           "bin_mid": 0.35,
-          "mean_predicted_prob": 0.3565,
-          "fraction_positives": 0.5556,
-          "count": 27
+          "mean_predicted_prob": 0.3633,
+          "fraction_positives": 0.3677,
+          "count": 22653
         },
         {
           "bin_mid": 0.45,
-          "mean_predicted_prob": 0.4411,
-          "fraction_positives": 0.5,
-          "count": 34
+          "mean_predicted_prob": 0.4426,
+          "fraction_positives": 0.4917,
+          "count": 3545
         },
         {
           "bin_mid": 0.55,
-          "mean_predicted_prob": 0.5479,
-          "fraction_positives": 0.5588,
-          "count": 34
+          "mean_predicted_prob": 0.5594,
+          "fraction_positives": 0.6102,
+          "count": 3353
         },
         {
           "bin_mid": 0.65,
-          "mean_predicted_prob": 0.643,
-          "fraction_positives": 0.5676,
-          "count": 37
+          "mean_predicted_prob": 0.6263,
+          "fraction_positives": 0.6739,
+          "count": 3073
         },
         {
           "bin_mid": 0.75,
-          "mean_predicted_prob": 0.7457,
-          "fraction_positives": 0.5652,
-          "count": 23
+          "mean_predicted_prob": 0.7425,
+          "fraction_positives": 0.806,
+          "count": 768
         },
         {
           "bin_mid": 0.85,
-          "mean_predicted_prob": 0.845,
-          "fraction_positives": 0.88,
-          "count": 25
+          "mean_predicted_prob": 0.8333,
+          "fraction_positives": 0.8636,
+          "count": 1547
         },
         {
           "bin_mid": 0.95,
-          "mean_predicted_prob": 0.9211,
-          "fraction_positives": 0.5,
-          "count": 4
+          "mean_predicted_prob": 0.9254,
+          "fraction_positives": 0.8812,
+          "count": 101
         }
       ],
       "decision_curve_analysis": {
-        "prevalence": 0.5556,
-        "n_samples": 207,
+        "prevalence": 0.3025,
+        "n_samples": 80000,
         "curve": [
           {
             "threshold": 0.05,
-            "net_benefit_model": 0.5322,
-            "net_benefit_treat_all": 0.5322,
+            "net_benefit_model": 0.2658,
+            "net_benefit_treat_all": 0.2658,
             "net_benefit_treat_none": 0.0,
             "beats_both_baselines": false
           },
           {
             "threshold": 0.1,
-            "net_benefit_model": 0.5062,
-            "net_benefit_treat_all": 0.5062,
+            "net_benefit_model": 0.225,
+            "net_benefit_treat_all": 0.225,
             "net_benefit_treat_none": 0.0,
             "beats_both_baselines": false
           },
           {
             "threshold": 0.15,
-            "net_benefit_model": 0.4675,
-            "net_benefit_treat_all": 0.4771,
+            "net_benefit_model": 0.1837,
+            "net_benefit_treat_all": 0.1794,
             "net_benefit_treat_none": 0.0,
-            "beats_both_baselines": false
+            "beats_both_baselines": true
           },
           {
             "threshold": 0.2,
-            "net_benefit_model": 0.4336,
-            "net_benefit_treat_all": 0.4444,
+            "net_benefit_model": 0.1545,
+            "net_benefit_treat_all": 0.1281,
             "net_benefit_treat_none": 0.0,
-            "beats_both_baselines": false
+            "beats_both_baselines": true
           },
           {
             "threshold": 0.25,
-            "net_benefit_model": 0.4058,
-            "net_benefit_treat_all": 0.4074,
+            "net_benefit_model": 0.1282,
+            "net_benefit_treat_all": 0.07,
             "net_benefit_treat_none": 0.0,
-            "beats_both_baselines": false
+            "beats_both_baselines": true
           },
           {
             "threshold": 0.3,
-            "net_benefit_model": 0.3713,
-            "net_benefit_treat_all": 0.3651,
+            "net_benefit_model": 0.1022,
+            "net_benefit_treat_all": 0.0036,
             "net_benefit_treat_none": 0.0,
             "beats_both_baselines": true
           },
           {
             "threshold": 0.4,
-            "net_benefit_model": 0.2512,
-            "net_benefit_treat_all": 0.2593,
+            "net_benefit_model": 0.0614,
+            "net_benefit_treat_all": -0.1625,
             "net_benefit_treat_none": 0.0,
-            "beats_both_baselines": false
+            "beats_both_baselines": true
           },
           {
             "threshold": 0.5,
-            "net_benefit_model": 0.1498,
-            "net_benefit_treat_all": 0.1111,
+            "net_benefit_model": 0.0435,
+            "net_benefit_treat_all": -0.395,
             "net_benefit_treat_none": 0.0,
             "beats_both_baselines": true
           },
           {
             "threshold": 0.6,
-            "net_benefit_model": 0.0556,
-            "net_benefit_treat_all": -0.1111,
+            "net_benefit_model": 0.0257,
+            "net_benefit_treat_all": -0.7437,
             "net_benefit_treat_none": 0.0,
             "beats_both_baselines": true
           },
           {
             "threshold": 0.7,
-            "net_benefit_model": 0.0097,
-            "net_benefit_treat_all": -0.4815,
+            "net_benefit_model": 0.0147,
+            "net_benefit_treat_all": -1.325,
             "net_benefit_treat_none": 0.0,
             "beats_both_baselines": true
           },
           {
             "threshold": 0.8,
-            "net_benefit_model": 0.0193,
-            "net_benefit_treat_all": -1.2222,
+            "net_benefit_model": 0.0067,
+            "net_benefit_treat_all": -2.4875,
             "net_benefit_treat_none": 0.0,
             "beats_both_baselines": true
           },
           {
             "threshold": 0.9,
-            "net_benefit_model": -0.0773,
-            "net_benefit_treat_all": -3.4444,
+            "net_benefit_model": -0.0002,
+            "net_benefit_treat_all": -5.975,
             "net_benefit_treat_none": 0.0,
             "beats_both_baselines": false
           }
         ],
         "useful_threshold_range": [
-          0.3,
+          0.15,
           0.8
         ],
-        "n_thresholds_beating_baselines": 5
+        "n_thresholds_beating_baselines": 9
       }
     },
     "shap_global_importances": {
-      "sbp": 0.3876,
-      "o2sat": 0.3727,
-      "pain_score": 0.339,
-      "heartrate": 0.2805,
-      "cc_abd_pain": 0.2201,
-      "dbp": 0.1849,
-      "resprate": 0.1834,
-      "temperature": 0.1367,
-      "cc_chest_pain": 0.0,
-      "cc_dyspnea": 0.0,
-      "cc_altered_mental": 0.0,
-      "cc_trauma": 0.0,
-      "temperature_missing_ind": 0.0,
+      "temperature_missing_ind": 0.3695,
+      "o2sat": 0.1312,
+      "cc_altered_mental": 0.1167,
+      "cc_chest_pain": 0.1152,
+      "cc_abd_pain": 0.1141,
+      "cc_dyspnea": 0.0944,
+      "heartrate": 0.0898,
+      "sbp": 0.0518,
+      "dbp": 0.0517,
+      "temperature": 0.05,
+      "resprate": 0.0166,
+      "resprate_missing_ind": 0.0116,
+      "cc_trauma": 0.0048,
+      "o2sat_missing_ind": 0.0035,
+      "sbp_missing_ind": 0.0011,
+      "pain_score": 0.0,
       "heartrate_missing_ind": 0.0,
-      "resprate_missing_ind": 0.0,
-      "o2sat_missing_ind": 0.0,
-      "sbp_missing_ind": 0.0,
-      "dbp_missing_ind": 0.0,
-      "pain_score_missing_ind": 0.0
+      "dbp_missing_ind": 0.0
     },
-    "shap_base_expected_value": 0.3013,
+    "shap_base_expected_value": -0.9134,
     "artifact_path": "/home/hatch/workspace/repos/Explainable-CDSS-deploy/models/triage_acuity_pipeline.joblib",
     "surrogate_artifact_path": "/home/hatch/workspace/repos/Explainable-CDSS-deploy/models/triage_acuity_surrogate.joblib",
     "surrogate_verification": {
-      "n_rules": 8,
+      "n_rules": 6,
       "max_depth": 3,
       "completeness_coverage": 1.0,
       "completeness_passed": true,
@@ -1199,32 +1197,70 @@
       "conflicting_rule_pairs": 0,
       "multi_match_probe_points": 0,
       "consistency_passed": true,
-      "teacher_fidelity_accuracy": 0.7874,
-      "teacher_fidelity_f1": 0.8333,
-      "teacher_cohen_kappa": 0.5446,
+      "teacher_fidelity_accuracy": 0.9411,
+      "teacher_fidelity_f1": 0.7382,
+      "teacher_cohen_kappa": 0.705,
       "formal_verification_status": "VERIFIED",
       "rules_preview": [
-        "IF pain_score <= 7.5000 AND o2sat <= 99.5000 AND cc_abd_pain <= 0.5000 THEN RiskClass=1 (p=0.816)",
-        "IF pain_score <= 7.5000 AND o2sat <= 99.5000 AND cc_abd_pain > 0.5000 THEN RiskClass=0 (p=0.300)",
-        "IF pain_score <= 7.5000 AND o2sat > 99.5000 AND heartrate <= 88.5000 THEN RiskClass=0 (p=0.158)",
-        "IF pain_score <= 7.5000 AND o2sat > 99.5000 AND heartrate > 88.5000 THEN RiskClass=1 (p=0.762)",
-        "IF pain_score > 7.5000 AND temperature <= 98.0500 AND temperature <= 97.6500 THEN RiskClass=0 (p=0.000)",
-        "IF pain_score > 7.5000 AND temperature <= 98.0500 AND temperature > 97.6500 THEN RiskClass=0 (p=0.250)",
-        "IF pain_score > 7.5000 AND temperature > 98.0500 AND sbp <= 155.5000 THEN RiskClass=1 (p=0.609)",
-        "IF pain_score > 7.5000 AND temperature > 98.0500 AND sbp > 155.5000 THEN RiskClass=0 (p=0.273)"
+        "IF cc_altered_mental <= 0.5000 AND cc_dyspnea <= 0.5000 AND cc_chest_pain <= 0.5000 THEN RiskClass=0 (p=0.021)",
+        "IF cc_altered_mental <= 0.5000 AND cc_dyspnea <= 0.5000 AND cc_chest_pain > 0.5000 THEN RiskClass=1 (p=0.502)",
+        "IF cc_altered_mental <= 0.5000 AND cc_dyspnea > 0.5000 AND temperature_missing_ind <= 0.5000 THEN RiskClass=0 (p=0.313)",
+        "IF cc_altered_mental <= 0.5000 AND cc_dyspnea > 0.5000 AND temperature_missing_ind > 0.5000 THEN RiskClass=1 (p=0.989)",
+        "IF cc_altered_mental > 0.5000 AND cc_abd_pain <= 0.5000 THEN RiskClass=1 (p=1.000)",
+        "IF cc_altered_mental > 0.5000 AND cc_abd_pain > 0.5000 THEN RiskClass=1 (p=0.750)"
       ]
     },
     "retrain_provenance": {
       "retrained": true,
       "retrain_date_utc": "2027-01-02",
-      "script": "scripts/retrain_deploy_models.py",
-      "reason": "Original artifacts were gitignored and absent from the hosted deployment; user chose retraining over uploading originals. Metrics below are retrained values and may differ from the original runs; other report JSONs still describe original runs.",
-      "dataset_source": "SUBSTITUTION: open MIMIC-IV-ED Demo 2.2 triage.csv.gz from PhysioNet (~222 rows, ~207 with acuity; 64 subjects), header stripped. Original 4,000-row credentialed MIMIC-IV-ED sample unavailable; demo-subset metrics are not comparable to the original cohort.",
-      "dataset_source_url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/triage.csv.gz",
-      "dataset_file": "datasets/triage.csv",
-      "dataset_sha256": "e2033ba86fbf7b98f70e413d28c7f34425d6745ce410b7dcc8b14beb656eb6eb",
-      "n_rows_used": 207,
-      "n_positive": 115
+      "script": "scripts/retrain_triage_yale.py",
+      "reason": "Replaces MIMIC-IV-ED Demo 2.2 artifact (207 rows, AUROC 0.6203) with Yale New Haven ED model at user request; original credentialed MIMIC sample unavailable.",
+      "dataset_source": "Hong, Haimovich & Taylor 2018 PLOS ONE, Yale New Haven Health ED, 560,486 adult visits 2014-2017; de-identified processed release (Zenodo 10.5281/zenodo.1308993), parquet mirror used after Zenodo rate-limited (429). Citation required.",
+      "dataset_source_url": "https://huggingface.co/datasets/kondratevakate/hospital-triage-and-patient-history-data/resolve/main/full_data.parquet",
+      "dataset_sha256": "3c02a367a2b74af11d5cf1ad11ab552ef6d31b16a1b2272ea6704bc674d5fada",
+      "n_rows_total_with_esi": 558029,
+      "n_rows_used": 80000,
+      "n_positive": 24200,
+      "sampling": "stratified sample 80000 (seed 42)",
+      "feature_mapping": {
+        "cc_chest_pain": [
+          "cc_chestpain",
+          "cc_chesttightness"
+        ],
+        "cc_dyspnea": [
+          "cc_dyspnea",
+          "cc_shortnessofbreath",
+          "cc_breathingdifficulty",
+          "cc_breathingproblem",
+          "cc_respiratorydistress",
+          "cc_wheezing"
+        ],
+        "cc_abd_pain": [
+          "cc_abdominalpain",
+          "cc_abdominalcramping",
+          "cc_abdominaldistention",
+          "cc_epigastricpain"
+        ],
+        "cc_altered_mental": [
+          "cc_alteredmentalstatus",
+          "cc_confusion",
+          "cc_strokealert",
+          "cc_unresponsive",
+          "cc_lethargy"
+        ],
+        "cc_trauma": [
+          "cc_trauma",
+          "cc_fulltrauma",
+          "cc_modifiedtrauma",
+          "cc_fall",
+          "cc_fall>65",
+          "cc_motorvehiclecrash",
+          "cc_motorcyclecrash"
+        ]
+      },
+      "pain_handling": "Yale has no pain field; pain_score fed all-NaN, constant after median imputation, indicator always 1 in training; model cannot split on pain, API pain input effectively ignored.",
+      "missingness_filter": "disabled (Yale triage vitals 30-48% missing; >25% filter would drop all vitals); median imputation + missingness indicators used",
+      "leakage_guard": "at-triage vitals + chief complaint only; no disposition/labs/imaging/history"
     }
   }
 }
