@@ -174,10 +174,11 @@ def test_p12_packaging_citation_dockerfile_and_readme() -> None:
         assert target in makefile_txt, f"Missing Appendix D Make target: {target}"
 
 
-def test_qa_regressions_pii_temp_and_empty_api_payload(tmp_path) -> None:
-    """Lock in SQA defect fixes: email/mrn PII redaction, temp=37.2°C gate, empty POST /api/predict."""
+def test_qa_regressions_pii_temp_and_empty_api_payload(tmp_path, monkeypatch) -> None:
+    """Lock in SQA defect fixes: email/mrn PII redaction, temp=37.2°C gate, auth-protected empty POST /api/predict."""
     from fastapi.testclient import TestClient
 
+    import ml_pipeline.local_store as store
     from cdss.governance.audit_log import CanonicalAuditLedger
     from ml_pipeline.server import app
     from src.data.missingness import check_data_compliance
@@ -206,7 +207,11 @@ def test_qa_regressions_pii_temp_and_empty_api_payload(tmp_path) -> None:
     for tok in ("secret@example.pk", "MRN-999", "AB123456"):
         assert tok not in raw
 
+    monkeypatch.setattr(store, "CLINICIANS_FILE", tmp_path / "clinicians_store.json")
+    store.add_clinician("qa@test.local", "QA Tester", "Unit", "qa-password-1234")
     client = TestClient(app)
-    r_empty = client.post("/api/predict", json={})
+    assert client.post("/api/predict", json={}).status_code == 401
+    tok = client.post("/api/auth/login", json={"id": "qa@test.local", "password": "qa-password-1234"}).json()["token"]
+    r_empty = client.post("/api/predict", headers={"Authorization": f"Bearer {tok}"}, json={})
     assert r_empty.status_code == 200
     assert r_empty.json()["data"]["safe_fallback_active"] is True
