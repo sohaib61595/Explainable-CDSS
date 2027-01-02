@@ -42,232 +42,262 @@
   ],
   "validation_protocol": "Repeated Stratified K-Fold CV (5x3 = 15 Folds)",
   "metrics": {
-    "n_samples": 3827,
+    "n_samples": 207,
     "n_splits": 5,
     "n_repeats": 3,
     "total_folds_evaluated": 15,
-    "roc_auc": 0.9031,
+    "roc_auc": 0.6203,
     "roc_auc_95ci": [
-      0.8939,
-      0.9119
+      0.5433,
+      0.6977
     ],
-    "roc_auc_fold_std": 0.0072,
-    "brier_score": 0.1344,
+    "roc_auc_fold_std": 0.0859,
+    "brier_score": 0.2432,
     "brier_score_95ci": [
-      0.1299,
-      0.1391
+      0.2164,
+      0.2689
     ],
-    "ece": 0.0838,
+    "ece": 0.0993,
     "ece_95ci": [
-      0.0751,
-      0.0948
+      0.0739,
+      0.1768
     ],
-    "calibration_slope": 1.8442,
-    "calibration_intercept": -0.0362,
-    "accuracy": 0.8147,
+    "calibration_slope": 0.4937,
+    "calibration_intercept": 0.1096,
+    "accuracy": 0.5942,
     "accuracy_95ci": [
-      0.8017,
-      0.826
+      0.5266,
+      0.6618
     ],
-    "sensitivity_recall": 0.8351,
+    "sensitivity_recall": 0.6696,
     "sensitivity_95ci": [
-      0.8195,
-      0.8501
+      0.5809,
+      0.7565
     ],
-    "specificity": 0.789,
-    "f1_score": 0.8342,
+    "specificity": 0.5,
+    "f1_score": 0.6471,
     "f1_score_95ci": [
-      0.822,
-      0.8452
+      0.5726,
+      0.7165
     ],
-    "fit_time_sec_mean": 0.0469,
-    "inference_latency_ms_per_patient": 0.0135,
+    "fit_time_sec_mean": 0.026,
+    "inference_latency_ms_per_patient": 0.196,
     "confusion_matrix": {
-      "true_negative": 1335,
-      "false_positive": 357,
-      "false_negative": 352,
-      "true_positive": 1783
+      "true_negative": 46,
+      "false_positive": 46,
+      "false_negative": 38,
+      "true_positive": 77
     },
     "calibration_curve_bins": [
       {
-        "bin_mid": 0.05,
-        "mean_predicted_prob": 0.0924,
-        "fraction_positives": 0.0,
-        "count": 21
-      },
-      {
         "bin_mid": 0.15,
-        "mean_predicted_prob": 0.1507,
-        "fraction_positives": 0.0323,
-        "count": 341
+        "mean_predicted_prob": 0.1578,
+        "fraction_positives": 0.5,
+        "count": 6
       },
       {
         "bin_mid": 0.25,
-        "mean_predicted_prob": 0.2523,
-        "fraction_positives": 0.1515,
-        "count": 429
+        "mean_predicted_prob": 0.2496,
+        "fraction_positives": 0.1765,
+        "count": 17
       },
       {
         "bin_mid": 0.35,
-        "mean_predicted_prob": 0.3464,
-        "fraction_positives": 0.202,
-        "count": 490
+        "mean_predicted_prob": 0.3565,
+        "fraction_positives": 0.5556,
+        "count": 27
       },
       {
         "bin_mid": 0.45,
-        "mean_predicted_prob": 0.4492,
-        "fraction_positives": 0.436,
-        "count": 406
+        "mean_predicted_prob": 0.4411,
+        "fraction_positives": 0.5,
+        "count": 34
       },
       {
         "bin_mid": 0.55,
-        "mean_predicted_prob": 0.5515,
-        "fraction_positives": 0.5731,
-        "count": 438
+        "mean_predicted_prob": 0.5479,
+        "fraction_positives": 0.5588,
+        "count": 34
       },
       {
         "bin_mid": 0.65,
-        "mean_predicted_prob": 0.6468,
-        "fraction_positives": 0.6954,
-        "count": 371
+        "mean_predicted_prob": 0.643,
+        "fraction_positives": 0.5676,
+        "count": 37
       },
       {
         "bin_mid": 0.75,
-        "mean_predicted_prob": 0.7496,
-        "fraction_positives": 0.8949,
-        "count": 390
+        "mean_predicted_prob": 0.7457,
+        "fraction_positives": 0.5652,
+        "count": 23
       },
       {
         "bin_mid": 0.85,
-        "mean_predicted_prob": 0.8566,
-        "fraction_positives": 0.967,
-        "count": 424
+        "mean_predicted_prob": 0.845,
+        "fraction_positives": 0.88,
+        "count": 25
       },
       {
         "bin_mid": 0.95,
-        "mean_predicted_prob": 0.9418,
-        "fraction_positives": 0.9961,
-        "count": 517
+        "mean_predicted_prob": 0.9211,
+        "fraction_positives": 0.5,
+        "count": 4
       }
     ],
     "decision_curve_analysis": {
-      "prevalence": 0.5579,
-      "n_samples": 3827,
+      "prevalence": 0.5556,
+      "n_samples": 207,
       "curve": [
         {
           "threshold": 0.05,
-          "net_benefit_model": 0.5346,
-          "net_benefit_treat_all": 0.5346,
+          "net_benefit_model": 0.5322,
+          "net_benefit_treat_all": 0.5322,
           "net_benefit_treat_none": 0.0,
           "beats_both_baselines": false
         },
         {
           "threshold": 0.1,
-          "net_benefit_model": 0.5094,
-          "net_benefit_treat_all": 0.5088,
+          "net_benefit_model": 0.5062,
+          "net_benefit_treat_all": 0.5062,
           "net_benefit_treat_none": 0.0,
-          "beats_both_baselines": true
+          "beats_both_baselines": false
         },
         {
           "threshold": 0.15,
-          "net_benefit_model": 0.4866,
-          "net_benefit_treat_all": 0.4799,
+          "net_benefit_model": 0.4675,
+          "net_benefit_treat_all": 0.4771,
           "net_benefit_treat_none": 0.0,
-          "beats_both_baselines": true
+          "beats_both_baselines": false
         },
         {
           "threshold": 0.2,
-          "net_benefit_model": 0.4674,
-          "net_benefit_treat_all": 0.4473,
+          "net_benefit_model": 0.4336,
+          "net_benefit_treat_all": 0.4444,
           "net_benefit_treat_none": 0.0,
-          "beats_both_baselines": true
+          "beats_both_baselines": false
         },
         {
           "threshold": 0.25,
-          "net_benefit_model": 0.446,
-          "net_benefit_treat_all": 0.4105,
+          "net_benefit_model": 0.4058,
+          "net_benefit_treat_all": 0.4074,
           "net_benefit_treat_none": 0.0,
-          "beats_both_baselines": true
+          "beats_both_baselines": false
         },
         {
           "threshold": 0.3,
-          "net_benefit_model": 0.4286,
-          "net_benefit_treat_all": 0.3684,
+          "net_benefit_model": 0.3713,
+          "net_benefit_treat_all": 0.3651,
           "net_benefit_treat_none": 0.0,
           "beats_both_baselines": true
         },
         {
           "threshold": 0.4,
-          "net_benefit_model": 0.4101,
-          "net_benefit_treat_all": 0.2631,
+          "net_benefit_model": 0.2512,
+          "net_benefit_treat_all": 0.2593,
           "net_benefit_treat_none": 0.0,
-          "beats_both_baselines": true
+          "beats_both_baselines": false
         },
         {
           "threshold": 0.5,
-          "net_benefit_model": 0.3726,
-          "net_benefit_treat_all": 0.1158,
+          "net_benefit_model": 0.1498,
+          "net_benefit_treat_all": 0.1111,
           "net_benefit_treat_none": 0.0,
           "beats_both_baselines": true
         },
         {
           "threshold": 0.6,
-          "net_benefit_model": 0.3337,
-          "net_benefit_treat_all": -0.1053,
+          "net_benefit_model": 0.0556,
+          "net_benefit_treat_all": -0.1111,
           "net_benefit_treat_none": 0.0,
           "beats_both_baselines": true
         },
         {
           "threshold": 0.7,
-          "net_benefit_model": 0.2981,
-          "net_benefit_treat_all": -0.4737,
+          "net_benefit_model": 0.0097,
+          "net_benefit_treat_all": -0.4815,
           "net_benefit_treat_none": 0.0,
           "beats_both_baselines": true
         },
         {
           "threshold": 0.8,
-          "net_benefit_model": 0.225,
-          "net_benefit_treat_all": -1.2106,
+          "net_benefit_model": 0.0193,
+          "net_benefit_treat_all": -1.2222,
           "net_benefit_treat_none": 0.0,
           "beats_both_baselines": true
         },
         {
           "threshold": 0.9,
-          "net_benefit_model": 0.1299,
-          "net_benefit_treat_all": -3.4212,
+          "net_benefit_model": -0.0773,
+          "net_benefit_treat_all": -3.4444,
           "net_benefit_treat_none": 0.0,
-          "beats_both_baselines": true
+          "beats_both_baselines": false
         }
       ],
       "useful_threshold_range": [
-        0.1,
-        0.9
+        0.3,
+        0.8
       ],
-      "n_thresholds_beating_baselines": 11
+      "n_thresholds_beating_baselines": 5
     }
   },
   "shap_global_importances": {
-    "pain_score": 0.3646,
-    "heartrate": 0.331,
-    "o2sat": 0.2803,
-    "dbp": 0.2717,
-    "cc_chest_pain": 0.1916,
-    "sbp": 0.1889,
-    "resprate": 0.1812,
-    "cc_abd_pain": 0.1725,
-    "cc_altered_mental": 0.0732,
-    "temperature": 0.0679,
-    "resprate_missing_ind": 0.0493,
-    "cc_trauma": 0.049,
-    "sbp_missing_ind": 0.0489,
-    "o2sat_missing_ind": 0.0482,
-    "pain_score_missing_ind": 0.0437,
-    "heartrate_missing_ind": 0.0326,
-    "cc_dyspnea": 0.0188,
+    "sbp": 0.3876,
+    "o2sat": 0.3727,
+    "pain_score": 0.339,
+    "heartrate": 0.2805,
+    "cc_abd_pain": 0.2201,
+    "dbp": 0.1849,
+    "resprate": 0.1834,
+    "temperature": 0.1367,
+    "cc_chest_pain": 0.0,
+    "cc_dyspnea": 0.0,
+    "cc_altered_mental": 0.0,
+    "cc_trauma": 0.0,
     "temperature_missing_ind": 0.0,
-    "dbp_missing_ind": 0.0
+    "heartrate_missing_ind": 0.0,
+    "resprate_missing_ind": 0.0,
+    "o2sat_missing_ind": 0.0,
+    "sbp_missing_ind": 0.0,
+    "dbp_missing_ind": 0.0,
+    "pain_score_missing_ind": 0.0
   },
-  "shap_base_expected_value": 0.4022,
-  "artifact_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\triage_acuity_pipeline.joblib",
-  "surrogate_artifact_path": "C:\\Users\\rajan\\OneDrive\\Desktop\\cdss\\models\\triage_acuity_surrogate.joblib"
+  "shap_base_expected_value": 0.3013,
+  "artifact_path": "/home/hatch/workspace/repos/Explainable-CDSS-deploy/models/triage_acuity_pipeline.joblib",
+  "surrogate_artifact_path": "/home/hatch/workspace/repos/Explainable-CDSS-deploy/models/triage_acuity_surrogate.joblib",
+  "surrogate_verification": {
+    "n_rules": 8,
+    "max_depth": 3,
+    "completeness_coverage": 1.0,
+    "completeness_passed": true,
+    "unmatched_probe_points": 0,
+    "conflicting_rule_pairs": 0,
+    "multi_match_probe_points": 0,
+    "consistency_passed": true,
+    "teacher_fidelity_accuracy": 0.7874,
+    "teacher_fidelity_f1": 0.8333,
+    "teacher_cohen_kappa": 0.5446,
+    "formal_verification_status": "VERIFIED",
+    "rules_preview": [
+      "IF pain_score <= 7.5000 AND o2sat <= 99.5000 AND cc_abd_pain <= 0.5000 THEN RiskClass=1 (p=0.816)",
+      "IF pain_score <= 7.5000 AND o2sat <= 99.5000 AND cc_abd_pain > 0.5000 THEN RiskClass=0 (p=0.300)",
+      "IF pain_score <= 7.5000 AND o2sat > 99.5000 AND heartrate <= 88.5000 THEN RiskClass=0 (p=0.158)",
+      "IF pain_score <= 7.5000 AND o2sat > 99.5000 AND heartrate > 88.5000 THEN RiskClass=1 (p=0.762)",
+      "IF pain_score > 7.5000 AND temperature <= 98.0500 AND temperature <= 97.6500 THEN RiskClass=0 (p=0.000)",
+      "IF pain_score > 7.5000 AND temperature <= 98.0500 AND temperature > 97.6500 THEN RiskClass=0 (p=0.250)",
+      "IF pain_score > 7.5000 AND temperature > 98.0500 AND sbp <= 155.5000 THEN RiskClass=1 (p=0.609)",
+      "IF pain_score > 7.5000 AND temperature > 98.0500 AND sbp > 155.5000 THEN RiskClass=0 (p=0.273)"
+    ]
+  },
+  "retrain_provenance": {
+    "retrained": true,
+    "retrain_date_utc": "2027-01-02",
+    "script": "scripts/retrain_deploy_models.py",
+    "reason": "Original artifacts were gitignored and absent from the hosted deployment; user chose retraining over uploading originals. Metrics below are retrained values and may differ from the original runs; other report JSONs still describe original runs.",
+    "dataset_source": "SUBSTITUTION: open MIMIC-IV-ED Demo 2.2 triage.csv.gz from PhysioNet (~222 rows, ~207 with acuity; 64 subjects), header stripped. Original 4,000-row credentialed MIMIC-IV-ED sample unavailable; demo-subset metrics are not comparable to the original cohort.",
+    "dataset_source_url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/triage.csv.gz",
+    "dataset_file": "datasets/triage.csv",
+    "dataset_sha256": "e2033ba86fbf7b98f70e413d28c7f34425d6745ce410b7dcc8b14beb656eb6eb",
+    "n_rows_used": 207,
+    "n_positive": 115
+  }
 }

@@ -36,6 +36,11 @@ COPY models/ ./models/
 COPY reports/ ./reports/
 COPY data_cards/ ./data_cards/
 
+# Model artifacts travel as base64 text (models/*.joblib.b64) because the
+# deployment branch is updated through a UTF-8-only file push; decode them
+# back to binary .joblib here so cdss_engine can joblib.load them.
+RUN python -c "import base64,glob,os; [open(p[:-4],'wb').write(base64.b64decode(open(p,'rb').read())) for p in glob.glob('models/*.joblib.b64')]; print('decoded artifacts:', sorted(os.path.basename(p) for p in glob.glob('models/*.joblib')))"
+
 # Writable runtime dirs (patient/clinician stores, audit chain).
 # On hosts with a persistent volume, set CDSS_DATA_DIR to the mount path instead.
 # NOTE: volumes mount root-owned and shadow this chown, so the entrypoint
