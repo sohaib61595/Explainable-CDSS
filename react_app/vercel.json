@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","rewrites":[{"destination":"https://explainable-cdss-production.up.railway.app/api/:path*","source":"/api/:path*"},{"destination":"https://explainable-cdss-production.up.railway.app/figures/:path*","source":"/figures/:path*"}]}
