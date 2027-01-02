@@ -38,10 +38,14 @@ COPY data_cards/ ./data_cards/
 
 # Writable runtime dirs (patient/clinician stores, audit chain).
 # On hosts with a persistent volume, set CDSS_DATA_DIR to the mount path instead.
+# NOTE: volumes mount root-owned and shadow this chown, so the entrypoint
+# re-chowns the data dir at startup and then drops to appuser.
 RUN mkdir -p data/interim reports /data \
     && useradd --create-home appuser \
     && chown -R appuser:appuser /app /data
-USER appuser
+COPY docker-entrypoint.sh /app/docker-entrypoint.sh
+RUN chmod +x /app/docker-entrypoint.sh
+ENTRYPOINT ["/app/docker-entrypoint.sh"]
 
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s \
